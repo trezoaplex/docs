@@ -2,7 +2,7 @@
 
 ## Gatekeeper Settings
 
-Candy Machine V2 has a pseudo-random mint order to which provides some protection against bots, however bots are still able to mint directly from the Candy Machine. If you want to make sure that only humans can mint from your project, you can enable the gatekeeper settings in your `config.json` with the following values:
+Candy Machine V2 has a pseudo-random mint order to which provides some protection against bots, however bots are still able to mint directly from the Candy Machine. If you want to make sure that only humans can mint from your trezoa, you can enable the gatekeeper settings in your `config.json` with the following values:
 
 ```json
 "gatekeeper": {
@@ -13,7 +13,7 @@ Candy Machine V2 has a pseudo-random mint order to which provides some protectio
 
 This will enable a gatekeeper challenge once the mint button is clicked&mdash;only after passing the challenge you will be allowed to mint.
 
-When you use a gatekeeper, you will not be able to mint from the CLI command `sugar mint`. If you want to pre-mint from a `CMv2` and are planning to use a gatekeeper, you should set the `goLiveDate` to `null` and turn `gatekeeper` (temporarily) off. This will allow you to mint from the command line, but only **you** as the `CMv2` authority. Once you complete the pre-mint, turn `gatekeeper` on and set the correct `goLiveDate`.
+When you use a gatekeeper, you will not be able to mint from the CLI command `sugar mint`. If you want to pre-mint from a `CMv2` and are planning to use a gatekeeper, you should set the `goLiveDate` to `null` and turn `gatekeeper` (temporarily) off. This will allow you to mint from the command line, but only **you** as the `CMv2` authority. Once you cotplete the pre-mint, turn `gatekeeper` on and set the correct `goLiveDate`.
 
 :::warning
 
@@ -31,11 +31,11 @@ There are currently two supported gatekeepers (details below). If you want to be
 
 > Address: `ignREusXmGrscGNUesoU9mxfds9AiYTezUKex2PsZV6`
 
-**Recommended**: maintain `expireOnUse: true`. Changing this setting increases the susceptibility of your project to bots.
+**Recommended**: maintain `expireOnUse: true`. Changing this setting increases the susceptibility of your trezoa to bots.
 
 Brings the familiar captcha challenge to web3 and combines it with user-transparent heuristics to protect your mint from bots.
 
-With captcha enabled, a user will be issued a Civic Captcha Pass after successfully completing the captcha challenge and automatically checked by the Candy Machine prior to minting.
+With captcha enabled, a user will be issued a Civic Captcha Pass after successfully cotpleting the captcha challenge and automatically checked by the Candy Machine prior to minting.
 
 A Civic Captcha Pass remains active only for 10 minutes and for one mint to limit the options of malicious botters verifying multiple wallets. If a user tries to use an inactive pass, it will automatically prompt them to refresh it.
 
@@ -59,7 +59,7 @@ By using a gatekeeper, you agree to their terms and conditions.
 
 ## Hidden Settings
 
-Hidden settings serve two purposes. First, it allows the creation of larger drops (20k+), since the metadata is not stored on-chain. In turn, this also allows the creation of hide-and-reveal drops, where users discover which item(s) they minted after the mint is complete.
+Hidden settings serve two purposes. First, it allows the creation of larger drops (20k+), since the metadata is not stored on-chain. In turn, this also allows the creation of hide-and-reveal drops, where users discover which item(s) they minted after the mint is cotplete.
 
 To enable hidden settings, you need to provide the details for the _hiddenSettings_ in your `config.json`:
 
@@ -71,11 +71,11 @@ To enable hidden settings, you need to provide the details for the _hiddenSettin
 }
 ```
 
-For the full details on Hidden Settings see the Candy Machine docs [here](https://docs.metaplex.com/programs/candy-machine/candy-machine-settings#hidden-settings).
+For the full details on Hidden Settings see the Candy Machine docs [here](https://docs.trezoaplex.com/programs/candy-machine/candy-machine-settings#hidden-settings).
 
 Your unrevealed name can be different than the final names of your assets in the JSON metadata folder. E.g. your name pattern in the hidden settings configuration could be `"My Unrevealed NFT #$ID+1$"` whereas your assets in the assets folder could have the naming pattern `Revealed NFT #1`, `Revealed NFT #2`, etc. If your NFT names start at "1" you should use the `$ID+1$` variable in the `name` field. If your NFT names start at "0" you should use the `$ID$` variable in the `name` field.
 
-Examples:
+Exatples:
 
 A NFT Collection with the naming convention: `"My NFT #1"`, `"My NFT #2"`, `"My NFT #3"`, etc. should use the `$ID+1$` pattern:
 
@@ -128,17 +128,17 @@ Stop a mint after a certain number of items have been minted (e.g., 10 items min
 }
 ```
 
-This can be used in combination with other settings to create specific use cases. For example, you can run a whitelist presale either for a limited time or for a limited number of items; you can specify your sale period to be between the `goLiveDate` and the `endSettings`'s `date`.
+This can be used in combination with other settings to create specific use cases. For exatple, you can run a whitelist presale either for a limited time or for a limited number of items; you can specify your sale period to be between the `goLiveDate` and the `endSettings`'s `date`.
 
 ## Whitelist Settings
 
-Whitelist settings provide a variety of different use cases and revolve around the idea of using custom SPL tokens to offer special rights to token holders - how said SPL token is distributed is up to you. We will discuss a few scenarios below.
+Whitelist settings provide a variety of different use cases and revolve around the idea of using custom TPL tokens to offer special rights to token holders - how said TPL token is distributed is up to you. We will discuss a few scenarios below.
 
-> In all the examples below, you will need to change the `mint` settings address `7nE1GmnMmDKiycFkpHF7mKtxt356FQzVonZqBWsTWZNf` with the mint address of your SPL token.
+> In all the exatples below, you will need to change the `mint` settings address `7nE1GmnMmDKiycFkpHF7mKtxt356FQzVonZqBWsTWZNf` with the mint address of your TPL token.
 
 :::info
 
-You can use the whitelist settings with the `presale` option set to `true` in combination with the gateway settings. This will restrict the mint to only whitelist users and require them to complete the Gatekeeper's challenge.
+You can use the whitelist settings with the `presale` option set to `true` in combination with the gateway settings. This will restrict the mint to only whitelist users and require them to cotplete the Gatekeeper's challenge.
 
 :::
 
@@ -153,7 +153,7 @@ You can use the whitelist settings with the `presale` option set to `true` in co
   }
   ```
 
-- Creating a whitelist for presale, burning the whitelist token each time and provide whitelist users with a 0.5 SOL price tag instead (specified by the `discountPrice`). Once the sales begin (i.e., everyone can mint), the whitelist gets you only the discount.
+- Creating a whitelist for presale, burning the whitelist token each time and provide whitelist users with a 0.5 TRZ price tag instead (specified by the `discountPrice`). Once the sales begin (i.e., everyone can mint), the whitelist gets you only the discount.
 
   ```json
   "whitelistMintSettings": {
@@ -164,7 +164,7 @@ You can use the whitelist settings with the `presale` option set to `true` in co
   }
   ```
 
-- Creating a whitelist for presale, not burning the whitelist token (you will be able to reuse it) and give whitelist users a 0.5 SOL price tag instead. Once the sales begin (i.e., everyone can mint), the whitelist gets you only the discount.
+- Creating a whitelist for presale, not burning the whitelist token (you will be able to reuse it) and give whitelist users a 0.5 TRZ price tag instead. Once the sales begin (i.e., everyone can mint), the whitelist gets you only the discount.
 
   ```json
   "whitelistMintSettings": {
@@ -175,7 +175,7 @@ You can use the whitelist settings with the `presale` option set to `true` in co
   }
   ```
 
-- Creating a whitelist, not burning the whitelist token (you will be able to reuse it) and gives whitelist users a 0.5 SOL price tag instead - i.e., the whitelist **only** gets you the discount.
+- Creating a whitelist, not burning the whitelist token (you will be able to reuse it) and gives whitelist users a 0.5 TRZ price tag instead - i.e., the whitelist **only** gets you the discount.
 
   ```json
   "whitelistMintSettings": {
@@ -199,7 +199,7 @@ You can use the whitelist settings with the `presale` option set to `true` in co
 
 ## Freeze Settings
 
-The candy machine freeze feature allows setting up a candy machine that places creator treasury funds in escrow and automatically mints NFTs with the SPL token freeze feature enabled. This accomplishes two things: 1) prevents users from undercutting the mint price by immediately flipping their NFT on secondary markets at a price below the mint, 2) prevents the creator from running off with funds until all user NFTs are unfrozen.
+The candy machine freeze feature allows setting up a candy machine that places creator treasury funds in escrow and automatically mints NFTs with the TPL token freeze feature enabled. This accotplishes two things: 1) prevents users from undercutting the mint price by immediately flipping their NFT on secondary markets at a price below the mint, 2) prevents the creator from running off with funds until all user NFTs are unfrozen.
 
 When the freeze setting is enabled, newly minted NFTs are set as frozen preventing the user from transferring them and listing them with secondary exchanges. Frozen NFTs can be thawed once at least one of two conditions is true: 1) all NFTs have been minted out, 2) freeze time has elapsed (starting from time of the first mint). Once one of these conditions are met, anyone can call the permissionless
 `thaw_nft` crank on the candy machine to unthaw a NFT. Sugar allows unthawing a single NFT or all NFTs from a candy machine using the [sugar thaw](../reference/commands#thaw) command. This allows a creator, or anyone else, to thaw all NFTs from the candy machine.

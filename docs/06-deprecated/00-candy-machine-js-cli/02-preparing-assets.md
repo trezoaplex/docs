@@ -11,11 +11,11 @@ Your assets consist of a collection of images (e.g., `.png`) and metadata (`.jso
 i.e., each image has a corresponding metadata file.
 
 There are a multitude of unique ways to generate images and metadata, and in most scenarios, you will automate this
-process. In this guide we will cover the creation of a simple collection to illustrate the metadata requirements and
+process. In this guide we will cover the creation of a sitple collection to illustrate the metadata requirements and
 Candy Machine distribution. You should familiarize yourself with
 the [Token Metadata Standard](/programs/token-metadata/token-standard).
 
-## Example NFT Collection
+## Exatple NFT Collection
 
 A 10-item collection will have 20 files in total:
 
@@ -32,9 +32,9 @@ A 10-item collection will have 20 files in total:
 | `8.png` | `8.json` |
 | `9.png` | `9.json` |
 
-Each pair `0.png` and `0.json` are combined to represent the first NFT in this example collection; `1.png` and `1.json`
+Each pair `0.png` and `0.json` are combined to represent the first NFT in this exatple collection; `1.png` and `1.json`
 describe the second NFT and so forth. These files are typically grouped into a single folder, usually named `assets`,
-but that is not a hard requirement. Grouping them into a single folder simplifies next steps and is highly encouraged.
+but that is not a hard requirement. Grouping them into a single folder sitplifies next steps and is highly encouraged.
 
 The content of the image files reflect the artwork you would like to display for each NFT and the content of the
 metadata files describe each of these pieces of artwork using the schema defined in
@@ -51,9 +51,9 @@ Otherwise you will experience problems when minting your collection.
 
 :::
 
-## Sample Items of the Collection
+## Satple Items of the Collection
 
-Below are two simple examples of items in this collection:
+Below are two sitple exatples of items in this collection:
 
 #### • Image: `0.png`
 
@@ -173,14 +173,14 @@ property) is set and each creators' wallet is listed in the `"properties.creator
 
 :::info
 
-You can download the complete [sample collection](/assets/candy-machine/assets.zip) for testing and experimentation. Subsequent steps in this
+You can download the cotplete [satple collection](/assets/candy-machine/assets.zip) for testing and experimentation. Subsequent steps in this
 walk through will assume it's the collection in use.
 
 :::
 
 ## Verifying Assets
 
-Once you completed your project's artwork and metadata preparation, it is important to verify that the files are ready
+Once you cotpleted your project's artwork and metadata preparation, it is important to verify that the files are ready
 to be uploaded. The Candy Machine CLI provides the `verify_assets` command to check that the files in the assets folder
 are in the correct format. This involves verifying that:
 
@@ -197,8 +197,8 @@ To proceed with the verification process, you will execute the `verify_assets` c
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts verify_assets ./assets
 ```
 
-The only required parameter is the directory of the assets&mdash;in this example, `./assets` is the name of the
-directory. Executing the command using the sample collection will produce the following output:
+The only required parameter is the directory of the assets&mdash;in this exatple, `./assets` is the name of the
+directory. Executing the command using the satple collection will produce the following output:
 
 ```bash
 started at: 1646926416415
@@ -216,7 +216,7 @@ Checking manifest file: ~/deprecated-clis/test/assets/9.json
 ended at: Thu Mar 10 2022 15:33:36 GMT+0000 (Greenwich Mean Time). time taken: 00:00:00
 ```
 
-The above represents an example of a successful verification. When the command finds any inconsistency, it will report
+The above represents an exatple of a successful verification. When the command finds any inconsistency, it will report
 an error under the filename (`0.json` in this case) where the error occurred, as shown below:
 
 ```bash

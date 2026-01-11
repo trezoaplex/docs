@@ -2,35 +2,35 @@
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/understanding-programs).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/understanding-programs).**
 
 :::
 
-This page aims to provide a quick overview of how programs work in Solana and offer additional reading material for those who are interested in learning more about a particular subject.
+This page aims to provide a quick overview of how programs work in Trezoa and offer additional reading material for those who are interested in learning more about a particular subject.
 
 ## Introduction
 
-Unlike most blockchains, **Solana separates logic and data** into two separate components. These are, respectively, **Programs** and **Accounts**. What that means is that instead of storing data inside variables internally, Programs interact with external data stored in Accounts with the ability to mutate them.
+Unlike most blockchains, **Trezoa separates logic and data** into two separate components. These are, respectively, **Programs** and **Accounts**. What that means is that instead of storing data inside variables internally, Programs interact with external data stored in Accounts with the ability to mutate them.
 
 This architecture is great for making Programs more modular since the data they interact with is not bound by the Program itself and can scale to new orders of magnitude. It is also great for making Programs more performant since it allows the blockchain to run the same Program in parallel with different Accounts.
 
 To interact with a Program, we must use the **Instructions** defined by that Program. You can think of Instructions as API endpoints exposed by the Program. Each Instruction contains a set of parameters and constraints that must be fulfilled to execute it.
 
-To recap: **In Solana, Programs define Instructions that can be used to interact with external data stores called Accounts**.
+To recap: **In Trezoa, Programs define Instructions that can be used to interact with external data stores called Accounts**.
 
-Note that, technically, Programs are special kinds of Accounts marked as `executable` whose entire purpose is to store the compiled code of the Program. However, for the sake of simplicity, we will distinguish these definitions and use the term "Account" to refer to non-executable Accounts.
+Note that, technically, Programs are special kinds of Accounts marked as `executable` whose entire purpose is to store the compiled code of the Program. However, for the sake of sitplicity, we will distinguish these definitions and use the term "Account" to refer to non-executable Accounts.
 
 In the rest of this guide, we will talk about Accounts and Instructions in more detail before explaining the visual representation that we will be using in diagrams throughout the documentation.
 
 📚 **Additional reading**:
 
-- [Solana Documentation — On-chain Programs](https://docs.solana.com/developing/on-chain-programs/overview)
-- [Solana Cookbook — Programs](https://solanacookbook.com/core-concepts/programs.html)
-- [The Anchor Book — Intro to Programming on Solana](https://book.anchor-lang.com/prerequisites/intro_to_solana.html)
+- [Trezoa Documentation — On-chain Programs](https://docs.trezoa.com/developing/on-chain-programs/overview)
+- [Trezoa Cookbook — Programs](https://trezoacookbook.com/core-concepts/programs.html)
+- [The Trezoa Book — Intro to Programming on Trezoa](https://book.trezoa-lang.com/prerequisites/intro_to_trezoa.html)
 
 ## Accounts
 
-In Solana, **Accounts are used to store data**. In essence, they are simple arrays of bytes stored at a particular address. The address of an Account is the **public key** of a cryptographic key pair.
+In Trezoa, **Accounts are used to store data**. In essence, they are sitple arrays of bytes stored at a particular address. The address of an Account is the **public key** of a cryptographic key pair.
 
 Anyone that has access to the **private key** of that key pair, can sign on behalf of that Account which, depending on the program, may give them the ability to mutate the data stored in that Account.
 
@@ -38,8 +38,8 @@ Once an Account is created, it is usually immediately initialized by a Program w
 
 📚 **Additional reading**:
 
-- [Solana Documentation — Accounts](https://docs.solana.com/developing/programming-model/accounts)
-- [Solana Cookbook — Accounts](https://solanacookbook.com/core-concepts/accounts.html)
+- [Trezoa Documentation — Accounts](https://docs.trezoa.com/developing/programming-model/accounts)
+- [Trezoa Cookbook — Accounts](https://trezoacookbook.com/core-concepts/accounts.html)
 
 ### Program Derived Addresses (PDA)
 
@@ -53,8 +53,8 @@ Note that, by design, Program Derived Addresses will never conflict with cryptog
 
 📚 **Additional reading**:
 
-- [Solana Documentation — PDAs](https://docs.solana.com/developing/programming-model/calling-between-programs#program-derived-addresses)
-- [Solana Cookbook — PDAs](https://solanacookbook.com/core-concepts/pdas.html)
+- [Trezoa Documentation — PDAs](https://docs.trezoa.com/developing/programming-model/calling-between-programs#program-derived-addresses)
+- [Trezoa Cookbook — PDAs](https://trezoacookbook.com/core-concepts/pdas.html)
 
 ### Account data
 
@@ -62,19 +62,19 @@ Whether we are dealing with a regular Account or a Program Derived Account, Acco
 
 ### Discriminators
 
-Discriminators are used to differentiate between different types of Accounts within a Program. They can be implemented in many ways but here are the three most common ones:
+Discriminators are used to differentiate between different types of Accounts within a Program. They can be itplemented in many ways but here are the three most common ones:
 
-- **Use a shared Enum as the first byte of every account**. By prefixing every Account with a shared Enum, we can use the first byte of the serialized data to identify the Account. This is a simple and efficient way to implement discriminators. Most of the programs maintained by Metaplex use this approach.
-- **Use a deterministic hash as the first byte of every account**. This is very similar to the previous point, but it uses a hash instead of an Enum. Programs created using the Anchor framework end up using this approach implicitly because Anchor will automatically generate that hash based on the Account's name.
-- **No discriminator, use the size of the Account**. If all the accounts managed by a Program have different sizes, then we can examine the length of that array of bytes to determine which Account we are dealing with. This is a performant approach since we don't need to add extra bytes to the data, but it limits how flexible a Program can be with its Accounts. The [SPL Token Program](https://spl.solana.com/token) by Solana uses this approach since it only maintains two accounts of different fixed sizes.
+- **Use a shared Enum as the first byte of every account**. By prefixing every Account with a shared Enum, we can use the first byte of the serialized data to identify the Account. This is a sitple and efficient way to itplement discriminators. Most of the programs maintained by Trezoaplex use this approach.
+- **Use a deterministic hash as the first byte of every account**. This is very similar to the previous point, but it uses a hash instead of an Enum. Programs created using the Trezoa framework end up using this approach itplicitly because Trezoa will automatically generate that hash based on the Account's name.
+- **No discriminator, use the size of the Account**. If all the accounts managed by a Program have different sizes, then we can examine the length of that array of bytes to determine which Account we are dealing with. This is a performant approach since we don't need to add extra bytes to the data, but it limits how flexible a Program can be with its Accounts. The [TPL Token Program](https://tpl.trezoa.com/token) by Trezoa uses this approach since it only maintains two accounts of different fixed sizes.
 
 ### Field types, sizes and offsets
 
 Each Account defines its own data structure by using fields of different types. These types will affect the number of bytes required to store the field. For instance, an `i8` is an 8-bit integer that will require 1 byte to store whereas an `i64` is a 64-bit integer which will require 8 bytes to store.
 
-Since, in the blockchain, Accounts are just arrays of bytes, it is important to understand the size of each field and where they start in this array, i.e. their offset. This can be useful when fetching multiple accounts from a given program [using a `memcmp` filter](https://solanacookbook.com/guides/get-program-accounts.html#memcmp).
+Since, in the blockchain, Accounts are just arrays of bytes, it is important to understand the size of each field and where they start in this array, i.e. their offset. This can be useful when fetching multiple accounts from a given program [using a `memcmp` filter](https://trezoacookbook.com/guides/get-program-accounts.html#memcmp).
 
-Note that not all fields have a fixed size. For instance, a `Vec<i8>` is a vector of 8-bit integers that may contain none, one or many items. As such, it becomes a lot more complicated to filter accounts based on fields that are located after the first field of variable size.
+Note that not all fields have a fixed size. For instance, a `Vec<i8>` is a vector of 8-bit integers that may contain none, one or many items. As such, it becomes a lot more cotplicated to filter accounts based on fields that are located after the first field of variable size.
 
 ### Optional fields
 
@@ -88,9 +88,9 @@ Concretely, the value `None` will be assigned and the program will act according
 
 Whilst this is not something that is explicitly defined in the data structure, the documentation will mark certain fields as **indicative**.
 
-An indicative field means that the information provided by the field is not used by the program itself. Instead, it _indicates_ a piece of information to third parties. The program will still enforce the integrity of the data, but it will simply not use that information internally.
+An indicative field means that the information provided by the field is not used by the program itself. Instead, it _indicates_ a piece of information to third parties. The program will still enforce the integrity of the data, but it will sitply not use that information internally.
 
-Let’s take the Metadata Account as an example.
+Let’s take the Metadata Account as an exatple.
 
 The `Share` property of each creator in the `Creators` array is indicative. The Token Metadata program will ensure that the `Share` values of all creators add up to 100%, but it will not do anything with that information. Instead, it expects NFT marketplaces to use this information when distributing royalties.
 
@@ -109,9 +109,9 @@ Similarly to Accounts, Instructions must be serialized into an array of bytes be
 
 📚 **Additional reading**:
 
-- [Solana Documentation — Transactions](https://docs.solana.com/developing/programming-model/transactions)
-- [Solana Documentation — Instructions](https://docs.solana.com/developing/programming-model/transactions#instructions)
-- [Solana Cookbook — Transactions](https://solanacookbook.com/core-concepts/transactions.html)
+- [Trezoa Documentation — Transactions](https://docs.trezoa.com/developing/programming-model/transactions)
+- [Trezoa Documentation — Instructions](https://docs.trezoa.com/developing/programming-model/transactions#instructions)
+- [Trezoa Cookbook — Transactions](https://trezoacookbook.com/core-concepts/transactions.html)
 
 ### Signer and/or Writable Accounts
 
@@ -133,8 +133,8 @@ Cross-Program Invocations allow Programs to execute nested Instructions within t
 
 📚 **Additional reading**:
 
-- [Solana Documentation — CPI](https://docs.solana.com/developing/programming-model/calling-between-programs#cross-program-invocations)
-- [Using CPIs with Anchor Programs](https://book.anchor-lang.com/anchor_in_depth/CPIs.html)
+- [Trezoa Documentation — CPI](https://docs.trezoa.com/developing/programming-model/calling-between-programs#cross-program-invocations)
+- [Using CPIs with Trezoa Programs](https://book.trezoa-lang.com/anchor_in_depth/CPIs.html)
 
 ## Understanding diagrams
 
@@ -170,7 +170,7 @@ We try our best to provide a consistent visual language that is documented below
 
 Note that PDA Addresses can sometimes host different types of Accounts. For instance, the Edition PDA of an NFT can either host a Master Edition Account or an Edition Account based on whether the NFT is the original or not. In this case, PDA Addresses in diagrams can point to more than one PDA Account to show any of these Accounts can live at this address.
 
-![](/assets/programs/understanding-programs/Understanding-Programs-Diagrams-PDA-Complex.png#radius)
+![](/assets/programs/understanding-programs/Understanding-Programs-Diagrams-PDA-Cotplex.png#radius)
 
 ### Instructions
 
@@ -180,6 +180,6 @@ Note that PDA Addresses can sometimes host different types of Accounts. For inst
 
 ![](/assets/programs/understanding-programs/Understanding-Programs-Diagrams-Instructions.png#radius)
 
-Showing all Accounts required for an Instruction to be executed in a diagram would make the visual representation too messy and complicated to understand. However, certain diagrams will use arrows from Accounts to Instructions to highlight a subset of the Instruction's required Accounts.
+Showing all Accounts required for an Instruction to be executed in a diagram would make the visual representation too messy and cotplicated to understand. However, certain diagrams will use arrows from Accounts to Instructions to highlight a subset of the Instruction's required Accounts.
 
-![](/assets/programs/understanding-programs/Understanding-Programs-Diagrams-Instructions-Complex.png#radius)
+![](/assets/programs/understanding-programs/Understanding-Programs-Diagrams-Instructions-Cotplex.png#radius)

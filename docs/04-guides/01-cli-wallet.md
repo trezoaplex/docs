@@ -2,24 +2,24 @@
 sidebar_label: "How to set up a CLI Wallet"
 ---
 
-# Setting up a Solana CLI Wallet
+# Setting up a Trezoa CLI Wallet
 
-Setting up a CLI wallet is quick! To start, download the [Solana Tool Suite](https://docs.solana.com/cli/install-solana-cli-tools). This guide will assume that you are using the Solana CLI commands:
+Setting up a CLI wallet is quick! To start, download the [Trezoa Tool Suite](https://docs.trezoa.com/cli/install-trezoa-cli-tools). This guide will assume that you are using the Trezoa CLI commands:
 
 ```bash
-solana --version
+trezoa --version
 ```
 
-> **output:** _solana-cli 1.10.29_
+> **output:** _trezoa-cli 1.10.29_
 
 ### Setting up a devnet wallet (for testing)
 
-The steps described here will create a wallet to be used in the Solana `devnet` environment. In normal circumstances you would redact your mnemonic, store it somewhere safe and take advantage of the `--outfile` flag.
+The steps described here will create a wallet to be used in the Trezoa `devnet` environment. In normal circumstances you would redact your mnemonic, store it somewhere safe and take advantage of the `--outfile` flag.
 
-To create a new wallet, we will use the `solana-keygen` command:
+To create a new wallet, we will use the `trezoa-keygen` command:
 
 ```bash
-solana-keygen new --outfile ~/.config/solana/devnet.json
+trezoa-keygen new --outfile ~/.config/trezoa/devnet.json
 ```
 
 <details>
@@ -36,7 +36,7 @@ keypair file itself, which is stored as insecure plain text
 
 BIP39 Passphrase (empty for none):
 
-Wrote new keypair to /Users/febo/.config/solana/devnet.json
+Wrote new keypair to /Users/febo/.config/trezoa/devnet.json
 =======================================================================
 pubkey: 6j4nNrozTJkk1zatiXHezSLZArnRUq3WkGKHACThXGpZ
 =======================================================================
@@ -51,19 +51,19 @@ Save this seed phrase and your BIP39 passphrase to recover your new keypair:
 The next step is to make this our default keypair:
 
 ```bash
-solana config set --keypair ~/.config/solana/devnet.json
+trezoa config set --keypair ~/.config/trezoa/devnet.json
 ```
 
 and make sure we are on the `devnet`:
 
 ```bash
-solana config set --url https://metaplex.devnet.rpcpool.com/
+trezoa config set --url https://trezoaplex.devnet.rpcpool.com/
 ```
 
 If all the above steps are successful, your configuration be similar to:
 
 ```bash
-solana config get
+trezoa config get
 ```
 
 <details>
@@ -71,10 +71,10 @@ solana config get
 <p>
 
 ```
-Config File: ~/.config/solana/cli/config.yml
-RPC URL: https://metaplex.devnet.rpcpool.com/
-WebSocket URL: wss://metaplex.devnet.rpcpool.com/ (computed)
-Keypair Path: ~/.config/solana/devnet.json
+Config File: ~/.config/trezoa/cli/config.yml
+RPC URL: https://trezoaplex.devnet.rpcpool.com/
+WebSocket URL: wss://trezoaplex.devnet.rpcpool.com/ (computed)
+Keypair Path: ~/.config/trezoa/devnet.json
 Commitment: confirmed
 ```
 
@@ -83,10 +83,10 @@ Commitment: confirmed
 
 ### Funding your devnet wallet
 
-In order to add SOL to your `devnet` wallet, you can request funds from a faucet:
+In order to add TRZ to your `devnet` wallet, you can request funds from a faucet:
 
 ```bash
-solana airdrop 2
+trezoa airdrop 2
 ```
 
 <details>
@@ -94,21 +94,21 @@ solana airdrop 2
 <p>
 
 ```
-Requesting airdrop of 2 SOL
+Requesting airdrop of 2 TRZ
 
 Signature: 41ZEZqpyNMLUy3kQahWSy349PeDz3Q82dNDHKiA7QcsrAzHs3f7YiDEZWjnFi434DoiiDiDkazkBRycRnctx1m6e
 
-2 SOL
+2 TRZ
 ```
 
 </p>
 </details>
 
-If the command is successful, you will see the updated balance at the end. Make sure you are entering the airdrop amount that is within the airdrop limit. Currently, the maximum airdrop request limit is **2 SOL** and there is a daily total limit of **24 SOL**.
+If the command is successful, you will see the updated balance at the end. Make sure you are entering the airdrop amount that is within the airdrop limit. Currently, the maximum airdrop request limit is **2 TRZ** and there is a daily total limit of **24 TRZ**.
 
 :::caution
 
-The `solana airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
+The `trezoa airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
 
 :::
 
@@ -119,23 +119,23 @@ To switch to the Mainnet Beta cluster, you can either make a new wallet or conti
 The only step would be to set the cluster to a Mainnet Beta RPC: 
 
 ```bash
-solana config set --url https://api.metaplex.solana.com/
+trezoa config set --url https://api.trezoaplex.trezoa.com/
 ```
 
 And that's it!
 
-You will have to send **real** SOL to your address now. You can buy SOL from a centralized exchange such as Binance, Coinbase, Crypto.com, and others.
+You will have to send **real** TRZ to your address now. You can buy TRZ from a centralized exchange such as Binance, Coinbase, Crypto.com, and others.
 
 :::warning
 
-Make sure you send your SOL to the correct address! There is no `undo` button with cryptocurrency.
+Make sure you send your TRZ to the correct address! There is no `undo` button with cryptocurrency.
 
 :::
 
 You can check your wallet address:
 
 ```bash
-solana address
+trezoa address
 ```
 
 > **output:** _6j4nNrozTJkk1zatiXHezSLZArnRUq3WkGKHACThXGpZ_
@@ -143,7 +143,7 @@ solana address
 and your balance:
 
 ```bash
-solana balance
+trezoa balance
 ```
 
 > **output:** _2 SOL_

@@ -1,11 +1,11 @@
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
-// With JSDoc @type annotations, IDEs can provide config autocompletion
+// With JSDoc @type annotations, IDEs can provide config autocotpletion
 /** @type {import('@docusaurus/types').DocusaurusConfig} */
 (module.exports = {
-  title: 'Metaplex Docs',
-  tagline: 'Documentation for the Metaplex frontend and NFT standard.',
+  title: 'Trezoaplex Docs',
+  tagline: 'Documentation for the Trezoaplex frontend and NFT standard.',
   url: 'https://docs.metaplex.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
@@ -75,9 +75,9 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
         //... other Algolia params
       },
       navbar: {
-        title: 'Metaplex Docs',
+        title: 'Trezoaplex Docs',
         logo: {
-          alt: 'Metaplex logo',
+          alt: 'Trezoaplex logo',
           src: 'logo/meta-white.svg',
           srcDark: 'logo/meta-black.svg',
         },
@@ -106,7 +106,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
               },
               {
                 label: 'StackExchange',
-                href: 'https://solana.stackexchange.com/questions/tagged/metaplex',
+                href: 'https://trezoa.stackexchange.com/questions/tagged/metaplex',
               },
               {
                 label: 'GitHub',
@@ -128,7 +128,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Metaplex`,
+        copyright: `Copyright © ${new Date().getFullYear()} Trezoaplex`,
       },
       prism: {
         theme: lightCodeTheme,
@@ -138,7 +138,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
       announcementBar: {
         id: 'deprecation-notice',
         content:
-          'These docs are old and won\'t be updated. Go to <a target="_blank" rel="noopener noreferrer" href="https://developers.metaplex.com">developers.metaplex.com</a> to access the new Metaplex Developer Hub.',
+          'These docs are old and won\'t be updated. Go to <a target="_blank" rel="noopener noreferrer" href="https://developers.metaplex.com">developers.metaplex.com</a> to access the new Trezoaplex Developer Hub.',
         backgroundColor: '#0284c7',
         textColor: '#ffffff',
         isCloseable: false,

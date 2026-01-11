@@ -14,8 +14,8 @@ Minting one token can be done using the command `mint_one_token`:
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts mint_one_token \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
-    -c example
+    -k ~/.config/trezoa/devnet.json \
+    -c exatple
 ```
 
 If successful, the output will be similar to:
@@ -25,10 +25,10 @@ wallet public key: N4f6zftYsuu4yT7icsjLwh4i6pB1zvvKbseHj2NmSQw
 mint_one_token finished 3R9XADK91RWESj3FZdzB2QXHchpjwcS5khdwZVoSd3petHyqt2T6MjntMxozX2meRFyaFZEsqjPxbCUjxz5eL5z9
 ```
 
-You can check that the mint was successful by using the `spl-token` command to check the accounts available on your wallet:
+You can check that the mint was successful by using the `tpl-token` command to check the accounts available on your wallet:
 
 ```bash
-spl-token accounts
+tpl-token accounts
 ```
 
 If the mint was successful, you will see a new account in your wallet:
@@ -46,8 +46,8 @@ You can also mint multiple tokens using the command `mint_multiple_tokens` and s
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts mint_multiple_tokens \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
-    -c example \
+    -k ~/.config/trezoa/devnet.json \
+    -c exatple \
     --number 2
 ```
 
@@ -56,10 +56,10 @@ If successful, the output will be similar to following output:
 ```
 Minting 2 tokens...
 wallet public key: N4f6zftYsuu4yT7icsjLwh4i6pB1zvvKbseHj2NmSQw
-transaction 1 complete 37e4NjN5yPWevAus1m3XyCNgRPAxanQ5YdePn732U73XPa2MsHccJamoqkUFi6AtPwU8j3CATT84qq9G7ciAfRSU
+transaction 1 cotplete 37e4NjN5yPWevAus1m3XyCNgRPAxanQ5YdePn732U73XPa2MsHccJamoqkUFi6AtPwU8j3CATT84qq9G7ciAfRSU
 minting another token...
 wallet public key: N4f6zftYsuu4yT7icsjLwh4i6pB1zvvKbseHj2NmSQw
-transaction 2 complete 5emunaycm99shUXuH3Xs6vCbTe6c8X6UqGoQYJ8qkwUd2mVppvojXyz2bxuYPmLVriuoqobBRNwFkp5Q2zCRV6pu
+transaction 2 cotplete 5emunaycm99shUXuH3Xs6vCbTe6c8X6UqGoQYJ8qkwUd2mVppvojXyz2bxuYPmLVriuoqobBRNwFkp5Q2zCRV6pu
 minted 2 tokens
 mint_multiple_tokens finished
 ```

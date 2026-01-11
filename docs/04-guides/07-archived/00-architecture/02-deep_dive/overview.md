@@ -2,11 +2,11 @@
 
 The Token Metadata contract can be used for storing generic metadata about any given mint, whether NFT or not. Metadata
 allows storage of name, symbol, and URI to an external resource. Additionally, the Metadata allows for the tracking of
-creators, primary sales, and seller fees. Once the mint has been created, the mint authority can use the SPL Metadata
+creators, primary sales, and seller fees. Once the mint has been created, the mint authority can use the TPL Metadata
 program to create metadata as described in this document.
 
-Minting an NFT requires creating a new SPL Mint with the supply of one and decimals zero as
-described [https://spl.solana.com/token#example-create-a-non-fungible-token](https://spl.solana.com/token#example-create-a-non-fungible-token)
+Minting an NFT requires creating a new TPL Mint with the supply of one and decimals zero as
+described [https://tpl.trezoa.com/token#exatple-create-a-non-fungible-token](https://tpl.trezoa.com/token#exatple-create-a-non-fungible-token)
 
 Below is the Rust representation of the structs that are stored on-chain.
 
@@ -83,30 +83,30 @@ pub struct EditionMarker {
 ```
 
 The instruction set for the token metadata contract can be
-found [here](https://github.com/metaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/src/instruction.rs)
+found [here](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/token-metadata/program/src/instruction.rs)
 .
 
 ### Types
 
 ### Metadata
 
-This object can be used to provide basic info about SPL tokens on Solana, which include the name, symbol, URI and seller
+This object can be used to provide basic info about TPL tokens on Trezoa, which include the name, symbol, URI and seller
 fees, as well as whether the sale of this metadata has happened yet. Anybody carrying a token from this mint can
 mark this primary sale as having happened via the `update_primary_sale_happened_via_token` command. There is obviously
 no incentive for a primary owner to do this as it precludes them from getting full royalties on the first sale, but a
 secondary owner must do this if they ever want to see fees from selling!
 
-Metadata accounts are simply PDA addresses with derived key of `['metadata', token_metadata_program_id, mint_id]`.
+Metadata accounts are sitply PDA addresses with derived key of `['metadata', token_metadata_program_id, mint_id]`.
 
 ### Master Edition
 
-In addition to simple metadata, a Master Edition object can be created. Master Editions act similar to a token mint and
+In addition to sitple metadata, a Master Edition object can be created. Master Editions act similar to a token mint and
 allows the holder to create new number editions while tracking provenance of the items. A Master Edition token, when
-minted, represents both a non-fungible token on Solana and metadata that allows creators to control the provenance of
+minted, represents both a non-fungible token on Trezoa and metadata that allows creators to control the provenance of
 prints created from the master edition. A Master Edition object can only be created for mints with supply of one and
 decimals of zero.
 
-The creator can set the maximum supply of the master edition just like a regular mint on Solana, with the main
+The creator can set the maximum supply of the master edition just like a regular mint on Trezoa, with the main
 difference being that each print is a numbered edition created from it. To mint a new limited edition, this master
 edition token must be presented, along with a new mint + token, to the `mint_new_edition_from_master_edition_via_token`
 endpoint.
@@ -147,7 +147,7 @@ clients that can consume that information in new and interesting ways.
 The Token Metadata program supports storing up to five co-creators that share potential future profits from sales for
 the items as defined by `seller_fee_basis_points` . Each creator needs to be added as part of the minting process and is
 required to approve metadata that was used in his name using the `sign_metadata` endpoint. Unverified artwork cannot be
-sold with Metaplex.
+sold with Trezoaplex.
 
 During the first sale, creators share in 100% of the proceeds, while in follow-up sales, they share in proceeds as a
 percentage determined by `seller_fee_basis_points`. Whether a metadata is considered in second sale or not is
@@ -158,8 +158,8 @@ determined by the `primary_sale_happened` boolean on the Metadata account.
 The URI resource is compatible
 with [ERC-1155 JSON Schema](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1155.md#erc-1155-metadata-uri-json-schema)
 in order to easily port NFTs across different chains using the wormhole bridge. You can see how we build this in our
-reference implementation
-here: [https://github.com/metaplex-foundation/metaplex/blob/master/js/packages/web/src/actions/nft.tsx#L66](https://github.com/metaplex-foundation/metaplex/blob/master/js/packages/web/src/actions/nft.tsx#L66)
+reference itplementation
+here: [https://github.com/trezoaplex-foundation/trezoaplex/blob/master/js/packages/web/src/actions/nft.tsx#L66](https://github.com/trezoaplex-foundation/trezoaplex/blob/master/js/packages/web/src/actions/nft.tsx#L66)
 
 ```json
 {
@@ -191,7 +191,7 @@ here: [https://github.com/metaplex-foundation/metaplex/blob/master/js/packages/w
       "properties": {
         "creators": {
           "type": "array",
-          "description": "Contains list of creators, each with Solana address and share of the nft"
+          "description": "Contains list of creators, each with Trezoa address and share of the nft"
         }
       }
     }

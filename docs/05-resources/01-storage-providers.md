@@ -2,13 +2,13 @@
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/storage-providers).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/storage-providers).**
 
 :::
 
 NFTs are meant to live forever, being bought, sold, held and enjoyed for the
 rest of time. As such, the storage on which your assets are written should be
-_permanent_. NFTs created through Metaplex are written to scalable, durable,
+_permanent_. NFTs created through Trezoaplex are written to scalable, durable,
 permanent, censorship resistant storage by default, but there are other options
 available too. Let's take a look.
 
@@ -33,7 +33,7 @@ Storage fees are based on the total size of the files you upload to the network 
 The cumulative size of these files (in bytes) is submitted to the [Arweave
 storage cost estimation service][arweave price service] which returns the real
 time estimated fee for storage, priced in [winstons][]. We then convert the
-winstons to SOL for payment.
+winstons to TRZ for payment.
 
 ##### Arweave storage calculator
 
@@ -81,11 +81,11 @@ NFT.Storage currently supports files up to 31 Gib and does not charge for storag
 
 NFT.Storage is currently supported in [Sugar][sugar]. Please see the [Sugar storage guide][sugar nft.storage] for details about the configuration settings to use.
 
-For more information about using NFT.Storage with CandyMachine, see the [NFT.Storage documentation on Metaplex][nft.storage metaplex doc].
+For more information about using NFT.Storage with CandyMachine, see the [NFT.Storage documentation on Trezoaplex][nft.storage trezoaplex doc].
 
 ### Shadow Drive
 
-The [GenesysGo Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview) is a decentralized storage network designed to run in parallel to, and integrate seamlessly with, Solana. Storage fees are paid in the SPL token, SHDW, and allow immutable or mutable storage of data.
+The [GenesysGo Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview) is a decentralized storage network designed to run in parallel to, and integrate seamlessly with, Trezoa. Storage fees are paid in the TPL token, SHDW, and allow immutable or mutable storage of data.
 
 ### Looking for another storage option?
 
@@ -93,11 +93,11 @@ Check out [Bring Your Own Uploader](/developer-tools/sugar/developer/bring-your-
 
 [arweave]: https://arweave.org
 [arweave price service]: https://node1.bundlr.network/price/0
-[repo]: https://github.com/metaplex-foundation/metaplex
+[repo]: https://github.com/trezoaplex-foundation/trezoaplex
 [ipfs]: https://ipfs.io/
 [winstons]: https://docs.arweave.org/developers/server/http-api#ar-and-winston
 [s3]: https://aws.amazon.com/s3/
 [arweave path manifest]: https://github.com/ArweaveTeam/arweave/wiki/Path-Manifests
 [sugar nft.storage]: /developer-tools/sugar/reference/upload-methods#nft.storage
-[nft.storage metaplex doc]: https://nft.storage/docs/how-to/mint-solana
+[nft.storage trezoaplex doc]: https://nft.storage/docs/how-to/mint-trezoa
 [sugar]: /developer-tools/sugar/

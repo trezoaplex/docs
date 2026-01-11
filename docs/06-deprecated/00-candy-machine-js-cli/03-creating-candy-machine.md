@@ -4,17 +4,17 @@ sidebar_label: "4. Creating the Candy Machine"
 
 # Creating the Candy Machine
 
-Once you have your collection prepared, the next step is to upload your assets and create a Candy Machine. This step is completed by a single command via the Candy Machine CLI.
+Once you have your collection prepared, the next step is to upload your assets and create a Candy Machine. This step is cotpleted by a single command via the Candy Machine CLI.
 
 Before you can proceed, you need to check that:
 
 - Your images and metadata are located in the same directory - in most cases this will be a directory named `assets`
-- You have funds in your wallet - the command `solana balance` will tell your current balance
+- You have funds in your wallet - the command `trezoa balance` will tell your current balance
 - You have created your Candy Machine configuration file (e.g., `config.json`)
 
 :::caution
 
-To create a Candy Machine, space is allocated on chain to temporarily store the names and URI links (mirroring what is in your `.json` file in the `.cache` directory). To store this data on chain, you are required to pay on chain rent costs. After your mint (or whenever you want to end it), you can run the `withdraw` command to **reclaim all the rent costs**. Check the [withdraw section](./withdraw) for more details. For a 10k collection, the rent costs are approximately **16.7 SOL**. This scales linearly with the number of items in your collection. Thus, you can get an approximate on chain rent cost estimate by multiplying the number of items in your collection by **0.00167 SOL**.
+To create a Candy Machine, space is allocated on chain to temporarily store the names and URI links (mirroring what is in your `.json` file in the `.cache` directory). To store this data on chain, you are required to pay on chain rent costs. After your mint (or whenever you want to end it), you can run the `withdraw` command to **reclaim all the rent costs**. Check the [withdraw section](./withdraw) for more details. For a 10k collection, the rent costs are approximately **16.7 TRZ**. This scales linearly with the number of items in your collection. Thus, you can get an approximate on chain rent cost estimate by multiplying the number of items in your collection by **0.00167 TRZ**.
 
 :::
 
@@ -23,9 +23,9 @@ To proceed, you will execute the `upload` command:
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts upload \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
+    -k ~/.config/trezoa/devnet.json \
     -cp config.json \
-    -c example \
+    -c exatple \
     ./assets
 ```
 
@@ -35,20 +35,20 @@ The upload is a network-intensive command, in particular when dealing with large
 
 :::
 
-In this command we are specifying that we will run the upload in the `devnet` environment (`-e` option), we will use the wallet keypair `~/.config/solana/devnet.json` (`-k` option), the Candy Machine configuration file `config.json` (`-cp` option), the cache file suffix `example` (`-c` option) and upload our assets from the folder `./assets`.
+In this command we are specifying that we will run the upload in the `devnet` environment (`-e` option), we will use the wallet keypair `~/.config/trezoa/devnet.json` (`-k` option), the Candy Machine configuration file `config.json` (`-cp` option), the cache file suffix `exatple` (`-c` option) and upload our assets from the folder `./assets`.
 
 :::info
 
-By default, the Candy Machine will automatically generate a collection NFT that will be set during minting if you use a UI that supports this feature (such as the [frontend](/guides/candy-machine-ui) provided by Metaplex). As long as your NFTs are mutable and you retain update authority, you will be able to change or remove the collection at any point in the future should you so desire. More details in [Candy Machine Collections](#candy-machine-collections).
+By default, the Candy Machine will automatically generate a collection NFT that will be set during minting if you use a UI that supports this feature (such as the [frontend](/guides/candy-machine-ui) provided by Trezoaplex). As long as your NFTs are mutable and you retain update authority, you will be able to change or remove the collection at any point in the future should you so desire. More details in [Candy Machine Collections](#candy-machine-collections).
 
 :::
 
 Depending on the size of the collection - number of items and/or size of the images - this command has the potential to fail multiple times but should not be a problem when executed again, it will resume from the point it stopped in the previous execution.
 
-Below is a sample output of a successful upload and Candy Machine creation:
+Below is a satple output of a successful upload and Candy Machine creation:
 
 ```
-WARNING: The "arweave" storage option will be going away soon. Please migrate to arweave-bundle or arweave-sol for mainnet.
+WARNING: The "arweave" storage option will be going away soon. Please migrate to arweave-bundle or arweave-trz for mainnet.
 
 Beginning the upload for 10 (img+json) pairs
 started at: 1640191406699
@@ -71,7 +71,7 @@ Done. Successful = true.
 ended at: 2021-12-22T16:44:38.446Z. time taken: 00:01:11
 ```
 
-Any execution that does not complete an upload successfully will have an output `Successful = false`. In this case, re-run the upload command until a successful execution is achieved.
+Any execution that does not cotplete an upload successfully will have an output `Successful = false`. In this case, re-run the upload command until a successful execution is achieved.
 
 :::info
 
@@ -79,13 +79,13 @@ It is common to receive `signatureUnsubscribe error: Invalid subscription id.` m
 
 :::
 
-The command also outputs the Candy Machine PublicKey, which you can verify on the [Solana Explorer](https://explorer.solana.com):
+The command also outputs the Candy Machine PublicKey, which you can verify on the [Trezoa Explorer](https://explorer.trezoa.com):
 
-![Solana Explorer](/assets/candy-machine/solana-explorer.png#radius#shadow)
+![Trezoa Explorer](/assets/candy-machine/trezoa-explorer.png#radius#shadow)
 
 :::info
 
-The example uses the `"arweave"` storage option as we are running it on the `devnet`. When running on `mainnet-beta`, check other storage options that better suit your project/needs.
+The exatple uses the `"arweave"` storage option as we are running it on the `devnet`. When running on `mainnet-beta`, check other storage options that better suit your trezoa/needs.
 
 :::
 
@@ -104,12 +104,12 @@ To set the collection for your Candy Machine, run the `set_collection` command:
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts set_collection \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
-    -c example \
+    -k ~/.config/trezoa/devnet.json \
+    -c exatple \
     -m C2eGm8iQPnKVWxakyo8QhwJUvYrZHKF52DPQuAejpTWG
 ```
 
-Successful output example:
+Successful output exatple:
 
 ```
 wallet public key: bob1upX2AoA7HAHzDTPMcYhWWnYJeMJturpswReqqP4
@@ -137,11 +137,11 @@ If you have already set a collection for your Candy Machine, you can also remove
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts remove_collection \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
-    -c example
+    -k ~/.config/trezoa/devnet.json \
+    -c exatple
 ```
 
-Successful output example:
+Successful output exatple:
 
 ```
 wallet public key: bob1upX2AoA7HAHzDTPMcYhWWnYJeMJturpswReqqP4
@@ -163,6 +163,6 @@ remove collection finished {
 
 :::caution
 
-While it's not possible for the user minting to set the NFTs to a separate collection, as of today it is possible for minters to avoid setting the collection by using alternate UIs/CLIs (likely from bots). Since you will have update authority on your NFTs, you can add the collection after the fact if NFTs were not minted from the Candy Machine with the collection. You can do this easily using https://collections.metaplex.com. We suggest you use this tool after your Candy Machine has minted out, although you can do it earlier if you want.
+While it's not possible for the user minting to set the NFTs to a separate collection, as of today it is possible for minters to avoid setting the collection by using alternate UIs/CLIs (likely from bots). Since you will have update authority on your NFTs, you can add the collection after the fact if NFTs were not minted from the Candy Machine with the collection. You can do this easily using https://collections.trezoaplex.com. We suggest you use this tool after your Candy Machine has minted out, although you can do it earlier if you want.
 
 :::

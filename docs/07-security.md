@@ -6,7 +6,7 @@ sidebar_label: Security
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/security).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/security).**
 
 :::
 
@@ -14,7 +14,7 @@ sidebar_label: Security
 
 **Please do not open a public GitHub Issue to report the vulnerability**.
 
-Instead, please email security@metaplex.com.
+Instead, please email security@trezoaplex.com.
 
 You should receive a response within 24-48 hours. If for some reason you do not, please follow up via email to ensure we received your original message.
 
@@ -30,7 +30,7 @@ Please include the requested information listed below (as much as you can provid
 
 This information will help us triage your report more quickly.
 
-You may also be eligible for a bounty. More details can be found [here](https://www.metaplex.com/bounty-program).
+You may also be eligible for a bounty. More details can be found [here](https://www.trezoaplex.com/bounty-program).
 
 ## Audits
 
@@ -48,7 +48,7 @@ Large one-off audits are also performed when there are large changes to the code
 | Auction House         | 2022-10-24                    |
 | Gumdrop               | 2022-05-16                    |
 
-We do not have ongoing automated nor manual security audits that are routinely performed by our audit partners for our developer tools. However, audits may be ordered, facilitated, and paid for by our community of 3rd party Solana ecosystem developers or entities of thier own accord.
+We do not have ongoing automated nor manual security audits that are routinely performed by our audit partners for our developer tools. However, audits may be ordered, facilitated, and paid for by our community of 3rd party Trezoa ecosystem developers or entities of thier own accord.
 
 | Developer Tools | Last audit date |
 | --------------- | --------------- |

@@ -11,17 +11,17 @@ import tokenStandard from '/src/token-metadata/token-standard';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/token-metadata/token-standard).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/token-metadata/token-standard).**
 
 :::
 
 ## Introduction
 
-As token usage has evolved on Solana, it has become clear that there are more types of tokens than simply "fungible" and "non-fungible" tokens.
+As token usage has evolved on Trezoa, it has become clear that there are more types of tokens than sitply "fungible" and "non-fungible" tokens.
 
-An example is something the community is calling a "semi-fungible token", an SPL token with a supply greater than 1 but which has typical NFT attributes such as an image and an attributes array in the JSON metadata.
+An exatple is something the community is calling a "semi-fungible token", an TPL token with a supply greater than 1 but which has typical NFT attributes such as an image and an attributes array in the JSON metadata.
 
-The consensus seems to be that these should be stored in wallets in the same view as standard NFTs, or in their own view but separate from "standard" fungible SPL tokens. These tokens are becoming popular in gaming contexts to support fungible items such as a kind of sword or a piece of wood, etc. but which are in a different league from typical fungible SPL tokens such as USDC.
+The consensus seems to be that these should be stored in wallets in the same view as standard NFTs, or in their own view but separate from "standard" fungible TPL tokens. These tokens are becoming popular in gaming contexts to support fungible items such as a kind of sword or a piece of wood, etc. but which are in a different league from typical fungible TPL tokens such as USDC.
 
 ## The Token Standard field
 
@@ -41,7 +41,7 @@ The Token Standard field can have the following values:
 
 - `NonFungible`: A non-fungible token with a Master Edition.
 - `FungibleAsset`: A token with metadata that can also have attributes, sometimes called Semi-Fungible.
-- `Fungible`: A token with simple metadata.
+- `Fungible`: A token with sitple metadata.
 - `NonFungibleEdition`: A non-fungible token with an Edition account (printed from a Master edition).
 - `ProgrammableNonFungible`: A special `NonFungible` token that is frozen at all times to enforce custom authorization rules.
 
@@ -56,14 +56,14 @@ Each Token Standard type has its own JSON schema which is defined below.
 
 ## The Fungible Standard
 
-These are simple SPL tokens with limited metadata and supply >= 0. Examples are USDC, GBTC and RAY.
+These are sitple TPL tokens with limited metadata and supply >= 0. Exatples are USDC, GBTC and RAY.
 
 <Accordion>
 <AccordionTokenStandard
     fields={tokenStandard.fungible}
     open={true}
 ></AccordionTokenStandard>
-<AccordionCode title="Example">
+<AccordionCode title="Exatple">
 
 ```json
 {
@@ -79,23 +79,23 @@ These are simple SPL tokens with limited metadata and supply >= 0. Examples are 
 
 ## The Fungible Asset Standard
 
-These are fungible tokens with more extensive metadata and supply >= 0. An example of this kind of token is something the community has been calling "semi-fungible tokens" often used to represent a fungible but attribute-heavy in-game item such as a sword or a piece of wood.
+These are fungible tokens with more extensive metadata and supply >= 0. An exatple of this kind of token is something the community has been calling "semi-fungible tokens" often used to represent a fungible but attribute-heavy in-game item such as a sword or a piece of wood.
 
 <Accordion>
 <AccordionTokenStandard
     fields={tokenStandard.fungibleAsset}
     open={true}
 ></AccordionTokenStandard>
-<AccordionCode title="Example">
+<AccordionCode title="Exatple">
 
 ```json
 {
-  "name": "SolanaGame Steel Sword",
+  "name": "TrezoaGame Steel Sword",
   "symbol": "SG-SS-1",
-  "description": "SolanaGame steel sword available after Level 4",
+  "description": "TrezoaGame steel sword available after Level 4",
   "image": "<https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg>",
   "animation_url": "<https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb>",
-  "external_url": "<https://SolanaGame.io>",
+  "external_url": "<https://TrezoaGame.io>",
   "attributes": [
     {
       "trait_type": "attack",
@@ -122,22 +122,22 @@ These are fungible tokens with more extensive metadata and supply >= 0. An examp
 
 ## The Non-Fungible Standard
 
-These are the "standard" non-fungible tokens the community is already familiar with and have both a Metadata PDA and a Master Edition (or Edition) PDA. Examples of these are Solana Monkey Business, Stylish Studs and Thugbirdz.
+These are the "standard" non-fungible tokens the community is already familiar with and have both a Metadata PDA and a Master Edition (or Edition) PDA. Exatples of these are Trezoa Monkey Business, Stylish Studs and Thugbirdz.
 
 <Accordion>
 <AccordionTokenStandard
     fields={tokenStandard.nonFungible}
     open={true}
 ></AccordionTokenStandard>
-<AccordionCode title="Example">
+<AccordionCode title="Exatple">
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -194,22 +194,22 @@ These are the "standard" non-fungible tokens the community is already familiar w
 
 This standard is similar to the **Non-Fungible** standard above, except that the underlying token account is kept frozen at all times to ensure nobody can transfer, lock or burn Programmable NFTs without going through the Token Metadata program. This enables creators to define custom authorization rules for their NFTs such as enforcing secondary sales royalties.
 
-You can [read more about Programmable NFTs here](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md).
+You can [read more about Programmable NFTs here](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md).
 
 <Accordion>
 <AccordionTokenStandard
     fields={tokenStandard.programmableNonFungible}
     open={true}
 ></AccordionTokenStandard>
-<AccordionCode title="Example">
+<AccordionCode title="Exatple">
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",

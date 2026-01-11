@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/insert-items).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/insert-items).**
 
 :::
 
@@ -35,17 +35,17 @@ Additionally, tools like [Sugar](/developer-tools/sugar/guides/sugar-for-cmv3) m
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-Umi ships with an `uploader` interface that can be used to upload JSON data to the storage provider of your choice. For instance, this is how you'd select the NFT.Storage implementation of the uploader interface.
+Umi ships with an `uploader` interface that can be used to upload JSON data to the storage provider of your choice. For instance, this is how you'd select the NFT.Storage itplementation of the uploader interface.
 
 ```ts
-import { nftStorage } from "@metaplex-foundation/umi-uploader-nft-storage";
+import { nftStorage } from "@trezoaplex-foundation/umi-uploader-nft-storage";
 umi.use(nftStorage());
 ```
 
 You may then use the `upload` and `uploadJson` methods of the `uploader` interface to upload your assets and their JSON metadata.
 
 ```ts
-import { createGenericFileFromBrowserFile } from "@metaplex-foundation/umi";
+import { createGenericFileFromBrowserFile } from "@trezoaplex-foundation/umi";
 
 // Upload the asset.
 const file = await createGenericFileFromBrowserFile(event.target.files[0]);
@@ -70,9 +70,9 @@ To upload some JSON metadata using the JS SDK, you should first select your pref
 
 ```tsx
 // NFT.Storage is an external plugin so you must first install it:
-// npm install @metaplex-foundation/js-plugin-nft-storage
+// npm install @trezoaplex-foundation/js-plugin-nft-storage
 
-import { nftStorage } from "@metaplex-foundation/js-plugin-nft-storage";
+import { nftStorage } from "@trezoaplex-foundation/js-plugin-nft-storage";
 metaplex.use(nftStorage());
 ```
 
@@ -87,14 +87,14 @@ const { uri } = await metaplex.nfts().uploadMetadata({
 });
 ```
 
-If the assets inside your JSON metadata also need to be uploaded to the same storage provider, you may give a [`MetaplexFile`](https://metaplex-foundation.github.io/js/types/js.MetaplexFile.html) instead of a URI and it will upload it for you. For instance, here’s how you would upload some JSON metadata using a file uploaded in the browser.
+If the assets inside your JSON metadata also need to be uploaded to the same storage provider, you may give a [`TrezoaplexFile`](https://metaplex-foundation.github.io/js/types/js.TrezoaplexFile.html) instead of a URI and it will upload it for you. For instance, here’s how you would upload some JSON metadata using a file uploaded in the browser.
 
 ```tsx
 // Uploading some JSON metadata and its assets (here, in the browser).
 const { uri } = await metaplex.nfts().uploadMetadata({
   name: "My NFT #1",
   description: "My description",
-  image: await toMetaplexFileFromBrowser(event.target.files[0]),
+  image: await toTrezoaplexFileFromBrowser(event.target.files[0]),
 });
 ```
 
@@ -125,27 +125,27 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: "My NFT #1", uri: "https://example.com/nft1.json" },
-    { name: "My NFT #2", uri: "https://example.com/nft2.json" },
+    { name: "My NFT #1", uri: "https://exatple.com/nft1.json" },
+    { name: "My NFT #2", uri: "https://exatple.com/nft2.json" },
   ],
 }).sendAndConfirm(umi);
 ```
 
-To simply append items to the end of the currently loaded items, you may using the `candyMachine.itemsLoaded` property as the index like so.
+To sitply append items to the end of the currently loaded items, you may using the `candyMachine.itemsLoaded` property as the index like so.
 
 ```ts
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: candyMachine.itemsLoaded,
   configLines: [
-    { name: "My NFT #3", uri: "https://example.com/nft3.json" },
-    { name: "My NFT #4", uri: "https://example.com/nft4.json" },
-    { name: "My NFT #5", uri: "https://example.com/nft5.json" },
+    { name: "My NFT #3", uri: "https://exatple.com/nft3.json" },
+    { name: "My NFT #4", uri: "https://exatple.com/nft4.json" },
+    { name: "My NFT #5", uri: "https://exatple.com/nft5.json" },
   ],
 }).sendAndConfirm(umi);
 ```
 
-API References: [addConfigLines](https://mpl-candy-machine-js-docs.vercel.app/functions/addConfigLines.html)
+API References: [addConfigLines](https://tpl-candy-machine-js-docs.vercel.app/functions/addConfigLines.html)
 
 </div>
 </AccordionItem>
@@ -158,9 +158,9 @@ Here’s how you can insert items into a Candy Machine using the JS SDK.
 await metaplex.candyMachines().insertItems({
   candyMachine,
   items: [
-    { name: "My NFT #1", uri: "https://example.com/nft1.json" },
-    { name: "My NFT #2", uri: "https://example.com/nft2.json" },
-    { name: "My NFT #3", uri: "https://example.com/nft3.json" },
+    { name: "My NFT #1", uri: "https://exatple.com/nft1.json" },
+    { name: "My NFT #2", uri: "https://exatple.com/nft2.json" },
+    { name: "My NFT #3", uri: "https://exatple.com/nft3.json" },
   ],
 });
 ```
@@ -172,9 +172,9 @@ await metaplex.candyMachines().insertItems({
   candyMachine,
   index: 3,
   items: [
-    { name: "My NFT #4", uri: "https://example.com/nft4.json" },
-    { name: "My NFT #5", uri: "https://example.com/nft5.json" },
-    { name: "My NFT #6", uri: "https://example.com/nft6.json" },
+    { name: "My NFT #4", uri: "https://exatple.com/nft4.json" },
+    { name: "My NFT #5", uri: "https://exatple.com/nft5.json" },
+    { name: "My NFT #6", uri: "https://exatple.com/nft6.json" },
   ],
 });
 ```
@@ -205,7 +205,7 @@ await create(umi, {
   configLineSettings: some({
     prefixName: "My NFT #",
     nameLength: 4,
-    prefixUri: "https://example.com/nft",
+    prefixUri: "https://exatple.com/nft",
     uriLength: 9,
     isSequential: false,
   }),
@@ -226,7 +226,7 @@ await addConfigLines(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [addConfigLines](https://mpl-candy-machine-js-docs.vercel.app/functions/addConfigLines.html)
+API References: [addConfigLines](https://tpl-candy-machine-js-docs.vercel.app/functions/addConfigLines.html)
 
 </div>
 </AccordionItem>
@@ -236,7 +236,7 @@ API References: [addConfigLines](https://mpl-candy-machine-js-docs.vercel.app/fu
 Here’s how to insert items whilst using prefixes via the JS SDK.
 
 ```tsx
-import { toBigNumber } from '@metaplex-foundation/js';
+import { toBigNumber } from '@trezoaplex-foundation/js';
 
 const { candyMachine } = await metaplex.candyMachines().create({
   candyMachine,
@@ -245,7 +245,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
     type: 'configLines',
     prefixName: 'My NFT #',
     nameLength: 4,
-    prefixUri: 'https://example.com/nft',
+    prefixUri: 'https://exatple.com/nft',
     uriLength: 9,
     isSequential: true,
   },
@@ -275,23 +275,23 @@ When inserting items, you may provide the position in which these items should b
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-The following examples show how you can insert three items and, later on, update the second item inserted.
+The following exatples show how you can insert three items and, later on, update the second item inserted.
 
 ```ts
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: "My NFT #1", uri: "https://example.com/nft1.json" },
-    { name: "My NFT #2", uri: "https://example.com/nft2.json" },
-    { name: "My NFT #3", uri: "https://example.com/nft3.json" },
+    { name: "My NFT #1", uri: "https://exatple.com/nft1.json" },
+    { name: "My NFT #2", uri: "https://exatple.com/nft2.json" },
+    { name: "My NFT #3", uri: "https://exatple.com/nft3.json" },
   ],
 }).sendAndConfirm(umi);
 
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 1,
-  configLines: [{ name: "My NFT #X", uri: "https://example.com/nftX.json" }],
+  configLines: [{ name: "My NFT #X", uri: "https://exatple.com/nftX.json" }],
 }).sendAndConfirm(umi);
 
 candyMachine = await fetchCandyMachine(candyMachine.publicKey);
@@ -300,29 +300,29 @@ candyMachine.items[1].name; // "My NFT #X"
 candyMachine.items[2].name; // "My NFT #3"
 ```
 
-API References: [addConfigLines](https://mpl-candy-machine-js-docs.vercel.app/functions/addConfigLines.html)
+API References: [addConfigLines](https://tpl-candy-machine-js-docs.vercel.app/functions/addConfigLines.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-The following examples show how you can insert 3 items and, later on, update the second item inserted.
+The following exatples show how you can insert 3 items and, later on, update the second item inserted.
 
 ```tsx
 await metaplex.candyMachines().insertItems({
   candyMachine,
   items: [
-    { name: "My NFT #1", uri: "https://example.com/nft1.json" },
-    { name: "My NFT #2", uri: "https://example.com/nft2.json" },
-    { name: "My NFT #3", uri: "https://example.com/nft3.json" },
+    { name: "My NFT #1", uri: "https://exatple.com/nft1.json" },
+    { name: "My NFT #2", uri: "https://exatple.com/nft2.json" },
+    { name: "My NFT #3", uri: "https://exatple.com/nft3.json" },
   ],
 });
 
 await metaplex.candyMachines().insertItems({
   candyMachine,
   index: 1,
-  items: [{ name: "My NFT #X", uri: "https://example.com/nftX.json" }],
+  items: [{ name: "My NFT #X", uri: "https://exatple.com/nftX.json" }],
 });
 
 candyMachine = await metaplex.candyMachines().refresh(candyMachine);

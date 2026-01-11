@@ -6,7 +6,7 @@ description: "The different options for Trifle composition rules."
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/fusion/constraint-types).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/fusion/constraint-types).**
 
 :::
 
@@ -14,7 +14,7 @@ description: "The different options for Trifle composition rules."
 
 No requirements and allows transferring in any token.
 
-## Metaplex Certified Collections
+## Trezoaplex Certified Collections
 
 The token must belong to a specific Collection.
 

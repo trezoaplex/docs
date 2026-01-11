@@ -1,5 +1,5 @@
 import React from "react";
-import { calculate } from "@metaplex/arweave-cost";
+import { calculate } from "@trezoaplex/arweave-cost";
 import { useState } from "react";
 
 function ArweaveCostEstimator() {
@@ -14,9 +14,9 @@ function ArweaveCostEstimator() {
     const result = await calculate([bytes]);
     console.log(result);
 
-    const sol =
-      Math.round((result.solana + Number.EPSILON) * 100000000) / 100000000;
-    setCost(sol);
+    const trz =
+      Math.round((result.trezoa + Number.EPSILON) * 100000000) / 100000000;
+    setCost(trz);
   };
 
   return (
@@ -40,7 +40,7 @@ function ArweaveCostEstimator() {
           <span style={{ display: "inline-block" }}>
             Estimated Arweave storage cost:
           </span>
-          <span>{cost}</span>&nbsp;SOL
+          <span>{cost}</span>&nbsp;TRZ
         </div>
         <p style={{ color: "#888", fontSize: "0.8em", margin: "10px 0 0" }}>
           <em>

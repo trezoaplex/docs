@@ -1,6 +1,6 @@
 # Installation
 
-To install, either download a binary, install from Crates.io, or install from source. Non-technical users will typically find using a pre-built binary to be simpler.
+To install, either download a binary, install from Crates.io, or install from source. Non-technical users will typically find using a pre-built binary to be sitpler.
 
 :::info
 
@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 
 Run this install script in your terminal:
 ```bash
-bash <(curl -sSf https://sugar.metaplex.com/install.sh)
+bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 ```
 
 This will install the binary to your machine and add it to your PATH. You will be asked which version you want to use. V1.x is for Candy Machine v2, V2.x is for Candy Machine v3. We recommend to use the latest version.
@@ -38,7 +38,7 @@ This will install the binary to your machine and add it to your PATH. You will b
 
    ![Properties.PNG](/assets/sugar/Properties.png#radius#shadow)
 
-4. If you trust the Metaplex developer team, check the `Unblock` button as show in the image below. This will allow you to run this binary on your computer since Microsoft does not trust it automatically.
+4. If you trust the Trezoaplex developer team, check the `Unblock` button as show in the image below. This will allow you to run this binary on your computer since Microsoft does not trust it automatically.
 
    ![Unblock.PNG](/assets/sugar/Unblock.png#radius#shadow)
 
@@ -46,13 +46,13 @@ This will install the binary to your machine and add it to your PATH. You will b
 
 6. Double-click the executable file, and it will open a terminal and begin to install Sugar.
 
-7. If everything completed successfully you will get a message saying so.
+7. If everything cotpleted successfully you will get a message saying so.
 
    ![installed.PNG](/assets/sugar/installed.png#radius#shadow)
 
 8. Try running `sugar` in your terminal and see if it prints a list of commands you can use. If so you're good to go!
 
-9. Report any errors to the `#sugar` channel on the [Metaplex Discord](https://discord.gg/metaplex).
+9. Report any errors to the `#sugar` channel on the [Trezoaplex Discord](https://discord.gg/metaplex).
    
 :::info
 
@@ -87,7 +87,7 @@ In order to install sugar from Crates.io, you will need to have [Rust](https://w
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-After the installation completes, running:
+After the installation cotpletes, running:
 
 ```bash
 rustc --version
@@ -111,7 +111,7 @@ In order to build Sugar from the source code, you will need to have [Rust](https
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-After the installation completes, running:
+After the installation cotpletes, running:
 
 ```bash
 rustc --version

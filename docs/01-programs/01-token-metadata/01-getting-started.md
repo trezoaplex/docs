@@ -2,17 +2,17 @@
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/token-metadata/getting-started).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/token-metadata/getting-started).**
 
 :::
 
-Like any Solana program, one can interact with the Token Metadata program by sending UDP packets to the network or by using the API provided by RPC nodes. However, this is not a great developer experience and, as such, this page aims to help you get started with the Token Metadata program in a much more developer-friendly way.
+Like any Trezoa program, one can interact with the Token Metadata program by sending UDP packets to the network or by using the API provided by RPC nodes. However, this is not a great developer experience and, as such, this page aims to help you get started with the Token Metadata program in a much more developer-friendly way.
 
 ## JavaScript SDK
 
-When developing for the web or using [Node.js](https://nodejs.org/en/), one of the easiest ways to interact with the Token Metadata program — and other Metaplex programs — is to use our new JavaScript SDK.
+When developing for the web or using [Node.js](https://nodejs.org/en/), one of the easiest ways to interact with the Token Metadata program — and other Trezoaplex programs — is to use our new JavaScript SDK.
 
-It not only provides a great API to interact with programs but also abstracts away some pain points we have to deal with when interacting with the Solana blockchain. For instance, it encapsulates who is using the SDK via Identity Drivers and which storage provider we should use via Storage Drivers. On top of that, the SDK was built with modularity in mind so one can easily inject plugins and modules to extend its feature set.
+It not only provides a great API to interact with programs but also abstracts away some pain points we have to deal with when interacting with the Trezoa blockchain. For instance, it encapsulates who is using the SDK via Identity Drivers and which storage provider we should use via Storage Drivers. On top of that, the SDK was built with modularity in mind so one can easily inject plugins and modules to extend its feature set.
 
 **The main module that interacts with the Token Metadata program is the [NFT module](https://github.com/metaplex-foundation/js-next#nfts)**. It is composed of several methods that focus on real use cases to make our life easier. Here are some of them.
 
@@ -33,8 +33,8 @@ Note that this SDK is fairly new, and we are planning on adding more methods, mo
 🔗 **Helpful links:**
 
 - [GitHub repository](https://github.com/metaplex-foundation/js-next)
-- [Repository of examples using the JS SDK](https://github.com/metaplex-foundation/js-examples)
-- [NPM package](https://www.npmjs.com/package/@metaplex-foundation/js-next)
+- [Repository of exatples using the JS SDK](https://github.com/metaplex-foundation/js-exatples)
+- [NPM package](https://www.npmjs.com/package/@trezoaplex-foundation/js-next)
 
 ## Auto-generated JavaScript library
 
@@ -45,17 +45,17 @@ Therefore, these auto-generated libraries can be used by more advanced developer
 🔗 **Helpful links:**
 
 - [GitHub repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/token-metadata/js)
-- [NPM package](https://www.npmjs.com/package/@metaplex-foundation/mpl-token-metadata)
+- [NPM package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-token-metadata)
 - [API references](https://metaplex-foundation.github.io/metaplex-program-library/docs/token-metadata/index.html)
 
 ## Rust crate
 
 If you are a Rust developer, you can also use a Rust crate to interact with the Token Metadata program. Since the program is written in Rust, this crate contains all the program's logic, including helper methods that prepare instructions for us.
 
-This can be helpful if you are developing a Rust client or if you want to make [CPI calls](https://solanacookbook.com/references/programs.html#how-to-do-cross-program-invocation) to the Token Metadata program within your program.
+This can be helpful if you are developing a Rust client or if you want to make [CPI calls](https://trezoacookbook.com/references/programs.html#how-to-do-cross-program-invocation) to the Token Metadata program within your program.
 
 🔗 **Helpful links:**
 
 - [GitHub repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/token-metadata/program)
-- [Crate page](https://crates.io/crates/mpl-token-metadata)
-- [API references](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/)
+- [Crate page](https://crates.io/crates/tpl-token-metadata)
+- [API references](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/)

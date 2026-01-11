@@ -41,20 +41,20 @@ The specific version numbers don't matter that much, but make sure you're runnin
 
 ### The Fair Launch Command Line Tool
 
-Creating and controlling a Fair Launch is typically done through the Metaplex command line tool, currently distributed as source code in a GitHub repository.
+Creating and controlling a Fair Launch is typically done through the Trezoaplex command line tool, currently distributed as source code in a GitHub repository.
 
 You can clone this repository anywhere you like, but the recommended practice is:
 
 ```
-git clone https://github.com/metaplex-foundation/deprecated-clis.git ~/metaplex-foundation/deprecated-clis
+git clone https://github.com/trezoaplex-foundation/deprecated-clis.git ~/trezoaplex-foundation/deprecated-clis
 ```
 
 If you use a different location, you'll need to adjust for it in subsequent instructions.
 
-You also need to install the project's node/npm dependencies. The recommended way of doing this is:
+You also need to install the trezoa's node/npm dependencies. The recommended way of doing this is:
 
 ```
-$ yarn install --cwd ~/metaplex-foundation/deprecated-clis/
+$ yarn install --cwd ~/trezoaplex-foundation/deprecated-clis/
 ```
 
 Future versions of this tooling will be "npx runnable". For now though, `ts-node` is recommended for most users.
@@ -62,30 +62,30 @@ Future versions of this tooling will be "npx runnable". For now though, `ts-node
 After ensuring `ts-node` is installed and cloning the repo run the following commands to confirm the command line tool is operating correctly:
 
 ```
-$ ts-node ~/metaplex-foundation/deprecated-clis/src/candy-machine-cli.ts --version
+$ ts-node ~/trezoaplex-foundation/deprecated-clis/src/candy-machine-cli.ts --version
 0.0.2
 ```
 
-### Solana Tooling Required
+### Trezoa Tooling Required
 
-The Fair Launch was built by Metaplex (and Solana) to operate on the Solana blockchain.
+The Fair Launch was built by Trezoaplex (and Trezoa) to operate on the Trezoa blockchain.
 
 To work with it effectively you will need to understand tools and practices from that ecosystem.
 
 To get started, we recommend you begin by:
 
-- Reading the [Solana Command-line Guide](https://docs.solana.com/cli)
-- [Installing the Solana Command-line Tools](https://docs.solana.com/cli/install-solana-cli-tools)
-- And practice with the examples they provide in their documents.
+- Reading the [Trezoa Command-line Guide](https://docs.trezoa.com/cli)
+- [Installing the Trezoa Command-line Tools](https://docs.trezoa.com/cli/install-trezoa-cli-tools)
+- And practice with the exatples they provide in their documents.
 
 #### devnet for the win
 
-The Solana devnet serves as a playground for anyone who wants to take Solana for a test drive, as a user, token holder, app developer, or NFT publisher. NFT publishers should target devnet before going for mainnet.
+The Trezoa devnet serves as a playground for anyone who wants to take Trezoa for a test drive, as a user, token holder, app developer, or NFT publisher. NFT publishers should target devnet before going for mainnet.
 
 :::info
 
-We highly recommend making devnet your default Solana url
-`solana config set --url https://api.devnet.solana.com`
+We highly recommend making devnet your default Trezoa url
+`trezoa config set --url https://api.devnet.trezoa.com`
 
 :::
 
@@ -94,14 +94,14 @@ We highly recommend making devnet your default Solana url
 :::info
 
 Read the fine manual
-`solana-keygen help new`
+`trezoa-keygen help new`
 
 :::
 
 If you're me, you'll redact your mnemonic, store it somewhere safe and take advantage of the `--outfile` flag.
 
 ```bash
-$ solana-keygen new --outfile ~/.config/solana/devnet.json
+$ trezoa-keygen new --outfile ~/.config/trezoa/devnet.json
 Generating a new keypair
 
 For added security, enter a BIP39 passphrase
@@ -111,7 +111,7 @@ keypair file itself, which is stored as insecure plain text
 
 BIP39 Passphrase (empty for none):
 
-Wrote new keypair to ~/.config/solana/devnet.json
+Wrote new keypair to ~/.config/trezoa/devnet.json
 =====================================================================
 pubkey: 7zMqBkHowtpEC8iayNmCoT42T8dKjikzmTbZX5aNJbhJ
 =====================================================================
@@ -124,7 +124,7 @@ Save this seed phrase and your BIP39 passphrase to recover your new keypair:
 
 We also recommend making devnet your default keypair:
 
-`solana config set --keypair ~/.config/solana/devnet.json`
+`trezoa config set --keypair ~/.config/trezoa/devnet.json`
 
 :::
 
@@ -133,42 +133,42 @@ We also recommend making devnet your default keypair:
 :::info
 
 To get started, read the fine manuals in the help system
-`solana help config`,
-`solana help balance` and
-`solana help airdrop`
+`trezoa help config`,
+`trezoa help balance` and
+`trezoa help airdrop`
 
 :::
 
-If you're me, you're confirming your config right now to ensure you're on devnet, because we're going to rely on this to make subsequent command line invocations simpler from here forward. Here's how you check it:
+If you're me, you're confirming your config right now to ensure you're on devnet, because we're going to rely on this to make subsequent command line invocations sitpler from here forward. Here's how you check it:
 
 ```bash
-$ solana config get
-Config File: ~/.config/solana/cli/config.yml
-RPC URL: https://api.devnet.solana.com
-WebSocket URL: wss://api.devnet.solana.com/ (computed)
-Keypair Path: ~/.config/solana/devnet.json
+$ trezoa config get
+Config File: ~/.config/trezoa/cli/config.yml
+RPC URL: https://api.devnet.trezoa.com
+WebSocket URL: wss://api.devnet.trezoa.com/ (computed)
+Keypair Path: ~/.config/trezoa/devnet.json
 Commitment: confirmed
 ```
 
 And here's how you can fund that wallet:
 
 ```bash
-$ solana balance # check your initial balance
-0 SOL
+$ trezoa balance # check your initial balance
+0 TRZ
 
-$ solana airdrop 2 # request funds
-Requesting airdrop of 2 SOL
+$ trezoa airdrop 2 # request funds
+Requesting airdrop of 2 TRZ
 
 Signature: 2s8FE29f2fAaAoWphbiyb5b4iSKYWznLG64w93Jzx8k2DAbFGsmbyXhe3Uix8f5X6m9HRL5c6WB58j2t2WrUh88d
 
-2 SOL
+2 TRZ
 
-$ solana balance # confirm your balance
-2 SOL
+$ trezoa balance # confirm your balance
+2 TRZ
 ```
 
 :::caution
 
-The `solana airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
+The `trezoa airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
 
 :::

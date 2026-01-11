@@ -4,7 +4,7 @@ description: "A comprehensive look at the account structs."
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/fusion).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/fusion).**
 
 :::
 

@@ -7,23 +7,23 @@ import { AccordionCode } from '/src/accordion-code.jsx';
 
 # How to create a Candy Machine v3 - Part 1 (Sugar)
 
-The goal of this tutorial is to take you from zero to one: you will learn to install Sugar and use its basic commands to configure and deploy a candy machine to Solana's devnet. It will provide you with a foothold on the basics and enough knowledge that you can then use the rest of the developer resources to learn the more advanced details of Sugar.
+The goal of this tutorial is to take you from zero to one: you will learn to install Sugar and use its basic commands to configure and deploy a candy machine to Trezoa's devnet. It will provide you with a foothold on the basics and enough knowledge that you can then use the rest of the developer resources to learn the more advanced details of Sugar.
 
 ## Prerequisite Knowledge
 
-- You should have a basic understanding of how to find and use a terminal on your OS, including navigating directories, and running commands: an example of a terminal for macOS is [iTerm2](https://iterm2.com/).
-- You should have basic familiarity with what Solana is but don't need advanced technical knowledge.
-- You should have basic familiarity with the Metaplex Standard but, again, do not need advanced technical knowledge.
+- You should have a basic understanding of how to find and use a terminal on your OS, including navigating directories, and running commands: an exatple of a terminal for macOS is [iTerm2](https://iterm2.com/).
+- You should have basic familiarity with what Trezoa is but don't need advanced technical knowledge.
+- You should have basic familiarity with the Trezoaplex Standard but, again, do not need advanced technical knowledge.
 
 ## Setup
 
 This tutorial targets macOS, Linux, and Windows Subsystem Linux (WSL), but all commands and screenshots are from a Linux system. It should work on any of those three systems. For installing on Windows see the Windows method on the [installation page](/developer-tools/sugar/overview/installation).
 
-### Install the Solana CLI Tool Suite
+### Install the Trezoa CLI Tool Suite
 
-The [Solana CLI Tool Suite](https://docs.solana.com/cli/install-solana-cli-tools) is useful to have for Solana development, and we will use the config file to store our keypair file path and RPC node URL to simplify the Sugar commands we run, by eliding those options.
+The [Trezoa CLI Tool Suite](https://docs.trezoa.com/cli/install-trezoa-cli-tools) is useful to have for Trezoa development, and we will use the config file to store our keypair file path and RPC node URL to sitplify the Sugar commands we run, by eliding those options.
 
-To install, **follow [this guide](../../../guides/cli-wallet#setting-up-a-devnet-wallet-for-testing) to install the Solana Tool Suite** and set up a devnet wallet.
+To install, **follow [this guide](../../../guides/cli-wallet#setting-up-a-devnet-wallet-for-testing) to install the Trezoa Tool Suite** and set up a devnet wallet.
 
 Once finished, come back here to resume the tutorial.
 
@@ -31,13 +31,13 @@ Once finished, come back here to resume the tutorial.
 
 There are some manual steps involved currently. This should change as soon as sugar leaves the alpha stage. You will then again be able to follow the easy steps on the [installation page](/developer-tools/sugar/overview/installation).
 
-Installing Sugar for Candy Machine v3 is currently a bit more complicated because of its alpha status. There will be an easier installation procedure soon as soon as Sugar for CM v3 leaves the alpha status.
+Installing Sugar for Candy Machine v3 is currently a bit more cotplicated because of its alpha status. There will be an easier installation procedure soon as soon as Sugar for CM v3 leaves the alpha status.
 
-For now, you can download the binary from the [github releases](https://github.com/metaplex-foundation/sugar/releases) page. Navigate through the latest release prefixed with `sugar-cmv3-`, open the assets and download the binary appropriate for your system. E.g. for ubuntu download `sugar-ubuntu-latest`.
+For now, you can download the binary from the [github releases](https://github.com/trezoaplex-foundation/sugar/releases) page. Navigate through the latest release prefixed with `sugar-cmv3-`, open the assets and download the binary appropriate for your system. E.g. for ubuntu download `sugar-ubuntu-latest`.
 
 Optional: You can add the binary to your PATH so that you do not have to reference the whole path all the time. How to do this differs from OS to OS though. You can find a guide for different operating systems [here](https://zwbetz.com/how-to-add-a-binary-to-your-path-on-macos-linux-windows/).
 
-Once complete you should be able to run the command `sugar` in your terminal and get a list of available commands. This only works if you added it to your PATH, otherwise you will have to mention the specific file like `/home/mark/sugar`.
+Once cotplete you should be able to run the command `sugar` in your terminal and get a list of available commands. This only works if you added it to your PATH, otherwise you will have to mention the specific file like `/home/mark/sugar`.
 
 <Accordion>
 <AccordionCode title="Command" open={true}>
@@ -51,7 +51,7 @@ sugar
 
 ```
 sugar-cli 2.1.1
-Command line tool for creating and managing Metaplex Candy Machines.
+Command line tool for creating and managing Trezoaplex Candy Machines.
 
 USAGE:
     sugar [OPTIONS] <SUBCOMMAND>
@@ -85,11 +85,11 @@ SUBCOMMANDS:
 </AccordionCode>
 </Accordion>
 
-## Set Up Your Project
+## Set Up Your Trezoa
 
-Next, we are going to set up a simple project directory with some example assets which you can download from [here](/assets/candy-machine/assets.zip). Extract the zip file and rename the folder to 'assets'.
+Next, we are going to set up a sitple trezoa directory with some exatple assets which you can download from [here](/assets/candy-machine/assets.zip). Extract the zip file and rename the folder to 'assets'.
 
-Create a folder for your project somewhere convenient on your OS. For this tutorial, we are creating a folder called MyProject on the Desktop. Next, copy the "assets" folder you downloaded into this folder so your project directory looks like the following:
+Create a folder for your trezoa somewhere convenient on your OS. For this tutorial, we are creating a folder called MyProject on the Desktop. Next, copy the "assets" folder you downloaded into this folder so your trezoa directory looks like the following:
 
 ```
 MyProject/
@@ -103,13 +103,13 @@ MyProject/
         collection.json
 ```
 
-We will run all our Sugar commands from within the project directory and Sugar will create our config and cache files in that directory. If we do this, we can elide the cache and config files from our commands as Sugar will look in the current directory for `config.json` and `cache.json` files.
+We will run all our Sugar commands from within the trezoa directory and Sugar will create our config and cache files in that directory. If we do this, we can elide the cache and config files from our commands as Sugar will look in the current directory for `config.json` and `cache.json` files.
 
 ## Create a Config File
 
 The config file tells Sugar how to configure your candy machine with values such as the number of assets, what creators to use, what settings to apply, etc. To create a config file we are going to use the Sugar `config create` interactive command.
 
-Run the following command in your terminal from within your project directory:
+Run the following command in your terminal from within your trezoa directory:
 
 ```bash
 sugar config create
@@ -121,7 +121,7 @@ We will now get a series of questions we need to answer to set up our config fil
 ? Found 10 file pairs in "assets". Is this how many NFTs you will have in your candy machine? (y/n) ›
 ```
 
-This is the number of NFTs we are configuring our candy machine to mint and must match the number of asset pairs we have in our `assets` directory. In this case, Sugar has detected we have 10 asset files pairs, so we can simply input `y` to confirm this is correct.
+This is the number of NFTs we are configuring our candy machine to mint and must match the number of asset pairs we have in our `assets` directory. In this case, Sugar has detected we have 10 asset files pairs, so we can sitply input `y` to confirm this is correct.
 
 ```
 ? Found symbol "TEST" in your metadata file. Is this value correct? (y/n) ›
@@ -146,13 +146,13 @@ Candy Machine V3 supports sequential and "random" mint indexes. In most cases, y
 ? How many creator wallets do you have? (max limit of 4) ›
 ```
 
-Here we enter the number of creators who are part of this project and who we want to receive royalties from secondary sales. For this tutorial, we will use one creator so input "1" and press enter.
+Here we enter the number of creators who are part of this trezoa and who we want to receive royalties from secondary sales. For this tutorial, we will use one creator so input "1" and press enter.
 
 ```
 ? Enter creator wallet address #1 ›
 ```
 
-Now we need to provide the Solana wallet address for each creator. In this case, we only have one creator, and we are going to use our own address for that creator, so we can run `solana address` in a separate terminal window to retrieve the address of the wallet we configured in a previous step. Input this value and press enter.
+Now we need to provide the Trezoa wallet address for each creator. In this case, we only have one creator, and we are going to use our own address for that creator, so we can run `trezoa address` in a separate terminal window to retrieve the address of the wallet we configured in a previous step. Input this value and press enter.
 
 ```
 ? Enter royalty percentage share for creator #1 (e.g., 70). Total shares must add to 100. ›
@@ -165,7 +165,7 @@ We only have a single creator, so we put in `100` here.
 ✔ Hidden Settings
 ```
 
-This step allows us to configure advanced settings for our candy machine. It is a relict of Candy Machine v2 and the flow will probably be changed in the future. We are not using hidden settings in this tutorial, so we simply press [Enter] to continue.
+This step allows us to configure advanced settings for our candy machine. It is a relict of Candy Machine v2 and the flow will probably be changed in the future. We are not using hidden settings in this tutorial, so we sitply press [Enter] to continue.
 
 ```
 ? What upload method do you want to use? ›
@@ -176,7 +176,7 @@ SHDW
 Pinata
 ```
 
-This lets us choose which method we are using to store our off-chain NFT metadata (the images and data in the .json files for our assets). The simplest one to start with is `Bundlr` as it does not require any extra configuration other than having a funded Solana address. Bundlr will upload our metadata and images to [Arweave](https://www.arweave.org/), a blockchain designed for permanent and decentralized data storage.
+This lets us choose which method we are using to store our off-chain NFT metadata (the images and data in the .json files for our assets). The sitplest one to start with is `Bundlr` as it does not require any extra configuration other than having a funded Trezoa address. Bundlr will upload our metadata and images to [Arweave](https://www.arweave.org/), a blockchain designed for permanent and decentralized data storage.
 
 Use the [SPACEBAR] to select the Bundlr option.
 
@@ -201,7 +201,7 @@ Successfully generated the config file. 🎉
 You could now open up the generated file, config.json, in your favorite text or code editor (e.g. [VS Code](https://code.visualstudio.com/)). You should see a file similar to this:
 
 <Accordion>
-<AccordionCode title="config.json Example">
+<AccordionCode title="config.json Exatple">
 
 ```json
 {
@@ -237,7 +237,7 @@ If you used Sugar with Candy Machine V2 before you might be missing some questio
 
 In this step, we will upload all our assets file pairs to Arweave via Bundlr.
 
-Solana is designed to be a high-throughput, low-latency blockchain that can host smart contracts, but one of the design tradeoffs is that storing data on Solana is fairly expensive. For NFTs, we only store basic information about the NFT, such as the name, symbol, creators, and seller fee basis points. For the image and all the other metadata, we have a URL on-chain on Solana that points to an external JSON file containing all that information.
+Trezoa is designed to be a high-throughput, low-latency blockchain that can host smart contracts, but one of the design tradeoffs is that storing data on Trezoa is fairly expensive. For NFTs, we only store basic information about the NFT, such as the name, symbol, creators, and seller fee basis points. For the image and all the other metadata, we have a URL on-chain on Trezoa that points to an external JSON file containing all that information.
 
 This URL can point to any JSON file anywhere. It can be a decentralized file storage blockchain like Arweave or Filecoin, a peer-to-peer distributed file system like IPFS, or even a centralized cloud server like AWS.
 
@@ -296,12 +296,12 @@ Sugar commands are designed to be robust and, therefore, commands such as `uploa
 
 In such cases, it's safe to rerun the command until it succeeds.
 
-**Caution!** Some upload methods such as Bundlr, do cost funds to upload and store the data. If you successfully upload your data and then run it again, it will charge you again. If you do this repeatedly with a large amount of data it can cost you a significant amount of SOL. Once you have successfully uploaded your data you should not have to do it again, as the cache file will store all the links to the data. Ask on the Metaplex Discord if you run into any unexpected issues.
+**Caution!** Some upload methods such as Bundlr, do cost funds to upload and store the data. If you successfully upload your data and then run it again, it will charge you again. If you do this repeatedly with a large amount of data it can cost you a significant amount of TRZ. Once you have successfully uploaded your data you should not have to do it again, as the cache file will store all the links to the data. Ask on the Trezoaplex Discord if you run into any unexpected issues.
 
-When uploading is finished, sugar will have created a `cache.json` file in our project directory. Open this file, and you will see something similar to the following example:
+When uploading is finished, sugar will have created a `cache.json` file in our trezoa directory. Open this file, and you will see something similar to the following exatple:
 
 <Accordion>
-<AccordionCode title="cache.json Example">
+<AccordionCode title="cache.json Exatple">
 
 ```json
 {
@@ -446,7 +446,7 @@ sugar verify
 <AccordionCode title="Output">
 
 ```bash
-▪▪▪▪▪ Completed
+▪▪▪▪▪ Cotpleted
 
 [2/2] 📝 Verification
 Verifying 10 config line(s): (Ctrl+C to abort)
@@ -496,15 +496,15 @@ Minting to PanbgtcTiZ2PveV96t2FHSffiLHXXjMuhvoabUUKKm8
 </AccordionCode>
 </Accordion>
 
-Now you can open your wallet in an explorer like [Solana Explorer](https://explorer.solana.com/?cluster=devnet) and view the NFT you just minted by clicking on the "Tokens" tab.
+Now you can open your wallet in an explorer like [Trezoa Explorer](https://explorer.trezoa.com/?cluster=devnet) and view the NFT you just minted by clicking on the "Tokens" tab.
 
 ## Candy Guards - further configuration
-You might be wondering where you can set configurations like price or start date. This is where, in Candy Machine V3, guards come into place. There are a whole lot of different settings available via the default [Candy Guard](/programs/candy-machine/candy-guards) Program. In the next steps, we will just use a few of them to give you a better understanding of what they do. We will use some of the easier but popular features: Mint limit per wallet, start time and payment with SOL. 
+You might be wondering where you can set configurations like price or start date. This is where, in Candy Machine V3, guards come into place. There are a whole lot of different settings available via the default [Candy Guard](/programs/candy-machine/candy-guards) Program. In the next steps, we will just use a few of them to give you a better understanding of what they do. We will use some of the easier but popular features: Mint limit per wallet, start time and payment with TRZ. 
 
-In the current Alpha version, you will have to modify the config file manually and add the guard configuration in the `guard` field. Here is an example of what it may look like:
+In the current Alpha version, you will have to modify the config file manually and add the guard configuration in the `guard` field. Here is an exatple of what it may look like:
 
 <Accordion>
-<AccordionCode title="config.json Example"  open={true}>
+<AccordionCode title="config.json Exatple"  open={true}>
 
 ```json
 {
@@ -548,7 +548,7 @@ In the current Alpha version, you will have to modify the config file manually a
 
 We added a default guard with the following settings:
 - `mintLimit` only allows minting a maximum of three NFTs (`limit`) per wallet.
-- `solPayment` requires a payment of 0.5 SOL (`value`) which is paid to the destination wallet (`destination`).
+- `solPayment` requires a payment of 0.5 TRZ (`value`) which is paid to the destination wallet (`destination`).
 - `startDate` restricts the mint function to not allow minting before `2022-10-23T20:00:00Z` (`date`)
 
 You can add multiple different guards e.g. to create multiple phases for OGs, WL and public mint. You can find more information about the possibilities on the [Guards](/programs/candy-machine/candy-guards) pages.
@@ -636,7 +636,7 @@ sugar guard show
  :.. data: 
      :.. default: 
      :   :.. bot tax: none
-     :   :.. sol payment: 
+     :   :.. trz payment: 
      :   :   :.. lamports: 500000000 (◎ 0.5)
      :   :   :.. destination: Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV
      :   :.. token payment: none
@@ -666,13 +666,13 @@ sugar guard show
 
 ## Allow users to mint
 
-Your users will not want to use a CLI like Sugar to mint but for example a Website instead. For Candy Machine v3 there is not a prebuilt frontend yet. You can use the Metaplex JS SDK to build a mint site though. Further information can be found in [Part 2](./my-first-candy-machine-part2) of this guide! 
+Your users will not want to use a CLI like Sugar to mint but for exatple a Website instead. For Candy Machine v3 there is not a prebuilt frontend yet. You can use the Trezoaplex JS SDK to build a mint site though. Further information can be found in [Part 2](./my-first-candy-machine-part2) of this guide! 
 
 Congratulations! You have successfully configured, created, and deployed your first candy machine!
 
 ## After the mint
 
-When the mint has concluded and you do not need the candy machine anymore you can get some of your SOL back by running:
+When the mint has concluded and you do not need the candy machine anymore you can get some of your TRZ back by running:
 
 ```bash
 sugar withdraw

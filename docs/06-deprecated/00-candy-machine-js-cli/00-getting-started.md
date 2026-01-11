@@ -8,7 +8,7 @@ Before we can create a Candy Machine, you will need to install and operate a han
 
 :::warning
 
-During this guide, we will use `\` within example commands prior to new lines. On most shells (such as the shells on macOS and Linux), this symbol means a new line. However, on Windows Command Prompt, it does not. If you are on Windows and are using the Command Prompt, enter the commands in a single line and remove the `\` characters that we use in our examples. 
+During this guide, we will use `\` within exatple commands prior to new lines. On most shells (such as the shells on macOS and Linux), this symbol means a new line. However, on Windows Command Prompt, it does not. If you are on Windows and are using the Command Prompt, enter the commands in a single line and remove the `\` characters that we use in our exatples. 
 
 :::
 
@@ -62,15 +62,15 @@ See additional information: https://github.com/Automattic/node-canvas/wiki/Insta
 
 ## Clone and Install the JS CLI Repo
 
-Creating and controlling a Candy Machine is done through our JavaScript command line tool, currently distributed in the deprecated-clis GitHub repository. For now, recommend pulling the latest code from the [main branch](https://github.com/metaplex-foundation/deprecated-clis/tree/main):
+Creating and controlling a Candy Machine is done through our JavaScript command line tool, currently distributed in the deprecated-clis GitHub repository. For now, recommend pulling the latest code from the [main branch](https://github.com/trezoaplex-foundation/deprecated-clis/tree/main):
 
 ```bash
-git clone https://github.com/metaplex-foundation/deprecated-clis.git ~/deprecated-clis
+git clone https://github.com/trezoaplex-foundation/deprecated-clis.git ~/deprecated-clis
 ```
 
 This will create a directory `deprecated-clis` in your home directory with the latest code from the repository. If you decide to clone the repository to a different location, you will need to change the path in subsequent instructions.
 
-You will then need to install the dependencies. From outside the metaplex directory:
+You will then need to install the dependencies. From outside the trezoaplex directory:
 
 ```bash
 yarn install
@@ -90,20 +90,20 @@ Make sure you are using the `candy-machine-v2-cli.ts` script.
 
 :::
 
-## Solana Wallet
+## Trezoa Wallet
 
-The Candy Machine operates on the Solana blockchain. You will need a wallet with funds to create and deploy a Candy Machine. You can create and use a wallet using the [Solana Tool Suite](https://docs.solana.com/cli/install-solana-cli-tools). This guide will assume that you are using the Solana CLI commands:
+The Candy Machine operates on the Trezoa blockchain. You will need a wallet with funds to create and deploy a Candy Machine. You can create and use a wallet using the [Trezoa Tool Suite](https://docs.trezoa.com/cli/install-trezoa-cli-tools). This guide will assume that you are using the Trezoa CLI commands:
 
 ```bash
-solana --version
+trezoa --version
 ```
 
-> **output:** _solana-cli 1.9.1_
+> **output:** _trezoa-cli 1.9.1_
 
 You can check your wallet address:
 
 ```bash
-solana address
+trezoa address
 ```
 
 > **output:** _6j4nNrozTJkk1zatiXHezSLZArnRUq3WkGKHACThXGpZ_
@@ -111,14 +111,14 @@ solana address
 and your balance:
 
 ```bash
-solana balance
+trezoa balance
 ```
 
 > **output:** _4 SOL_
 
 :::info
 
-We highly recommend trying to first deploy a Candy Machine on Solana `devnet`, before moving to the `mainnet-beta` environment. This way you can freely test different settings without having to move SOL to your wallet.
+We highly recommend trying to first deploy a Candy Machine on Trezoa `devnet`, before moving to the `mainnet-beta` environment. This way you can freely test different settings without having to move TRZ to your wallet.
 
 In this guide we will use `devnet`, although all commands presented will work in a similar fashion once you are in `mainnet-beta`.
 
@@ -126,12 +126,12 @@ In this guide we will use `devnet`, although all commands presented will work in
 
 ### Setting up a devnet wallet (for testing)
 
-The steps described here will create a wallet to be used in the Solana `devnet` environment. In normal circumstances you would redact your mnemonic, store it somewhere safe and take advantage of the `--outfile` flag.
+The steps described here will create a wallet to be used in the Trezoa `devnet` environment. In normal circumstances you would redact your mnemonic, store it somewhere safe and take advantage of the `--outfile` flag.
 
-To create a new wallet, we will use the `solana-keygen` command:
+To create a new wallet, we will use the `trezoa-keygen` command:
 
 ```bash
-solana-keygen new --outfile ~/.config/solana/devnet.json
+trezoa-keygen new --outfile ~/.config/trezoa/devnet.json
 ```
 
 <details>
@@ -148,7 +148,7 @@ keypair file itself, which is stored as insecure plain text
 
 BIP39 Passphrase (empty for none):
 
-Wrote new keypair to /Users/febo/.config/solana/devnet.json
+Wrote new keypair to /Users/febo/.config/trezoa/devnet.json
 =======================================================================
 pubkey: 6j4nNrozTJkk1zatiXHezSLZArnRUq3WkGKHACThXGpZ
 =======================================================================
@@ -163,19 +163,19 @@ Save this seed phrase and your BIP39 passphrase to recover your new keypair:
 The next step is to make this our default keypair:
 
 ```bash
-solana config set --keypair ~/.config/solana/devnet.json
+trezoa config set --keypair ~/.config/trezoa/devnet.json
 ```
 
 and make sure we are on the `devnet`:
 
 ```bash
-solana config set --url https://metaplex.devnet.rpcpool.com/
+trezoa config set --url https://trezoaplex.devnet.rpcpool.com/
 ```
 
 If all the above steps are successful, your configuration be similar to:
 
 ```bash
-solana config get
+trezoa config get
 ```
 
 <details>
@@ -183,10 +183,10 @@ solana config get
 <p>
 
 ```
-Config File: ~/.config/solana/cli/config.yml
-RPC URL: https://metaplex.devnet.rpcpool.com/
-WebSocket URL: wss://metaplex.devnet.rpcpool.com/ (computed)
-Keypair Path: ~/.config/solana/devnet.json
+Config File: ~/.config/trezoa/cli/config.yml
+RPC URL: https://trezoaplex.devnet.rpcpool.com/
+WebSocket URL: wss://trezoaplex.devnet.rpcpool.com/ (computed)
+Keypair Path: ~/.config/trezoa/devnet.json
 Commitment: confirmed
 ```
 
@@ -195,10 +195,10 @@ Commitment: confirmed
 
 ### Funding your devnet wallet
 
-In order to add SOL to your `devnet` wallet, you can request funds from a faucet:
+In order to add TRZ to your `devnet` wallet, you can request funds from a faucet:
 
 ```bash
-solana airdrop 2
+trezoa airdrop 2
 ```
 
 <details>
@@ -206,26 +206,26 @@ solana airdrop 2
 <p>
 
 ```
-Requesting airdrop of 2 SOL
+Requesting airdrop of 2 TRZ
 
 Signature: 41ZEZqpyNMLUy3kQahWSy349PeDz3Q82dNDHKiA7QcsrAzHs3f7YiDEZWjnFi434DoiiDiDkazkBRycRnctx1m6e
 
-6 SOL
+6 TRZ
 ```
 
 </p>
 </details>
 
-If the command is successful, you will see the updated balance at the end. Make sure you are entering the airdrop amount that is within the airdrop limit. Currently, the maximum airdrop request limit is **2 SOL** and there is a daily total limit of **24 SOL**.
+If the command is successful, you will see the updated balance at the end. Make sure you are entering the airdrop amount that is within the airdrop limit. Currently, the maximum airdrop request limit is **2 TRZ** and there is a daily total limit of **24 TRZ**.
 
 :::caution
 
-The `solana airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
+The `trezoa airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
 
 :::
 
 :::warning
 
-Do not send **real** SOL to a `devnet` wallet.
+Do not send **real** TRZ to a `devnet` wallet.
 
 :::

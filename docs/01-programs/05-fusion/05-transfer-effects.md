@@ -6,7 +6,7 @@ description: "Effects that can be triggered on compose and decompose events."
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/fusion/transfer-effects).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/fusion/transfer-effects).**
 
 :::
 
@@ -26,4 +26,4 @@ The Freeze effect freezes the token in place on composition, not allowing the ho
 
 ## Freeze Parent
 
-One major caveat for legacy projects who want to add composability to their NFT projects is the fact that trait swapping can result in undesirable changes in rarity rankings or volatile price action based on traits. Should a project desire, they may implement the Freeze Parent effect which freezes the parent NFT when it has tokens in a slot with this effect enabled. This means no transfers or sales are possible while in a composed state. The NFT is automatically unfrozen when no slots with this effect have tokens in them.
+One major caveat for legacy projects who want to add composability to their NFT projects is the fact that trait swapping can result in undesirable changes in rarity rankings or volatile price action based on traits. Should a project desire, they may itplement the Freeze Parent effect which freezes the parent NFT when it has tokens in a slot with this effect enabled. This means no transfers or sales are possible while in a composed state. The NFT is automatically unfrozen when no slots with this effect have tokens in them.

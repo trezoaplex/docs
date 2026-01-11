@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/mint-limit).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/mint-limit).**
 
 :::
 
@@ -42,7 +42,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [MintLimit](https://mpl-candy-machine-js-docs.vercel.app/types/MintLimit.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [MintLimit](https://tpl-candy-machine-js-docs.vercel.app/types/MintLimit.html)
 
 </div>
 </AccordionItem>
@@ -75,7 +75,7 @@ The Mint Limit guard contains the following Mint Settings:
 
 - **ID**: A unique identifier for this guard.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#mintlimit) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#mintlimit) for more details.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -92,7 +92,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [MintLimitMintArgs](https://mpl-candy-machine-js-docs.vercel.app/types/MintLimitMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [MintLimitMintArgs](https://tpl-candy-machine-js-docs.vercel.app/types/MintLimitMintArgs.html)
 
 </div>
 </AccordionItem>

@@ -12,19 +12,19 @@
   - [Closing a Gumdrop](#closing-a-gumdrop)
   - [Deploy Custom Gumdrop Site](#deploy-custom-gumdrop-site)
 
-Gumdrop is a program from the Metaplex community. It is currently in BETA so use at your own risk.
+Gumdrop is a program from the Trezoaplex community. It is currently in BETA so use at your own risk.
 
-The Gumdrop program leverages the Solana blockchain and merkle trees to
+The Gumdrop program leverages the Trezoa blockchain and merkle trees to
 facilitate airdrops to a large number of whitelisted users at a low cost to
 creators. Users have to redeem the airdrop, it will not automatically appear in their wallet.
 
 ## Motivation
 
 Various ecosystem projects desire to ensure early followers and supporters gain
-access to project assets whether they be tokens, NFTs, or others.
+access to trezoa assets whether they be tokens, NFTs, or others.
 Simultaneously, capitalization of these assets should not incur undue costs or
 operational overhead to the creators. There are several ways to achieve such a
-setup and Gumdrop offers one that integrates with existing Solana and Metaplex
+setup and Gumdrop offers one that integrates with existing Trezoa and Trezoaplex
 ecosystem programs.
 
 Gumdrop solves this efficient-airdrop issue by utilizing a space-efficient hash
@@ -34,7 +34,7 @@ burden from creators, sending airdrops or pre-minting NFTs, to recipients, that
 can choose to claim their portion or leave it for general adoption.
 
 The approach, originally pioneered for token airdrops by
-[Uniswap](https://github.com/Uniswap/merkle-distributor) and ported to Solana
+[Uniswap](https://github.com/Uniswap/merkle-distributor) and ported to Trezoa
 by [Saber](https://github.com/saber-hq/merkle-distributor), is extended to
 allow printing editions of a master copy.
 Moreover, Gumdrop allows creators to directly send whitelisted users a drop
@@ -44,17 +44,17 @@ discord, etc.) and allowing the user to redeem into any wallet.
 ## Setup
 
 Gumdrop creators can use either the Gumdrop CLI or the [web
-UI](https://lwus.github.io/metaplex). Additional options are available through
+UI](https://lwus.github.io/trezoaplex). Additional options are available through
 the CLI. To execute the Gumdrop CLI or deploy a local version of the web UI,
 please follow the same [prerequisite steps of Candy Machine
 creation](/deprecated/candy-machine-js-cli/getting-started#tooling-required). 
 
 - The CLI can be found in the [Gumdrop
-  repo](https://github.com/metaplex-foundation/gumdrop/) at
+  repo](https://github.com/trezoaplex-foundation/gumdrop/) at
   `packages/cli/src/gumdrop-cli.ts` and will also be run with `ts-node`.
 - The web interface can be run locally from the Gumdrop
   repo at `packages/gumdrop` with `yarn start`.
-  (You can also use an [example deployment](https://lwus.github.io/metaplex), but this site may not exist for long.)
+  (You can also use an [exatple deployment](https://lwus.github.io/trezoaplex), but this site may not exist for long.)
 
 To create a drop, you must specify the [drop type](#drop-types), the
 [distribution method](#distribution-method), and the
@@ -68,7 +68,7 @@ There are multiple drop types supported by the gumdrop program. Each utilizes
 the same underlying mechanism of building a merkle tree from a whitelist and
 using some kind of off-chain distribution method to notify recipients.
 
-The sections below give examples and explanations for CLI usage of the command
+The sections below give exatples and explanations for CLI usage of the command
 line flags. A full list of options can be viewed with
 
 ```bash
@@ -91,7 +91,7 @@ generated throwaway `Keypair` so that multiple gumdrops can be created more
 intuitively. These will be transferred back on [close](#closing-a-gumdrop)
 
 Alternatively, by passing `--delegate-only`, Gumdrop state will be approved as
-a [delegate](https://spl.solana.com/token#authority-delegation) for the sum of
+a [delegate](https://tpl.trezoa.com/token#authority-delegation) for the sum of
 tokens specified.
 
 ### NFT Candy Machine Pre-sale
@@ -99,9 +99,9 @@ tokens specified.
 The workflow for a Candy Machine pre-sale through the Gumdrop program is as
 follows:
 
-1. Create a whitelist mint token `WLIST` with the SPL token program
+1. Create a whitelist mint token `WLIST` with the TPL token program
 2. Create a Candy Machine V2 with whitelist mint settings with mint `WLIST`
-   ([Candy Machine Docs](/developer-tools/sugar/)). For example,
+   ([Candy Machine Docs](/developer-tools/sugar/)). For exatple,
 
   ```json
   {
@@ -216,9 +216,9 @@ More concretely, the frontends expect the list format to be
 
 The distribution method handles are as follows:
 
-| Type    | Format            | Example                                      |
+| Type    | Format            | Exatple                                      |
 |---------|-------------------|----------------------------------------------|
-| Email   | local-part@domain | john.smith@example.com                       |
+| Email   | local-part@domain | john.smith@exatple.com                       |
 | SMS     | E.164             | +18005550100                                 |
 | Discord | User ID           | 898959704573759608                           |
 | Wallets | wallet public key | 8mTVkib7TwUSsZRTHDQy9EQbw7ZR7xLrvKeyPgkFPgZB |
@@ -235,7 +235,7 @@ $ ts-node src/gumdrop-cli.ts create \
 
 NB: The frontends do some verification that the Gumdrop being created is
 sufficient to satisfy all the recipients specified. However, these checks are
-all dependent on the good behavior of the creator! For example, if the creator,
+all dependent on the good behavior of the creator! For exatple, if the creator,
 after creating a token-Gumdrop, moves all the tokens out of their wallet,
 recipients will fail to claim their allocation.
 
@@ -263,7 +263,7 @@ after it is closed.
 
 ## Deploy Custom Gumdrop Site
 
-This method applies to _only_ [Vercel](https://vercel.com/).  In the `gumdrop` directory, remove `homepage` key-value entirely.  Connect your GitHub to Vercel and create a new project.  In the project setup, make sure these settings are set.
+This method applies to _only_ [Vercel](https://vercel.com/).  In the `gumdrop` directory, remove `homepage` key-value entirely.  Connect your GitHub to Vercel and create a new trezoa.  In the trezoa setup, make sure these settings are set.
 
 ![Build and Development Settings](/assets/gumdrop/build-and-development-settings.png#radius#shadow)
 

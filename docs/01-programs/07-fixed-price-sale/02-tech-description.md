@@ -97,7 +97,7 @@ sidebar_position: 2
 
 | Field      | Type |Description|
 | ----------- | ----------- | ------ |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  List of creators to receive primary sales royalties  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  List of creators to receive primary sales royalties  |
 
 # Instructions
 
@@ -136,7 +136,7 @@ Initialize Market account. Set state to Created, it means that owner can change 
 
 :::warning
 
-If user want sell art for native SOL as `treasury_mint` should be set `11111111111111111111111111111111` also treasury_holder and treasury_owner should be the same accounts PDA. It’s necessary for security reasons so only program will be able to spend that SOL.
+If user want sell art for native TRZ as `treasury_mint` should be set `11111111111111111111111111111111` also treasury_holder and treasury_owner should be the same accounts PDA. It’s necessary for security reasons so only program will be able to spend that TRZ.
 
 :::
 
@@ -178,7 +178,7 @@ User can call only if current date > Market::start_date.
 
 :::warning
 
-If user buy art for native SOL user_token_acc and user_wallet accounts should be the same.
+If user buy art for native TRZ user_token_acc and user_wallet accounts should be the same.
 
 :::
 
@@ -279,4 +279,4 @@ Called before market is created. This list of creators will be used in withdraw 
 |  primary_metadata_creators  |  Key, Writable  |  PDA with seeds [“primary_creators“, metadata.key()]  |
 |  system_program  |  Key  |    |
 |  primary_metadata_creators  |  `u8`  |  primary_metadata_creators key bump  |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  List of creators who will receive primary royalties  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  List of creators who will receive primary royalties  |

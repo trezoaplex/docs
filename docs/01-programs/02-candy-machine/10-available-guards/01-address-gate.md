@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/address-gate).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/address-gate).**
 
 :::
 
@@ -41,7 +41,7 @@ create(umi, {
 
 Now, only `someWallet` will be able to mint from this Candy Machine.
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [AddressGate](https://mpl-candy-machine-js-docs.vercel.app/types/AddressGate.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [AddressGate](https://tpl-candy-machine-js-docs.vercel.app/types/AddressGate.html)
 
 </div>
 </AccordionItem>

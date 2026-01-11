@@ -10,7 +10,7 @@ import idl from '/src/token-metadata/idl.js';
 :::info
 Since version v1.7.0, a new set of instructions has been introduced to support the new Programmable NFT Token Standard. These instructions can be used for any Token Standard and will eventually replace some of the instructions listed below, and are listed in the `New Unified Handlers` section.
 
-You can read more about these new instructions in [the Programmable NFTs guide](https://github.com/metaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md).
+You can read more about these new instructions in [the Programmable NFTs guide](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md).
 :::
 
 ## Legacy Instructions
@@ -39,9 +39,9 @@ This instruction enables us to update parts of the Metadata account. Note that s
 
 <ProgramInstruction idl={idl} instruction="BurnNft">
 
-This instruction enables the owner of the NFT to completely burn it:
+This instruction enables the owner of the NFT to cotpletely burn it:
 
-- burning the SPL token and closing the token account
+- burning the TPL token and closing the token account
 - closing the metadata and edition accounts
 - giving the owner the reclaimed funds from closing these accounts
 
@@ -55,9 +55,9 @@ This handler will not close metadata and edition accounts where the token has al
 
 <ProgramInstruction idl={idl} instruction="BurnEditionNft">
 
-This instruction enables the owner of a Print Edition NFT to completely burn it:
+This instruction enables the owner of a Print Edition NFT to cotpletely burn it:
 
-- burning the SPL token and closing the token account
+- burning the TPL token and closing the token account
 - closing the metadata and edition accounts
 - giving the owner the reclaimed funds from closing these accounts
 
@@ -281,7 +281,7 @@ Because Mint Authority and Freeze Authority of NFTs are transferred to the Maste
 
 This enables a variety of use-cases such as preventing someone to sell its NFT whilst being listed in an escrowless marketplace.
 
-Here's a small guide on [how to freeze a Token account using this instruction](https://github.com/metaplex-foundation/metaplex-program-library/issues/470#issuecomment-1132700105).
+Here's a small guide on [how to freeze a Token account using this instruction](https://github.com/trezoaplex-foundation/trezoaplex-program-library/issues/470#issuecomment-1132700105).
 
 </ProgramInstruction>
 

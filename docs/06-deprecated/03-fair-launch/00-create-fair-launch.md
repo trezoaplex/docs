@@ -3,8 +3,8 @@ sidebar_label: "1. Create Fair Launch"
 ---
 
 # Create Fair Launch
-- `-e, --env`: Solana cluster env name.
-- `-k, --keypair`: Solana wallet location.
+- `-e, --env`: Trezoa cluster env name.
+- `-k, --keypair`: Trezoa wallet location.
 - `-u, --uuid`: 6 character alphanumeric string (must be unique relative to your keypair)
 - `-f, --fee`: The fee that every person has to pay.
 - `-s, --price-range-start`: Minimum price accepted for bidding.
@@ -21,7 +21,7 @@ sidebar_label: "1. Create Fair Launch"
 
 You can create Fair Launch by running this command: 
 ```
-ts-node ~/metaplex-foundation/deprecated-clis/src/fair-launch-cli.ts new_fair_launch --env devnet --keypair ~/.config/solana/devnet.json --uuid "devnet" --fee 0.1 --price-range-start 0.1 --price-range-end 0.5 --phase-one-start-date "16 Dec 2021 11:30:00 UTC" --phase-one-end-date "16 Dec 2021 12:00:00 UTC" --phase-two-end-date "16 Dec 2021 12:30:00 UTC" --number-of-tokens 11 --tick-size 0.1 --lottery-duration 80000
+ts-node ~/metaplex-foundation/deprecated-clis/src/fair-launch-cli.ts new_fair_launch --env devnet --keypair ~/.config/trezoa/devnet.json --uuid "devnet" --fee 0.1 --price-range-start 0.1 --price-range-end 0.5 --phase-one-start-date "16 Dec 2021 11:30:00 UTC" --phase-one-end-date "16 Dec 2021 12:00:00 UTC" --phase-two-end-date "16 Dec 2021 12:30:00 UTC" --number-of-tokens 11 --tick-size 0.1 --lottery-duration 80000
 ```
 
 expected output: 

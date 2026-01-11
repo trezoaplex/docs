@@ -6,7 +6,7 @@ sidebar_label: Contact Us
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/contact).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/contact).**
 
 :::
 

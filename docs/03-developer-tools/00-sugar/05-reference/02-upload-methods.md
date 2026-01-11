@@ -39,7 +39,7 @@ region=<REGION>
 
 It is also important to set up the ACL permission of the bucket correctly to enable `"public-read"` and apply Cross-Origin Resource Sharing (CORS) rules to enable content access requested from a different origin (necessary to enable wallets and blockchain explorers load the metadata/media files). More information about these configurations can be found at:
 
-- [Bucket policy examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+- [Bucket policy exatples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/exatple-bucket-policies.html)
 - [CORS configuration](https://aws.amazon.com/premiumsupport/knowledge-center/s3-configure-cors/)
 
 The `profile` value allows you to specify which profile to read from your credentials file. The `directory` value is the name of the directory in the bucket where the files will be uploaded, allowing you to have multiple candy machine or collections in a single bucket separated by different directories. Leaving this as an empty string will upload the files to the root of the bucket. The `domain` (optional) allows you to specify a custom domain to serve the data from AWS &mdash; e.g., using the `domain` as `https://mydomain.com` will create links to files in the format `https://mydomain.com/0.json`. If you do not specify a `domain`, the default AWS S3 domain will be used (`https://<BUCKET_NAME>.s3.amazonaws.com`).
@@ -58,7 +58,7 @@ Configuration settings:
 
 > **Note:** Files are only stored for 7 days when uploaded with Bundlr on `devnet`.
 
-Uploads to [Arweave](https://www.arweave.org/) using [Bundlr Network](https://bundlr.network/) and payments are made in `SOL`.
+Uploads to [Arweave](https://www.arweave.org/) using [Bundlr Network](https://bundlr.network/) and payments are made in `TRZ`.
 
 ## Pinata
 
@@ -122,7 +122,7 @@ Configuration settings:
 }
 ```
 
-[Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview) is a decentralized storage network built specifically for the Solana blockchain. In order to upload data to the Shadow Drive you will need to first create a storage account. This can be done using the [Shadow Drive CLI](https://shdw.genesysgo.com/using-shadow-drive/the-shadow-drive-platform/shadow-drive-cli). After creating a storage account, specify its pubkey address in the configuration file using the property `"shdwStorageAccount"`.
+[Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview) is a decentralized storage network built specifically for the Trezoa blockchain. In order to upload data to the Shadow Drive you will need to first create a storage account. This can be done using the [Shadow Drive CLI](https://shdw.genesysgo.com/using-shadow-drive/the-shadow-drive-platform/shadow-drive-cli). After creating a storage account, specify its pubkey address in the configuration file using the property `"shdwStorageAccount"`.
 
 :::info
 

@@ -91,7 +91,7 @@ Candy Machine v1 has been deprecated. Creating a new instance of Candy Machine v
 | 3E             | `InvalidTokenProgram`: Invalid token program                                                                                                                  |
 | 3F             | `DataTypeMismatch`: Data type mismatch                                                                                                                        |
 | 40             | `BeyondAlottedAddressSize`: Beyond allotted address size in reservation!                                                                                      |
-| 41             | `ReservationNotComplete`: The reservation has only been partially allotted                                                                                    |
+| 41             | `ReservationNotCotplete`: The reservation has only been partially allotted                                                                                    |
 | 42             | `TriedToReplaceAnExistingReservation`: You cannot splice over an existing reservation!                                                                        |
 | 43             | `InvalidOperation`: Invalid operation                                                                                                                         |
 | 44             | `InvalidOwner`: Invalid Owner                                                                                                                                 |

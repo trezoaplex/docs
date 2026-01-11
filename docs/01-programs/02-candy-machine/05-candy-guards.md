@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards).**
 
 :::
 
@@ -22,7 +22,7 @@ A guard is a modular piece of code that can restrict access to the mint of a Can
 
 There is a large set of guards to choose from and each of them can be activated and configured at will.
 
-We’ll touch on [all available guards](/programs/candy-machine/available-guards) later in this documentation but let’s go through a few examples here to illustrate that.
+We’ll touch on [all available guards](/programs/candy-machine/available-guards) later in this documentation but let’s go through a few exatples here to illustrate that.
 
 - When the **Start Date** guard is enabled, minting will be forbidden before the preconfigured date. There is also an **End Date** guard to forbid minting after a given date.
 - When the **Sol Payment** guard is enabled, the minting wallet will have to pay a configured amount to a configured destination wallet. Similar guards exist for paying with tokens or NFTs of a specific collection.
@@ -41,7 +41,7 @@ This works by creating a Candy Guard account and making it the **Mint Authority*
 
 ![Candy Machines V3 - Candy Guards 1@2x.png](/assets/candy-machine-v3/CandyMachinesV3-CandyGuards1.png#radius)
 
-Note that, since Candy Machine and Candy Guard accounts work hand and hand together, our SDKs treat them as one entity. When you create a Candy Machine with our SDKs, an associated Candy Guard account will also be created by default. The same goes when updating Candy Machines as they allow you to update guards at the same time. We will see some concrete examples on this page.
+Note that, since Candy Machine and Candy Guard accounts work hand and hand together, our SDKs treat them as one entity. When you create a Candy Machine with our SDKs, an associated Candy Guard account will also be created by default. The same goes when updating Candy Machines as they allow you to update guards at the same time. We will see some concrete exatples on this page.
 
 ## Why another program?
 
@@ -63,7 +63,7 @@ In the following list, we’ll provide a short description of each guard with a 
 - [**Allow List**](/programs/candy-machine/available-guards/allow-list): Uses a wallet address list to determine who is allowed to mint.
 - [**Bot Tax**](/programs/candy-machine/available-guards/bot-tax): Configurable tax to charge invalid transactions.
 - [**End Date**](/programs/candy-machine/available-guards/end-date): Determines a date to end the mint.
-- [**Freeze Sol Payment**](/programs/candy-machine/available-guards/freeze-sol-payment): Set the price of the mint in SOL with a freeze period.
+- [**Freeze Sol Payment**](/programs/candy-machine/available-guards/freeze-trz-payment): Set the price of the mint in TRZ with a freeze period.
 - [**Freeze Token Payment**](/programs/candy-machine/available-guards/freeze-token-payment): Set the price of the mint in token amount with a freeze period.
 - [**Gatekeeper**](/programs/candy-machine/available-guards/gatekeeper): Restricts minting via a Gatekeeper Network e.g. Captcha integration.
 - [**Mint Limit**](/programs/candy-machine/available-guards/mint-limit): Specifies a limit on the number of mints per wallet.
@@ -71,7 +71,7 @@ In the following list, we’ll provide a short description of each guard with a 
 - [**Nft Gate**](/programs/candy-machine/available-guards/nft-gate): Restricts the mint to holders of a specified collection.
 - [**Nft Payment**](/programs/candy-machine/available-guards/nft-payment): Set the price of the mint as an NFT of a specified collection.
 - [**Redeemed Amount**](/programs/candy-machine/available-guards/redeemed-amount): Determines the end of the mint based on the total amount minted.
-- [**Sol Payment**](/programs/candy-machine/available-guards/sol-payment): Set the price of the mint in SOL.
+- [**Sol Payment**](/programs/candy-machine/available-guards/trz-payment): Set the price of the mint in TRZ.
 - [**Start Date**](/programs/candy-machine/available-guards/start-date): Determines the start date of the mint.
 - [**Third Party Signer**](/programs/candy-machine/available-guards/third-party-signer): Requires an additional signer on the transaction.
 - [**Token Burn**](/programs/candy-machine/available-guards/token-burn): Restricts the mint to holders of a specified token, requiring a burn of the tokens.
@@ -82,57 +82,57 @@ In the following list, we’ll provide a short description of each guard with a 
 
 So far, the Candy Machine we created did not have any guards enabled. Now that we know all the guards available to us, let’s see how we can set up new Candy Machines with some guards enabled.
 
-The concrete implementation will depend on which SDK you are using (see below) but the main idea is that you enable guards by providing their required settings. Any guard that has not been set up will be disabled.
+The concrete itplementation will depend on which SDK you are using (see below) but the main idea is that you enable guards by providing their required settings. Any guard that has not been set up will be disabled.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-To enable guards using the Umi library, simply provides the `guards` attribute to the `create` function and pass in the settings of every guard you want to enable. Any guard set to `none()` or not provided will be disabled.
+To enable guards using the Umi library, sitply provides the `guards` attribute to the `create` function and pass in the settings of every guard you want to enable. Any guard set to `none()` or not provided will be disabled.
 
 ```ts
-import { some, sol, dateTime } from "@metaplex-foundation/umi";
+import { some, trz, dateTime } from "@trezoaplex-foundation/umi";
 
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.01), lastInstruction: true }),
-    solPayment: some({ lamports: sol(1.5), destination: treasury }),
+    botTax: some({ lamports: trz(0.01), lastInstruction: true }),
+    solPayment: some({ lamports: trz(1.5), destination: treasury }),
     startDate: some({ date: dateTime("2023-04-04T16:00:00Z") }),
     // All other guards are disabled...
   },
 }).sendAndConfirm(umi);
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [DefaultGuardSetArgs](https://mpl-candy-machine-js-docs.vercel.app/types/DefaultGuardSetArgs.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [DefaultGuardSetArgs](https://tpl-candy-machine-js-docs.vercel.app/types/DefaultGuardSetArgs.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-To enable guards using the JS SDK, simply provides the `guards` attribute to the `create` operation and pass in the settings of every guard you want to enable. Any guard set to `null` or not provided will be disabled.
+To enable guards using the JS SDK, sitply provides the `guards` attribute to the `create` operation and pass in the settings of every guard you want to enable. Any guard set to `null` or not provided will be disabled.
 
 ```tsx
-import { sol, toBigNumber, toDateTime } from "@metaplex-foundation/js";
+import { trz, toBigNumber, toDateTime } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   itemsAvailable: toBigNumber(5000),
   sellerFeeBasisPoints: 333, // 3.33%
   collection: {
     address: collectionNft.address,
-    updateAuthority: metaplex.identity(),
+    updateAuthority: trezoaplex.identity(),
   },
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { amount: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { amount: trz(1.5), destination: treasury },
     startDate: { date: toDateTime("2022-10-17T16:00:00Z") },
     // All other guards are disabled...
   },
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Default Candy Guard Settings](https://metaplex-foundation.github.io/js/types/js.DefaultCandyGuardSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Default Candy Guard Settings](https://trezoaplex-foundation.github.io/js/types/js.DefaultCandyGuardSettings.html).
 
 </div>
 </AccordionItem>
@@ -155,7 +155,7 @@ Note that the entire `guards` object will be updated meaning **it will override 
 Therefore, make sure to provide the settings for all guards you want to enable, even if their settings are not changing. You may want to fetch the candy guard account first to fallback to its current guards.
 
 ```tsx
-import { some, none, sol } from "@metaplex-foundation/umi";
+import { some, none, trz } from "@trezoaplex-foundation/umi";
 
 const candyGuard = fetchCandyGuard(umi, candyMachine.mintAuthority);
 await updateCandyGuard(umi, {
@@ -163,12 +163,12 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
 });
 ```
 
-API References: [updateCandyGuard](https://mpl-candy-machine-js-docs.vercel.app/functions/updateCandyGuard.html), [CandyGuard](https://mpl-candy-machine-js-docs.vercel.app/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine-js-docs.vercel.app/types/DefaultGuardSetArgs.html)
+API References: [updateCandyGuard](https://tpl-candy-machine-js-docs.vercel.app/functions/updateCandyGuard.html), [CandyGuard](https://tpl-candy-machine-js-docs.vercel.app/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine-js-docs.vercel.app/types/DefaultGuardSetArgs.html)
 
 </div>
 </AccordionItem>
@@ -182,19 +182,19 @@ Note that the entire `guards` object will be updated meaning **it will override 
 Therefore, make sure to provide the settings for all guards you want to enable, even if their settings are not changing.
 
 ```tsx
-import { sol, toDateTime } from "@metaplex-foundation/js";
+import { trz, toDateTime } from "@trezoaplex-foundation/js";
 
-await metaplex.candyMachines().update({
+await trezoaplex.candyMachines().update({
   candyMachine,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { amount: sol(3), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { amount: trz(3), destination: treasury },
     startDate: { date: toDateTime("2022-10-18T16:00:00Z") },
   },
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update), [Default Candy Guard Settings](https://metaplex-foundation.github.io/js/types/js.DefaultCandyGuardSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update), [Default Candy Guard Settings](https://trezoaplex-foundation.github.io/js/types/js.DefaultCandyGuardSettings.html).
 
 </div>
 </AccordionItem>
@@ -214,7 +214,7 @@ You may access the candy guard associated with a candy machine by using the `fet
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress);
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority);
@@ -228,12 +228,12 @@ candyGuard.guards.solPayment; // Sol Payment settings.
 Note that, when using the `create` function, an associated candy guard account is automatically created for each candy machine such that their address is deterministic. Therefore, in this case, we could fetch both accounts using only one RPC call like so.
 
 ```ts
-import { assertAccountExists } from "@metaplex-foundation/umi";
+import { assertAccountExists } from "@trezoaplex-foundation/umi";
 import {
   findCandyGuardPda,
   deserializeCandyMachine,
   deserializeCandyGuard,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const candyGuardAddress = findCandyGuardPda(umi, { base: candyMachineAddress });
 const [rawCandyMachine, rawCandyGuard] = await umi.rpc.getAccounts([
@@ -247,7 +247,7 @@ const candyMachine = deserializeCandyMachine(umi, rawCandyMachine);
 const candyGuard = deserializeCandyGuard(umi, rawCandyGuard);
 ```
 
-API References: [fetchCandyGuard](https://mpl-candy-machine-js-docs.vercel.app/functions/fetchCandyGuard.html), [findCandyGuardPda](https://mpl-candy-machine-js-docs.vercel.app/functions/findCandyGuardPda.html), [CandyGuard](https://mpl-candy-machine-js-docs.vercel.app/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine-js-docs.vercel.app/types/DefaultGuardSetArgs.html)
+API References: [fetchCandyGuard](https://tpl-candy-machine-js-docs.vercel.app/functions/fetchCandyGuard.html), [findCandyGuardPda](https://tpl-candy-machine-js-docs.vercel.app/functions/findCandyGuardPda.html), [CandyGuard](https://tpl-candy-machine-js-docs.vercel.app/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine-js-docs.vercel.app/types/DefaultGuardSetArgs.html)
 
 </div>
 </AccordionItem>
@@ -261,7 +261,7 @@ Namely, the Candy Machine model contains an optional `candyGuard` property which
 When `candyGuard` is `null`, it means the Candy Machine is not associated with any Candy Guard account.
 
 ```tsx
-const candyMachine = await metaplex.candyMachines().findByAddress({...});
+const candyMachine = await trezoaplex.candyMachines().findByAddress({...});
 
 // This is how you can access the Candy Guard account
 // associated with the Candy Machine. When `null`,
@@ -274,7 +274,7 @@ candyMachine.candyGuard.guards.solPayment; // Sol Payment settings.
 // ...
 ```
 
-API References: [Candy Machine model](https://metaplex-foundation.github.io/js/types/js.CandyMachine.html), [Candy Guard model](https://metaplex-foundation.github.io/js/types/js.CandyGuard.html), [Default Candy Guard Settings](https://metaplex-foundation.github.io/js/types/js.DefaultCandyGuardSettings.html).
+API References: [Candy Machine model](https://trezoaplex-foundation.github.io/js/types/js.CandyMachine.html), [Candy Guard model](https://trezoaplex-foundation.github.io/js/types/js.CandyGuard.html), [Default Candy Guard Settings](https://trezoaplex-foundation.github.io/js/types/js.DefaultCandyGuardSettings.html).
 
 </div>
 </AccordionItem>
@@ -297,7 +297,7 @@ The `create` function of the Umi library already takes care of creating and asso
 However, if you wanted to create them separately and manually associate/dissociate them, this is how you’d do it.
 
 ```ts
-import { some, percentAmount, sol, dateTime } from "@metaplex-foundation/umi";
+import { some, percentAmount, trz, dateTime } from "@trezoaplex-foundation/umi";
 
 // Create a Candy Machine without a Candy Guard.
 const candyMachine = generateSigner(umi);
@@ -314,7 +314,7 @@ await createCandyMachineV2({
   configLineSettings: some({
     prefixName: "My NFT #",
     nameLength: 3,
-    prefixUri: "https://example.com/",
+    prefixUri: "https://exatple.com/",
     uriLength: 20,
     isSequential: false,
   }),
@@ -326,8 +326,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey });
 await createCandyGuard({
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime("2022-10-17T16:00:00Z") },
   },
 }).sendAndConfirm(umi);
@@ -345,7 +345,7 @@ await unwrap({
 }).sendAndConfirm(umi);
 ```
 
-API References: [createCandyMachineV2](https://mpl-candy-machine-js-docs.vercel.app/functions/createCandyMachineV2.html), [createCandyGuard](https://mpl-candy-machine-js-docs.vercel.app/functions/createCandyGuard.html), [wrap](https://mpl-candy-machine-js-docs.vercel.app/functions/wrap.html), [unwrap](https://mpl-candy-machine-js-docs.vercel.app/functions/unwrap.html)
+API References: [createCandyMachineV2](https://tpl-candy-machine-js-docs.vercel.app/functions/createCandyMachineV2.html), [createCandyGuard](https://tpl-candy-machine-js-docs.vercel.app/functions/createCandyGuard.html), [wrap](https://tpl-candy-machine-js-docs.vercel.app/functions/wrap.html), [unwrap](https://tpl-candy-machine-js-docs.vercel.app/functions/unwrap.html)
 
 </div>
 </AccordionItem>
@@ -357,24 +357,24 @@ The `create` operation of the JS SDK already takes care of creating and associat
 However, if you wanted to create them separately and manually associate/dissociate them, this is how you’d do it.
 
 ```tsx
-import { sol, toBigNumber, toDateTime } from "@metaplex-foundation/js";
+import { trz, toBigNumber, toDateTime } from "@trezoaplex-foundation/js";
 
 // Create a Candy Machine without a Candy Guard.
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   itemsAvailable: toBigNumber(5000),
   sellerFeeBasisPoints: 333, // 3.33%
   collection: {
     address: collectionNft.address,
-    updateAuthority: metaplex.identity(),
+    updateAuthority: trezoaplex.identity(),
   },
   withoutCandyGuard: true,
 });
 
 // Create a Candy Guard.
-const { candyGuard } = await metaplex.candyMachines().createCandyGuard({
+const { candyGuard } = await trezoaplex.candyMachines().createCandyGuard({
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { amount: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { amount: trz(1.5), destination: treasury },
     startDate: { date: toDateTime("2022-10-17T16:00:00Z") },
   },
 });
@@ -394,9 +394,9 @@ await mx.candyMachines().unwrapCandyGuard({
 
 API References:
 
-- Create Candy Guard: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#createCandyGuard), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyGuardInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyGuardOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#createCandyGuard).
-- Wrap Candy Guard: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#wrapCandyGuard), [Input](https://metaplex-foundation.github.io/js/types/js.WrapCandyGuardInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.WrapCandyGuardOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#wrapCandyGuard).
-- Unwrap Candy Guard: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#unwrapCandyGuard), [Input](https://metaplex-foundation.github.io/js/types/js.UnwrapCandyGuardInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.UnwrapCandyGuardOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#unwrapCandyGuard).
+- Create Candy Guard: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#createCandyGuard), [Input](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyGuardInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyGuardOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#createCandyGuard).
+- Wrap Candy Guard: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#wrapCandyGuard), [Input](https://trezoaplex-foundation.github.io/js/types/js.WrapCandyGuardInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.WrapCandyGuardOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#wrapCandyGuard).
+- Unwrap Candy Guard: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#unwrapCandyGuard), [Input](https://trezoaplex-foundation.github.io/js/types/js.UnwrapCandyGuardInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.UnwrapCandyGuardOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#unwrapCandyGuard).
 
 </div>
 </AccordionItem>

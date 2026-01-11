@@ -13,8 +13,8 @@ Pay attention to these two lines:
 
 There are 2 things to change:
 
-- specify your repo URL instead of `https://github.com/metaplex-foundation/metaplex` (for example, `https://github.com/my-name/my-metaplex`)
-- set `ASSET_PREFIX` to repo name (for example, `ASSET_PREFIX=/my-metaplex/`)
+- specify your repo URL instead of `https://github.com/metaplex-foundation/metaplex` (for exatple, `https://github.com/my-name/my-metaplex`)
+- set `ASSET_PREFIX` to repo name (for exatple, `ASSET_PREFIX=/my-metaplex/`)
 
 After that, the lines will look like this:
 
@@ -40,7 +40,7 @@ kramdown:
 
 Please check that you select gh-pages branch in source on the GitHub Pages tab (current repository)
 
-And after that, you can publish the Metaplex app to GitHub Pages by the following commands:
+And after that, you can publish the Trezoaplex app to GitHub Pages by the following commands:
 
 ```bash
 cd js/packages/web
@@ -69,7 +69,7 @@ yarn deploy
 
 ## Vercel
 
-To publish the Metaplex app to Vercel, you first need to visit [https://vercel.com/](https://vercel.com/) and create a new project linked to your GitHub repo.
+To publish the Trezoaplex app to Vercel, you first need to visit [https://vercel.com/](https://vercel.com/) and create a new project linked to your GitHub repo.
 
 After that, configure this project with the following settings:
 

@@ -2,7 +2,7 @@
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/sugar).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/sugar).**
 
 :::
 
@@ -15,5 +15,5 @@ View OtterSec's audit of Sugar commissioned by Ape16Z here: https://docsend.com/
 :::
 
 - better performance for upload of media/metadata files and deploy of the candy machine &mdash; these operations take advantage of multithreaded systems to significantly speed up the computational time needed;
-- simplified build and installation procedures taking advantage of `cargo` package management, including a binary distributable package ready to use;
+- sitplified build and installation procedures taking advantage of `cargo` package management, including a binary distributable package ready to use;
 - robust error handling and validation of inputs, including improvements to config and cache files, leading to more informative error messages.

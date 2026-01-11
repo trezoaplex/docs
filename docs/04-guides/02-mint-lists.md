@@ -19,7 +19,7 @@ If you minted through the storefront or modified your NFTs to accommodate Phanto
 
 :::warning
 
-Metaplex recommends only using tools that check for a *verified* creator, otherwise fake NFTs could end up on your list. The tools below are the ones we know of currently that check for a verified creator. If you have a tool that supports this, contact us, and we'll add it to the list.
+Trezoaplex recommends only using tools that check for a *verified* creator, otherwise fake NFTs could end up on your list. The tools below are the ones we know of currently that check for a verified creator. If you have a tool that supports this, contact us, and we'll add it to the list.
 
 :::
 
@@ -47,6 +47,6 @@ Usage: see https://metaboss.rs.
 
 :::info
 
-Metaplex does not maintain the tools listed above. If you have issues with them please create issues in the appropriate GitHub repository, or ask in a general channel on the Discord to get help from community members.
+Trezoaplex does not maintain the tools listed above. If you have issues with them please create issues in the appropriate GitHub repository, or ask in a general channel on the Discord to get help from community members.
 
 :::

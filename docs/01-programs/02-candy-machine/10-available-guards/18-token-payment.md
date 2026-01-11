@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/token-payment).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/token-payment).**
 
 :::
 
@@ -25,17 +25,17 @@ If the payer does not have the required amount of tokens to pay, minting will fa
 The Token Payment guard contains the following settings:
 
 - **Amount**: The number of tokens to charge the payer.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to send the tokens to. We can get this address by finding the Associated Token Address PDA using the **Token Mint** attribute and the address of any wallet that should receive these tokens.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-Here’s how we can set up a Candy Machine using the Token Payment guard. Note that, in this example, we’re using the current identity as the destination wallet.
+Here’s how we can set up a Candy Machine using the Token Payment guard. Note that, in this exatple, we’re using the current identity as the destination wallet.
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 create(umi, {
   // ...
   guards: {
@@ -51,34 +51,34 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [TokenPayment](https://mpl-candy-machine-js-docs.vercel.app/types/TokenPaymentArgs.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [TokenPayment](https://tpl-candy-machine-js-docs.vercel.app/types/TokenPaymentArgs.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-Here’s an example of how to set up a Candy Machine using the Token Payment guard. You may use the Associated Token Address (ATA) of any wallet. In this example, we’ll use the ATA of the current identity.
+Here’s an exatple of how to set up a Candy Machine using the Token Payment guard. You may use the Associated Token Address (ATA) of any wallet. In this exatple, we’ll use the ATA of the current identity.
 
 ```tsx
-import { token } from "@metaplex-foundation/js";
+import { token } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     tokenPayment: {
       amount: token(300),
       mint: tokenMint.address,
-      destinationAta: metaplex.tokens().pdas().associatedTokenAccount({
+      destinationAta: trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: tokenMint.address,
-        owner: metaplex.identity().publicKey,
+        owner: trezoaplex.identity().publicKey,
       }),
     },
   },
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://metaplex-foundation.github.io/js/types/js.TokenPaymentGuardSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://trezoaplex-foundation.github.io/js/types/js.TokenPaymentGuardSettings.html).
 
 </div>
 </AccordionItem>
@@ -88,10 +88,10 @@ API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.
 
 The Token Payment guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to send the tokens to.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokenpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment) for more details.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -111,7 +111,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [TokenPaymentMintArgs](https://mpl-candy-machine-js-docs.vercel.app/types/TokenPaymentMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [TokenPaymentMintArgs](https://tpl-candy-machine-js-docs.vercel.app/types/TokenPaymentMintArgs.html)
 
 </div>
 </AccordionItem>

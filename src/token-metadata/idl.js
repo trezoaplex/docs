@@ -3,7 +3,7 @@ import docs from "./idl-docs";
 export default {
   docs, // <- Injects additional data to the IDL.
   version: "1.9.0",
-  name: "mpl_token_metadata",
+  name: "tpl_token_metadata",
   instructions: [
     {
       name: "CreateMetadataAccount",
@@ -1690,7 +1690,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
         },
         {
           name: "collectionMetadata",
@@ -2117,7 +2117,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
         },
       ],
       args: [],
@@ -2437,7 +2437,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
         },
       ],
       args: [
@@ -2510,7 +2510,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token program",
+          desc: "TPL Token program",
         },
       ],
       args: [
@@ -2604,13 +2604,13 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token program",
+          desc: "TPL Token program",
         },
         {
           name: "splAtaProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Associated Token Account program",
+          desc: "TPL Associated Token Account program",
         },
         {
           name: "authorizationRulesProgram",
@@ -2718,7 +2718,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
           optional: true,
         },
         {
@@ -2827,7 +2827,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
           optional: true,
         },
         {
@@ -2929,7 +2929,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
           optional: true,
         },
         {
@@ -3031,7 +3031,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
           optional: true,
         },
         {
@@ -3142,7 +3142,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
         },
         {
           name: "authorizationRulesProgram",
@@ -3261,13 +3261,13 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
         },
         {
           name: "splAtaProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Associated Token Account program",
+          desc: "TPL Associated Token Account program",
         },
         {
           name: "authorizationRulesProgram",
@@ -3451,7 +3451,7 @@ export default {
           name: "splTokenProgram",
           isMut: false,
           isSigner: false,
-          desc: "SPL Token Program",
+          desc: "TPL Token Program",
           optional: true,
         },
         {
@@ -5796,7 +5796,7 @@ export default {
     },
     {
       code: 65,
-      name: "ReservationNotComplete",
+      name: "ReservationNotCotplete",
       msg: "The reservation has only been partially alotted",
     },
     {
@@ -6217,7 +6217,7 @@ export default {
     {
       code: 149,
       name: "MissingSplTokenProgram",
-      msg: "Missing SPL token program",
+      msg: "Missing TPL token program",
     },
     {
       code: 150,

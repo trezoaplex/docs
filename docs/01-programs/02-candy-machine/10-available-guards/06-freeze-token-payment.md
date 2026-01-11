@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/freeze-token-payment).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/freeze-token-payment).**
 
 :::
 
@@ -33,17 +33,17 @@ You may initialize the Freeze Escrow account, thaw NFTs and unlock funds [via th
 The Freeze Token Payment guard contains the following settings:
 
 - **Amount**: The number of tokens to charge the payer.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to. We can get this address by finding the Associated Token Address PDA using the **Mint** attribute and the address of any wallet that should receive these tokens.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-Here’s how we can create a Candy Machine using the Freeze Token Payment guard. Note that, in this example, we’re using the current identity as the destination wallet.
+Here’s how we can create a Candy Machine using the Freeze Token Payment guard. Note that, in this exatple, we’re using the current identity as the destination wallet.
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 
 create(umi, {
   // ...
@@ -60,34 +60,34 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [FreezeTokenPayment](https://mpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentArgs.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [FreezeTokenPayment](https://tpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentArgs.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-Here’s how we can create a Candy Machine using the Freeze Token Payment guard via the JS SDK. Note that, in this example, we’re using the current identity as the destination wallet.
+Here’s how we can create a Candy Machine using the Freeze Token Payment guard via the JS SDK. Note that, in this exatple, we’re using the current identity as the destination wallet.
 
 ```tsx
-import { token } from "@metaplex-foundation/js";
+import { token } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     freezeTokenPayment: {
       amount: token(300),
       mint: tokenMint.address,
-      destinationAta: metaplex.tokens().pdas().associatedTokenAccount({
+      destinationAta: trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: tokenMint.address,
-        owner: metaplex.identity().publicKey,
+        owner: trezoaplex.identity().publicKey,
       }),
     },
   },
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://metaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://trezoaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardSettings.html).
 
 </div>
 </AccordionItem>
@@ -97,11 +97,11 @@ API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.
 
 The Freeze Token Payment guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 - **NFT Rule Set** (optional): The Rule Set of the minted NFT, if we are minting a Programmable NFT with a Rule Set.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#freezetokenpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#freezetokenpayment) for more details.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -121,7 +121,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [FreezeTokenPaymentMintArgs](https://mpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [FreezeTokenPaymentMintArgs](https://tpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentMintArgs.html)
 
 </div>
 </AccordionItem>
@@ -156,7 +156,7 @@ The Freeze Escrow PDA account will keep track of several parameters such as:
 When initializing this Freeze Escrow account, we must provide the following arguments to the route instruction of the guard:
 
 - **Path** = `initialize`: Selects the path to execute in the route instruction.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 - **Period**: The amount of time in seconds that the Freeze Period should last. This can be a maximum of 30 days (2,592,000 seconds) and it will start from the very first Frozen NFT minted via this guard. The Freeze Period provides a safety mechanism to ensure Frozen NFTs can eventually be thawed even if the Candy Machine never mints out.
 - **Candy Guard Authority**: The authority of the Candy Guard account as a Signer.
@@ -171,7 +171,7 @@ Last but not least, the Freeze Escrow PDA account will receive the tokens of all
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-In the example below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Candy Guard authority.
+In the exatple below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Candy Guard authority.
 
 ```ts
 route(umi, {
@@ -187,30 +187,30 @@ route(umi, {
 });
 ```
 
-API References: [route](https://mpl-candy-machine-js-docs.vercel.app/functions/route.html), [FreezeTokenPaymentRouteArgsInitialize](https://mpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentRouteArgsInitialize.html)
+API References: [route](https://tpl-candy-machine-js-docs.vercel.app/functions/route.html), [FreezeTokenPaymentRouteArgsInitialize](https://tpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentRouteArgsInitialize.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-In the example below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Candy Guard authority.
+In the exatple below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Candy Guard authority.
 
 Note that the JS SDK does not require the Mint and Destination ATA to be passed in since it can get it from the provided Candy Machine model.
 
 ```tsx
-await metaplex.candyMachines().callGuardRoute({
+await trezoaplex.candyMachines().callGuardRoute({
   candyMachine,
   guard: "freezeTokenPayment",
   settings: {
     path: "initialize",
     period: 15 * 24 * 60 * 60, // 15 days.
-    candyGuardAuthority: metaplex.identity(),
+    candyGuardAuthority: trezoaplex.identity(),
   },
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Route Settings](https://metaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardRouteSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Route Settings](https://trezoaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardRouteSettings.html).
 
 </div>
 </AccordionItem>
@@ -231,7 +231,7 @@ Note that since the tokens in the Freeze Escrow are not transferrable until all 
 To thaw a Frozen NFT, we must provide the following arguments to the route instruction of the guard:
 
 - **Path** = `thaw`: Selects the path to execute in the route instruction.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 - **NFT Mint**: The mint address of the Frozen NFT to thaw.
 - **NFT Owner**: The address of the owner of the Frozen NFT to thaw.
@@ -244,7 +244,7 @@ To thaw a Frozen NFT, we must provide the following arguments to the route instr
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-In the example below, we thaw a Frozen NFT that belongs to the current identity.
+In the exatple below, we thaw a Frozen NFT that belongs to the current identity.
 
 ```ts
 route(umi, {
@@ -261,32 +261,32 @@ route(umi, {
 });
 ```
 
-API References: [route](https://mpl-candy-machine-js-docs.vercel.app/functions/route.html), [FreezeTokenPaymentRouteArgsThaw](https://mpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentRouteArgsThaw.html)
+API References: [route](https://tpl-candy-machine-js-docs.vercel.app/functions/route.html), [FreezeTokenPaymentRouteArgsThaw](https://tpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentRouteArgsThaw.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-In the example below, we thaw a Frozen NFT that belongs to the current identity.
+In the exatple below, we thaw a Frozen NFT that belongs to the current identity.
 
 Note that the JS SDK does not require the Mint and Destination ATA to be passed in since it can get it from the provided Candy Machine model. It also does not require the NFT Token Standard or the NFT Rule Set as it does not support minting Programmable NFTs.
 
 ```ts
-import { toPublicKey } from "@metaplex-foundation/js";
+import { toPublicKey } from "@trezoaplex-foundation/js";
 
-await metaplex.candyMachines().callGuardRoute({
+await trezoaplex.candyMachines().callGuardRoute({
   candyMachine,
   guard: "freezeTokenPayment",
   settings: {
     path: "thaw",
     nftMint: toPublicKey("GhFM53E6NEW7Ud8Gqh34WLBztkpe74PRtbHEU4b6cwWo"),
-    nftOwner: metaplex.identity().publicKey,
+    nftOwner: trezoaplex.identity().publicKey,
   },
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Route Settings](https://metaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardRouteSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Route Settings](https://trezoaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardRouteSettings.html).
 
 </div>
 </AccordionItem>
@@ -301,7 +301,7 @@ Once all Frozen NFTs have been thawed, the treasury can unlock the funds from th
 To unlock the funds, we must provide the following arguments to the route instruction of the guard:
 
 - **Path** = `unlockFunds`: Selects the path to execute in the route instruction.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 - **Candy Guard Authority**: The authority of the Candy Guard account as a Signer.
 
@@ -311,7 +311,7 @@ To unlock the funds, we must provide the following arguments to the route instru
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-In the example below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
+In the exatple below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
 
 ```ts
 route(umi, {
@@ -326,27 +326,27 @@ route(umi, {
 });
 ```
 
-API References: [route](https://mpl-candy-machine-js-docs.vercel.app/functions/route.html), [FreezeTokenPaymentRouteArgsUnlockFunds](https://mpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
+API References: [route](https://tpl-candy-machine-js-docs.vercel.app/functions/route.html), [FreezeTokenPaymentRouteArgsUnlockFunds](https://tpl-candy-machine-js-docs.vercel.app/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-In the example below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
+In the exatple below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
 
 ```tsx
-await metaplex.candyMachines().callGuardRoute({
+await trezoaplex.candyMachines().callGuardRoute({
   candyMachine,
   guard: "freezeTokenPayment",
   settings: {
     path: "unlockFunds",
-    candyGuardAuthority: metaplex.identity(),
+    candyGuardAuthority: trezoaplex.identity(),
   },
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Route Settings](https://metaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardRouteSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Route Settings](https://trezoaplex-foundation.github.io/js/types/js.FreezeTokenPaymentGuardRouteSettings.html).
 
 </div>
 </AccordionItem>
@@ -379,7 +379,7 @@ Therefore, they will also share the same Freeze Period and all tokens will be co
 
 It is also possible to use multiple Freeze Token Payment guards with different Destination ATA addresses. In this case, each Freeze Token Payment guard will have its own Freeze Escrow account and its own Freeze Period.
 
-The example below illustrates a Candy Machine with three Freeze Token Payment guards in three groups such that:
+The exatple below illustrates a Candy Machine with three Freeze Token Payment guards in three groups such that:
 
 - Groups 1 and 2 share the same Destination ATA address and therefore the same Freeze Escrow account.
 - Group 3 has its own Destination ATA address and therefore its own Freeze Escrow account.

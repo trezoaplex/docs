@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/pnfts).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/pnfts).**
 
 :::
 
@@ -19,9 +19,9 @@ Version `1.7` of Token Metadata introduced a [new type of asset class called Pro
 Since version `1.0` of Candy Machine Core and version `1.0` of Candy Guard, it is now possible to **mint Programmable NFTs from candy machines** and even update the token standard of existing candy machines.
 
 :::info
-Note that, for JavaScript clients, the Metaplex JS SDK does not and will not support minting Programmable NFTs from candy machines. This is because we released a new [Umi-compatible library](/programs/candy-machine/getting-started#umi-library-recommended) that does support everything on the programs, which is the new recommended way to manage candy machines in JavaScript.
+Note that, for JavaScript clients, the Trezoaplex JS SDK does not and will not support minting Programmable NFTs from candy machines. This is because we released a new [Umi-compatible library](/programs/candy-machine/getting-started#umi-library-recommended) that does support everything on the programs, which is the new recommended way to manage candy machines in JavaScript.
 
-Alternatively, if you do not wish to switch to the Umi framework, you may instead use the Solita-generated libraries [mpl-candy-machine-core](https://www.npmjs.com/package/@metaplex-foundation/mpl-candy-machine-core) from `v0.2.1` and [mpl-candy-guard](https://www.npmjs.com/package/@metaplex-foundation/mpl-candy-guard) from `v0.4.1`.
+Alternatively, if you do not wish to switch to the Umi framework, you may instead use the Solita-generated libraries [tpl-candy-machine-core](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-candy-machine-core) from `v0.2.1` and [tpl-candy-guard](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-candy-guard) from `v0.4.1`.
 :::
 
 ## For new candy machines
@@ -30,20 +30,20 @@ A new instruction called `initializeV2` has been added to the Candy Machine Core
 
 The `initializeV2` instruction can also be used to create a Candy Machine that mints regular NFTs and, therefore, the `initialize` instruction is now deprecated. Note that no changes are needed for the Candy Guard program here since it delegates to the Candy Machine Core when minting the NFT.
 
-Also, note that some optional accounts may be required depending on the token standard you choose. For example, the `ruleSet` account may be provided to assign a specific rule set to all minted Programmable NFTs. If no `ruleSet` account is provided, it will use the rule set of the Collection NFT if any. Otherwise, minted Programmable NFTs will simply not have any rule set assigned. On the other hand, the `ruleSet` account will be ignored when minting regular NFTs.
+Also, note that some optional accounts may be required depending on the token standard you choose. For exatple, the `ruleSet` account may be provided to assign a specific rule set to all minted Programmable NFTs. If no `ruleSet` account is provided, it will use the rule set of the Collection NFT if any. Otherwise, minted Programmable NFTs will sitply not have any rule set assigned. On the other hand, the `ruleSet` account will be ignored when minting regular NFTs.
 
-Additionally, the `collectionDelegateRecord` account should now refer to the new [Metadata Delegate Record](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/state/struct.MetadataDelegateRecord.html) from Token Metadata.
+Additionally, the `collectionDelegateRecord` account should now refer to the new [Metadata Delegate Record](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/state/struct.MetadataDelegateRecord.html) from Token Metadata.
 
-You may want to read the "[Create Candy Machines](/programs/candy-machine/managing-candy-machines#create-candy-machines)" section of this documentation for more details but here are some examples on how to use our SDKs to create a new Candy Machine that mints Programmable NFTs.
+You may want to read the "[Create Candy Machines](/programs/candy-machine/managing-candy-machines#create-candy-machines)" section of this documentation for more details but here are some exatples on how to use our SDKs to create a new Candy Machine that mints Programmable NFTs.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
-import { create } from "@metaplex-foundation/mpl-candy-machine";
-import { generateSigner } from "@metaplex-foundation/umi";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
+import { create } from "@trezoaplex-foundation/tpl-candy-machine";
+import { generateSigner } from "@trezoaplex-foundation/umi";
 
 await create(umi, {
   // ...
@@ -51,7 +51,7 @@ await create(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html)
 
 </div>
 </AccordionItem>
@@ -61,8 +61,8 @@ API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/
 _This operation is not supported by the JS SDK but you may use the underlying Solita-generated library instead like so._
 
 ```ts
-import { createInitializeV2Instruction } from "@metaplex-foundation/mpl-candy-machine-core";
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { createInitializeV2Instruction } from "@trezoaplex-foundation/tpl-candy-machine-core";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 const initializeV2Instruction: TransactionInstruction =
   createInitializeV2Instruction(
@@ -88,7 +88,7 @@ const initializeV2Instruction: TransactionInstruction =
   );
 ```
 
-API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createInitializeV2Instruction.html), [Program](https://docs.rs/mpl-candy-machine-core/1.0.0/mpl_candy_machine_core/accounts/struct.InitializeV2.html).
+API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createInitializeV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.InitializeV2.html).
 
 </div>
 </AccordionItem>
@@ -98,15 +98,15 @@ API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program
 
 It is possible to update the token standard of existing Candy Machines via the new `setTokenStandard` instruction. When calling this instruction on a Candy Machine `V1`, it will also upgrade the Candy Machine to `V2` and store the token standard in the account data.
 
-You may want to read the "[Update Token Standard](/programs/candy-machine/managing-candy-machines#update-token-standard)" section of this documentation for more details but here are some examples on how to use our SDKs to update the token standard of an existing Candy Machine to Programmable NFTs.
+You may want to read the "[Update Token Standard](/programs/candy-machine/managing-candy-machines#update-token-standard)" section of this documentation for more details but here are some exatples on how to use our SDKs to update the token standard of an existing Candy Machine to Programmable NFTs.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
-import { setTokenStandard } from "@metaplex-foundation/mpl-candy-machine";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
+import { setTokenStandard } from "@trezoaplex-foundation/tpl-candy-machine";
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -116,7 +116,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [setTokenStandard](https://mpl-candy-machine-js-docs.vercel.app/functions/setTokenStandard.html)
+API References: [setTokenStandard](https://tpl-candy-machine-js-docs.vercel.app/functions/setTokenStandard.html)
 
 </div>
 </AccordionItem>
@@ -126,8 +126,8 @@ API References: [setTokenStandard](https://mpl-candy-machine-js-docs.vercel.app/
 _This operation is not supported by the JS SDK but you may use the underlying Solita-generated library instead like so._
 
 ```ts
-import { createSetTokenStandardInstruction } from "@metaplex-foundation/mpl-candy-machine-core";
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { createSetTokenStandardInstruction } from "@trezoaplex-foundation/tpl-candy-machine-core";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 const setTokenStandardInstruction: TransactionInstruction =
   createSetTokenStandardInstruction(
@@ -151,7 +151,7 @@ const setTokenStandardInstruction: TransactionInstruction =
   );
 ```
 
-API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createSetTokenStandardInstruction.html), [Program](https://docs.rs/mpl-candy-machine-core/1.0.0/mpl_candy_machine_core/accounts/struct.SetTokenStandard.html).
+API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createSetTokenStandardInstruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.SetTokenStandard.html).
 
 </div>
 </AccordionItem>
@@ -166,7 +166,7 @@ Here as well, you can read more about it in the "[Update Collection](/programs/c
 <div className="accordion-item-padding">
 
 ```ts
-import { setCollectionV2 } from "@metaplex-foundation/mpl-candy-machine";
+import { setCollectionV2 } from "@trezoaplex-foundation/tpl-candy-machine";
 
 await setCollectionV2(umi, {
   candyMachine: candyMachine.publicKey,
@@ -177,7 +177,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [setCollectionV2](https://mpl-candy-machine-js-docs.vercel.app/functions/setCollectionV2.html)
+API References: [setCollectionV2](https://tpl-candy-machine-js-docs.vercel.app/functions/setCollectionV2.html)
 
 </div>
 </AccordionItem>
@@ -187,7 +187,7 @@ API References: [setCollectionV2](https://mpl-candy-machine-js-docs.vercel.app/f
 _This operation is not supported by the JS SDK but you may use the underlying Solita-generated library instead like so._
 
 ```ts
-import { createSetCollectionV2Instruction } from "@metaplex-foundation/mpl-candy-machine-core";
+import { createSetCollectionV2Instruction } from "@trezoaplex-foundation/tpl-candy-machine-core";
 
 const setCollectionV2Instruction: TransactionInstruction =
   createSetCollectionV2Instruction({
@@ -209,7 +209,7 @@ const setCollectionV2Instruction: TransactionInstruction =
   });
 ```
 
-API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createSetCollectionV2Instruction.html), [Program](https://docs.rs/mpl-candy-machine-core/1.0.0/mpl_candy_machine_core/accounts/struct.SetCollectionV2.html).
+API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createSetCollectionV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.SetCollectionV2.html).
 
 </div>
 </AccordionItem>
@@ -219,16 +219,16 @@ API References: [Typedoc](https://metaplex-foundation.github.io/metaplex-program
 
 The `mint` instruction of both the Candy Machine Core and the Candy Guard programs has been updated to support minting Programmable NFTs. This new instruction is called `mintV2` and it is similar to the `mint` instruction, but requires additional accounts to be passed in. Here as well, the new `mintV2` instructions can be used to mint regular NFTs and, therefore, they deprecate the existing `mint` instructions.
 
-The entire "[Minting](/programs/candy-machine/minting)" page has been updated to use the new `mintV2` instructions but here's a quick example of how to use them with Programmable NFTs.
+The entire "[Minting](/programs/candy-machine/minting)" page has been updated to use the new `mintV2` instructions but here's a quick exatple of how to use them with Programmable NFTs.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
 ```ts
-import { mintV2 } from "@metaplex-foundation/mpl-candy-machine";
-import { setComputeUnitLimit } from "@metaplex-foundation/mpl-toolbox";
-import { transactionBuilder, generateSigner } from "@metaplex-foundation/umi";
+import { mintV2 } from "@trezoaplex-foundation/tpl-candy-machine";
+import { setComputeUnitLimit } from "@trezoaplex-foundation/tpl-toolbox";
+import { transactionBuilder, generateSigner } from "@trezoaplex-foundation/umi";
 
 const nftMint = generateSigner(umi);
 await transactionBuilder()
@@ -244,7 +244,7 @@ await transactionBuilder()
   .sendAndConfirm(umi);
 ```
 
-API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/mintV2.html)
+API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/mintV2.html)
 
 </div>
 </AccordionItem>
@@ -254,7 +254,7 @@ API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/
 _This operation is not supported by the JS SDK but you may use the underlying Solita-generated library instead like so._
 
 ```ts
-import { createMintV2Instruction } from "@metaplex-foundation/mpl-candy-guard";
+import { createMintV2Instruction } from "@trezoaplex-foundation/tpl-candy-guard";
 
 const mintV2Instruction: TransactionInstruction = createMintV2Instruction(
   {
@@ -290,8 +290,8 @@ const mintV2Instruction: TransactionInstruction = createMintV2Instruction(
 
 API References:
 
-- Candy Guard [Typedoc](https://metaplex-foundation.github.io/mpl-candy-guard/functions/createMintV2Instruction.html), [Program](https://docs.rs/mpl-candy-guard/latest/mpl_candy_guard/accounts/struct.MintV2.html).
-- Candy Machine Core: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createMintV2Instruction.html), [Program](https://docs.rs/mpl-candy-machine-core/1.0.0/mpl_candy_machine_core/accounts/struct.MintV2.html).
+- Candy Guard [Typedoc](https://metaplex-foundation.github.io/tpl-candy-guard/functions/createMintV2Instruction.html), [Program](https://docs.rs/tpl-candy-guard/latest/tpl_candy_guard/accounts/struct.MintV2.html).
+- Candy Machine Core: [Typedoc](https://metaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createMintV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.MintV2.html).
 
 </div>
 </AccordionItem>
@@ -308,6 +308,6 @@ The guards affected by these changes are:
 
 You may find the following resources about Programmable NFTs and Candy Machines useful:
 
-- [Programmable NFTs Guide](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)
-- [Candy Machine Core Program](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guard Program](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard)
+- [Programmable NFTs Guide](https://github.com/metaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)
+- [Candy Machine Core Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guard Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

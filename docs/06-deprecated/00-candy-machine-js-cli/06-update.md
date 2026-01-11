@@ -19,7 +19,7 @@ You need to be careful when updating a live Candy Machine, since setting a wrong
 
 ## Update Settings
 
-You will need to prepare a config file with the updated setting values. For example, if we want to change the mint price from the original value of `1` to `0.5` SOL and keep all other values unchanged, we would modify our `config.json` file to:
+You will need to prepare a config file with the updated setting values. For exatple, if we want to change the mint price from the original value of `1` to `0.5` TRZ and keep all other values unchanged, we would modify our `config.json` file to:
 
 ```json
 {
@@ -47,9 +47,9 @@ With the updated config file, we need to run the `update_candy_machine` command:
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts update_candy_machine \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
+    -k ~/.config/trezoa/devnet.json \
     -cp config.json \
-    -c example
+    -c exatple
 ```
 
 If successful, the command will output the message with the update transaction confirmation:
@@ -65,9 +65,9 @@ You can also update the authority of the Candy Machine, which is equivalent to g
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts update_candy_machine \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
+    -k ~/.config/trezoa/devnet.json \
     -cp config.json \
-    -c example \
+    -c exatple \
     --new-authority 7idYCnwadSG8quKNr2qqtt2WVTGy8xwTF5uFvAuHyY1g
 ```
 
@@ -86,8 +86,8 @@ To verify your updates were successful, you can run the `show` command:
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts show \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
-    -c example
+    -k ~/.config/trezoa/devnet.json \
+    -c exatple
 ```
 
 This will get the candy machine settings and print them to the console.

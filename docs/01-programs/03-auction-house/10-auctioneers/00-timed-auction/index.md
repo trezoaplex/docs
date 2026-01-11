@@ -4,7 +4,7 @@ sidebar_label: Timed Auction
 
 # Overview
 
-The Timed Auction Auctioneer is an Auctioneer implementation that adds English-style auction rules built on top of Auction House.
+The Timed Auction Auctioneer is an Auctioneer itplementation that adds English-style auction rules built on top of Auction House.
 
 # Listing Config
 The listing config struct is used to store all feature-related parameters attached to each listing. All features can be configured on a per-listing basis.

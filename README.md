@@ -1,16 +1,16 @@
-# docs.metaplex.com
+# docs.trezoaplex.com
 
 # Audience
 
 - Curious Individuals (technical / non-tech)
-- Non-tech follow directions Buyers/Sellers - How do I use Metaplex
+- Non-tech follow directions Buyers/Sellers - How do I use Trezoaplex
 - Tech - web2 vs web3
 
 # Outline
 
 - 📝 About
   - 📝 Introduction
-  - 📝 Metaplex Products
+  - 📝 Trezoaplex Products
   - 📝 Terminology
   - 📝 History
 - ⏳ Programs
@@ -26,8 +26,8 @@
     - ✅ Using NFTs
     - ✅ FAQ
     - ✅ Changelog / ...
-  - 📝 Candy Machine (Needs re-writing using the new [Program template](#program-template))
-  - 📝 Auction House (Needs re-writing using the new [Program template](#program-template))
+  - 📝 Candy Machine (Needs re-writing using the new [Program tetplate](#program-tetplate))
+  - 📝 Auction House (Needs re-writing using the new [Program tetplate](#program-tetplate))
   - ⏳ Token Vault
   - ⏳ Gumdrop
   - 📝 Trifle (Under Construction)
@@ -74,13 +74,13 @@
 
 ## Legend
 
-- ✅ Completed
+- ✅ Cotpleted
 - ⏳ To-Do
 - 📝 Exists but needs reviewing or rewriting
 
-## Program template
+## Program tetplate
 
-- **Overview**: Overview of the program. Answers why and what. If possible, provide examples of how one can use the program to create useful scenarios. By the end of this page, the reader should have a good understanding of the program's purpose.
+- **Overview**: Overview of the program. Answers why and what. If possible, provide exatples of how one can use the program to create useful scenarios. By the end of this page, the reader should have a good understanding of the program's purpose.
 - **Getting Started**: Provide resources for developers to start using the program. These resources should be internal when possible, i.e. referring to our "Tools" and/or "Guides" sections.
 - **Accounts**: List and explain each type of Account and the data they contain.
 - **Instructions**: List and explain each Instruction and how they update the state of Accounts.

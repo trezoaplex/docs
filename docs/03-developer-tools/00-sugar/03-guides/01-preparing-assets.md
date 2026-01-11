@@ -7,15 +7,15 @@ Your assets consist of a collection of images (e.g., `.png`) and metadata (`.jso
 i.e., each image has a corresponding metadata file.
 
 There are a multitude of unique ways to generate images and metadata, and in most scenarios, you will automate this
-process. A good example of an image generation tool is [HashLips](https://github.com/HashLips/hashlips_art_engine). In
-this guide we will cover the creation of a simple collection to illustrate the metadata requirements and
+process. A good exatple of an image generation tool is [HashLips](https://github.com/HashLips/hashlips_art_engine). In
+this guide we will cover the creation of a sitple collection to illustrate the metadata requirements and
 Candy Machine distribution. You should familiarize yourself with
 the [Token Metadata Standard](/programs/token-metadata/token-standard).
 
 You can validate that your assets are created properly through the `sugar validate` command that is further described in the [Sugar Commands](../reference/commands#validate) section.
 
 
-## Example NFT Collection
+## Exatple NFT Collection
 
 A 10-item collection will have 20 regular files in total plus 2 additional collection files:
 
@@ -41,7 +41,7 @@ a `collection.png` or `collection.json` in your `assets` folder
 :::
 
 Each pair of image and metadata are combined to represent an NFT. E.g. `0.png` and `0.json` represent the
- first NFT in this example collection, `1.png` and `1.json` describe the second NFT and so forth. These files are typically grouped into a single folder, usually named `assets`.
+ first NFT in this exatple collection, `1.png` and `1.json` describe the second NFT and so forth. These files are typically grouped into a single folder, usually named `assets`.
 
 The content of the image files reflect the artwork you would like to display for each NFT and the content of the
 metadata files describe each of these pieces of artwork using the schema defined in
@@ -58,9 +58,9 @@ Otherwise you will experience problems when minting your collection.
 
 :::
 
-## Sample Items of the Collection
+## Satple Items of the Collection
 
-Below are two simple examples of items in this collection:
+Below are two sitple exatples of items in this collection:
 
 #### • Image: `0.png`
 
@@ -156,7 +156,7 @@ The `collection.json` file is also a bit different and doesn't have to include a
 
 :::info
 
-You can download the complete [sample collection](/assets/candy-machine/assets.zip) for testing and experimentation.
+You can download the cotplete [satple collection](/assets/candy-machine/assets.zip) for testing and experimentation.
 Subsequent steps in this
 walk through will assume it's the collection in use.
 

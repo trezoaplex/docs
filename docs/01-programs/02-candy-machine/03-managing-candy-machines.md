@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/manage).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/manage).**
 
 :::
 
@@ -36,9 +36,9 @@ Here’s how you can create a Candy Machine using a brand new Collection NFT via
 import {
   createNft,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { create } from "@metaplex-foundation/mpl-candy-machine";
-import { generateSigner, percentAmount } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { create } from "@trezoaplex-foundation/tpl-candy-machine";
+import { generateSigner, percentAmount } from "@trezoaplex-foundation/umi";
 
 // Create the Collection NFT.
 const collectionUpdateAuthority = generateSigner(umi);
@@ -47,7 +47,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: collectionUpdateAuthority,
   name: "My Collection NFT",
-  uri: "https://example.com/path/to/some/json/metadata.json",
+  uri: "https://exatple.com/path/to/some/json/metadata.json",
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
 }).sendAndConfirm(umi);
@@ -81,16 +81,16 @@ await create(umi, {
 As mentioned above, this operation will also take care of creating and associating a new Candy Guard account with the created Candy Machine. That’s because a Candy Machine without a Candy Guard is not very useful and you’ll want to do that most of the time. Still, if you’d like to disable that behaviour, you may use the `createCandyMachineV2` method instead.
 
 ```tsx
-import { createCandyMachineV2 } from "@metaplex-foundation/mpl-candy-machine";
+import { createCandyMachineV2 } from "@trezoaplex-foundation/tpl-candy-machine";
 
 await createCandyMachineV2(umi, {
   // ...
 }).sendAndConfirm(umi);
 ```
 
-In these examples, we only focused on the required parameters but you may want to check out the following API References to see what you can do with this `create` function.
+In these exatples, we only focused on the required parameters but you may want to check out the following API References to see what you can do with this `create` function.
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [createCandyMachineV2](https://mpl-candy-machine-js-docs.vercel.app/functions/createCandyMachineV2.html).
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [createCandyMachineV2](https://tpl-candy-machine-js-docs.vercel.app/functions/createCandyMachineV2.html).
 
 </div>
 </AccordionItem>
@@ -108,13 +108,13 @@ See [Programmable NFTs](/programs/candy-machine/programmable-nfts) for more deta
 Here’s how you can create a Candy Machine using a brand new Collection NFT using the JS SDK. Notice that, by default, the current identity is used as the authority of these entities.
 
 ```ts
-import { toBigNumber } from "@metaplex-foundation/js";
-import { Keypair } from "@solana/web3.js";
+import { toBigNumber } from "@trezoaplex-foundation/js";
+import { Keypair } from "@trezoa/web3.js";
 
 // Create the Collection NFT.
 const { nft: collectionNft } = await metaplex.nfts().create({
   name: "My Collection NFT",
-  uri: "https://example.com/path/to/some/json/metadata.json",
+  uri: "https://exatple.com/path/to/some/json/metadata.json",
   sellerFeeBasisPoints: 0,
   isCollection: true,
 });
@@ -139,7 +139,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
 });
 ```
 
-In these examples, we only focused on the required parameters but you may want to check out the following API References to see what you can do with this `create` operation.
+In these exatples, we only focused on the required parameters but you may want to check out the following API References to see what you can do with this `create` operation.
 
 API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create).
 
@@ -168,21 +168,21 @@ Finally, it stores all items inserted in the Candy Machine and whether or not th
 
 Note that this last section is purposely not deserialised on the program but our SDKs parse all that data for you in a human-friendly format.
 
-For more detailed information about the Candy Machine account, check out the [program’s API References](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core#account).
+For more detailed information about the Candy Machine account, check out the [program’s API References](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account).
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-The best way to check how Candy Machines are modelled in the Umi library is by checking [the API References of the `CandyMachine` account](https://mpl-candy-machine-js-docs.vercel.app/types/CandyMachine.html). You may also want to check out the [API References of the `candyGuard` account](https://mpl-candy-machine-js-docs.vercel.app/types/CandyGuard.html) since one is automatically created for each candy machine when using the `create` function.
+The best way to check how Candy Machines are modelled in the Umi library is by checking [the API References of the `CandyMachine` account](https://tpl-candy-machine-js-docs.vercel.app/types/CandyMachine.html). You may also want to check out the [API References of the `candyGuard` account](https://tpl-candy-machine-js-docs.vercel.app/types/CandyGuard.html) since one is automatically created for each candy machine when using the `create` function.
 
-Here’s a small code example showcasing some of the Candy Machine attributes.
+Here’s a small code exatple showcasing some of the Candy Machine attributes.
 
 ```tsx
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress);
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority);
@@ -204,7 +204,7 @@ candyMachine.items[0].minted; // Whether the first item has been minted.
 
 The best way to check how Candy Machines are modelled in the JS SDK is by checking [the API References of the `CandyMachine` model](https://metaplex-foundation.github.io/js/types/js.CandyMachine.html). Notice how the `CandyMachine` model encapsulates both the Candy Machine account and the (optional) Candy Guard account so you have everything you need under the same object.
 
-Here’s a small code example showcasing some of the Candy Machine attributes.
+Here’s a small code exatple showcasing some of the Candy Machine attributes.
 
 ```tsx
 const { candyMachine } = await metaplex.candyMachines().create({...});
@@ -225,7 +225,7 @@ candyMachine.items[0].minted; // Whether the first item has been minted.
 
 ## Fetch Candy Machines
 
-To fetch an existing Candy Machine, you simply need to provide its address and our SDKs will take care of parsing the account data for you.
+To fetch an existing Candy Machine, you sitply need to provide its address and our SDKs will take care of parsing the account data for you.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -234,17 +234,17 @@ To fetch an existing Candy Machine, you simply need to provide its address and o
 Here’s how you can fetch a Candy Machine using its address and its associated Candy Guard account if any.
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
+import { publicKey } from "@trezoaplex-foundation/umi";
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const candyMachine = await fetchCandyMachine(umi, publicKey("..."));
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority);
 ```
 
-API References: [fetchCandyMachine](https://mpl-candy-machine-js-docs.vercel.app/functions/fetchCandyMachine.html), [fetchCandyGuard](https://mpl-candy-machine-js-docs.vercel.app/functions/fetchCandyGuard.html).
+API References: [fetchCandyMachine](https://tpl-candy-machine-js-docs.vercel.app/functions/fetchCandyMachine.html), [fetchCandyGuard](https://tpl-candy-machine-js-docs.vercel.app/functions/fetchCandyGuard.html).
 
 </div>
 </AccordionItem>
@@ -254,7 +254,7 @@ API References: [fetchCandyMachine](https://mpl-candy-machine-js-docs.vercel.app
 Here’s how you can fetch a Candy Machine using its address on the JS SDK.
 
 ```tsx
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@trezoa/web3.js";
 
 const candyMachine = await metaplex
   .candyMachines()
@@ -281,11 +281,11 @@ Once a Candy Machine is created, you can update most of its settings later on, a
 Here’s how you can update the authority of a Candy Machine using the Umi library. Note that, in most cases, you'll want to update the authority of the associated Candy Guard account as well.
 
 ```ts
-import { generateSigner } from "@metaplex-foundation/umi";
+import { generateSigner } from "@trezoaplex-foundation/umi";
 import {
   setCandyMachineAuthority,
   setCandyGuardAuthority,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const newAuthority = generateSigner(umi);
 await setCandyMachineAuthority(umi, {
@@ -306,8 +306,8 @@ await setCandyMachineAuthority(umi, {
 Whilst you’d probably never want to update the `mintAuthority` directly since it would override the associated Candy Guard account, this is how you’d do it.
 
 ```ts
-import { generateSigner } from "@metaplex-foundation/umi";
-import { setMintAuthority } from "@metaplex-foundation/mpl-candy-machine";
+import { generateSigner } from "@trezoaplex-foundation/umi";
+import { setMintAuthority } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const newMintAuthority = generateSigner(umi);
 await setMintAuthority(umi, {
@@ -317,7 +317,7 @@ await setMintAuthority(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [setCandyMachineAuthority](https://mpl-candy-machine-js-docs.vercel.app/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://mpl-candy-machine-js-docs.vercel.app/functions/setCandyGuardAuthority.html), [setMintAuthority](https://mpl-candy-machine-js-docs.vercel.app/functions/setMintAuthority.html).
+API References: [setCandyMachineAuthority](https://tpl-candy-machine-js-docs.vercel.app/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://tpl-candy-machine-js-docs.vercel.app/functions/setCandyGuardAuthority.html), [setMintAuthority](https://tpl-candy-machine-js-docs.vercel.app/functions/setMintAuthority.html).
 
 </div>
 </AccordionItem>
@@ -327,7 +327,7 @@ API References: [setCandyMachineAuthority](https://mpl-candy-machine-js-docs.ver
 Here’s how you can update the authority of a Candy Machine using the JS SDK.
 
 ```tsx
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 
 const currentAuthority = Keypair.generate();
 const newAuthority = Keypair.generate();
@@ -346,12 +346,12 @@ const updatedCandyMachine = await metaplex
   .refresh(candyMachine);
 ```
 
-Note that, contrary to the `create` operation, the `update` operation does not return the updated Candy Machine model as you might not need it. If you do, you may use the `refresh` operation as demonstrated in the example above.
+Note that, contrary to the `create` operation, the `update` operation does not return the updated Candy Machine model as you might not need it. If you do, you may use the `refresh` operation as demonstrated in the exatple above.
 
 Whilst you’d probably never want to update the `mintAuthority` directly since it would override the associated Candy Guard account, this is how you’d do it.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const currentAuthority = Keypair.generate();
 const newMintAuthority = Keypair.generate();
@@ -381,14 +381,14 @@ Note that once the first NFT has been minted, these attributes can no longer be 
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-Here’s an example of updating some of the shared NFT data on a Candy Machine.
+Here’s an exatple of updating some of the shared NFT data on a Candy Machine.
 
 ```tsx
-import { percentAmount } from "@metaplex-foundation/umi";
+import { percentAmount } from "@trezoaplex-foundation/umi";
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress);
 await updateCandyMachine(umi, {
@@ -402,14 +402,14 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [updateCandyMachine](https://mpl-candy-machine-js-docs.vercel.app/functions/updateCandyMachine.html).
+API References: [updateCandyMachine](https://tpl-candy-machine-js-docs.vercel.app/functions/updateCandyMachine.html).
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-Here’s an example of updating some of the shared NFT data on a Candy Machine. Any attributes that are not explicitly provided will stay the same.
+Here’s an exatple of updating some of the shared NFT data on a Candy Machine. Any attributes that are not explicitly provided will stay the same.
 
 ```tsx
 await metaplex.candyMachines().update({
@@ -436,11 +436,11 @@ Note that, if you candy machine is using an old account version, this instructio
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-Here's an example of updating the token standard and rule set on a Candy Machine using Umi.
+Here's an exatple of updating the token standard and rule set on a Candy Machine using Umi.
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
-import { setTokenStandard } from "@metaplex-foundation/mpl-candy-machine";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
+import { setTokenStandard } from "@trezoaplex-foundation/tpl-candy-machine";
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -454,8 +454,8 @@ await setTokenStandard(umi, {
 Note that if your candy machine is using account version `V1`, you will need to explicitly set the `collectionAuthorityRecord` account as it uses the legacy collection delegate authority record account.
 
 ```ts
-import { findCollectionAuthorityRecordPda } from "@metaplex-foundation/mpl-token-metadata";
-import { findCandyMachineAuthorityPda } from "@metaplex-foundation/mpl-candy-machine";
+import { findCollectionAuthorityRecordPda } from "@trezoaplex-foundation/tpl-token-metadata";
+import { findCandyMachineAuthorityPda } from "@trezoaplex-foundation/tpl-candy-machine";
 
 await setTokenStandard(umi, {
   // ...
@@ -468,7 +468,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [setTokenStandard](https://mpl-candy-machine-js-docs.vercel.app/functions/setTokenStandard.html).
+API References: [setTokenStandard](https://tpl-candy-machine-js-docs.vercel.app/functions/setTokenStandard.html).
 
 </div>
 </AccordionItem>
@@ -514,8 +514,8 @@ await setCollectionV2(umi, {
 Note that if your candy machine is using account version `V1`, you will need to explicitly set the `collectionDelegateRecord` account as it uses the legacy collection delegate authority record account.
 
 ```ts
-import { findCollectionAuthorityRecordPda } from "@metaplex-foundation/mpl-token-metadata";
-import { findCandyMachineAuthorityPda } from "@metaplex-foundation/mpl-candy-machine";
+import { findCollectionAuthorityRecordPda } from "@trezoaplex-foundation/tpl-token-metadata";
+import { findCandyMachineAuthorityPda } from "@trezoaplex-foundation/tpl-candy-machine";
 
 await setCollectionV2(umi, {
   // ...
@@ -528,7 +528,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [setCollectionV2](https://mpl-candy-machine-js-docs.vercel.app/functions/setCollectionV2.html).
+API References: [setCollectionV2](https://tpl-candy-machine-js-docs.vercel.app/functions/setCollectionV2.html).
 
 </div>
 </AccordionItem>
@@ -575,13 +575,13 @@ The item settings of a Candy Machine can also be updated but there are some limi
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-The following example shows how to update the Config Line Settings of a Candy Machine using the Umi library. The same can be done with Hidden Settings and the Items Available attribute (when using Hidden Settings).
+The following exatple shows how to update the Config Line Settings of a Candy Machine using the Umi library. The same can be done with Hidden Settings and the Items Available attribute (when using Hidden Settings).
 
 ```ts
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress);
 await updateCandyMachine(umi, {
@@ -601,14 +601,14 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [updateCandyMachine](https://mpl-candy-machine-js-docs.vercel.app/functions/updateCandyMachine.html).
+API References: [updateCandyMachine](https://tpl-candy-machine-js-docs.vercel.app/functions/updateCandyMachine.html).
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-The following example shows how to update the Config Line Settings of a Candy Machine using the JS SDK. The same can be done with Hidden Settings and the Items Available attribute (when using Hidden Settings).
+The following exatple shows how to update the Config Line Settings of a Candy Machine using the JS SDK. The same can be done with Hidden Settings and the Items Available attribute (when using Hidden Settings).
 
 ```tsx
 await metaplex.candyMachines().update({
@@ -644,7 +644,7 @@ You may delete a Candy Machine account and/or its associated Candy Guard account
 import {
   deleteCandyMachine,
   deleteCandyGuard,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 await deleteCandyMachine(umi, {
   candyMachine: candyMachine.publicKey,
@@ -655,7 +655,7 @@ await deleteCandyGuard(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [deleteCandyMachine](https://mpl-candy-machine-js-docs.vercel.app/functions/deleteCandyMachine.html), [deleteCandyGuard](https://mpl-candy-machine-js-docs.vercel.app/functions/deleteCandyGuard.html).
+API References: [deleteCandyMachine](https://tpl-candy-machine-js-docs.vercel.app/functions/deleteCandyMachine.html), [deleteCandyGuard](https://tpl-candy-machine-js-docs.vercel.app/functions/deleteCandyGuard.html).
 
 </div>
 </AccordionItem>

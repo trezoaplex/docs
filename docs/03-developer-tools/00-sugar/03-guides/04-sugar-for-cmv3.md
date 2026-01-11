@@ -4,11 +4,11 @@
 For Candy Machine V3 you have to use a Sugar version > v2.0 
 :::
 
-The Candy Machine V3 is the latest iteration of the Metaplex Protocol's Candy Machine minting and distribution program. While the deploy of a Candy Machine V3 works largely similar to the previous V2 version, Sugar offers a set of new command to configure and manage a Candy Guard.
+The Candy Machine V3 is the latest iteration of the Trezoaplex Protocol's Candy Machine minting and distribution program. While the deploy of a Candy Machine V3 works largely similar to the previous V2 version, Sugar offers a set of new command to configure and manage a Candy Guard.
 
 The Candy Machine V3 has a modular architecture, where the mint logic is separated from the mint access control &mdash; check the [overview](../../../01-programs/02-candy-machine/00-overview.md) to read more about Candy Machine V3 and Candy Guard.
 
-This guide will walk through the changes in the configuration for a Candy Machine V3 and the commands used to set up and manage a Candy Guard. It assumes that you are already familiar with how Sugar works and have deployed a Candy Machine &mdash; if that is not the case, we recommend to first complete the [My First Candy Machine](../02-tutorials/00-my-first-candy-machine.md) tutorial.
+This guide will walk through the changes in the configuration for a Candy Machine V3 and the commands used to set up and manage a Candy Guard. It assumes that you are already familiar with how Sugar works and have deployed a Candy Machine &mdash; if that is not the case, we recommend to first cotplete the [My First Candy Machine](../02-tutorials/00-my-first-candy-machine.md) tutorial.
 
 ## Configuration
 
@@ -48,7 +48,7 @@ You can use the Sugar's `create-config` command to create a basic configuration 
 
 ## Available Guards
 
-The Candy Guard ships with a total of [16 default guards](../../../programs/candy-machine/available-guards). These guards can be used to define a single guard set, which will applied to every mint transaction, or to define groups. The example below shows a configuration file with 2 groups:
+The Candy Guard ships with a total of [16 default guards](../../../programs/candy-machine/available-guards). These guards can be used to define a single guard set, which will applied to every mint transaction, or to define groups. The exatple below shows a configuration file with 2 groups:
 
 ```json
 {
@@ -110,11 +110,11 @@ The Candy Guard ships with a total of [16 default guards](../../../programs/cand
 }
 ```
 
-In this example, there are 2 groups `OGs` and `Public`. The `OGs` specifies that only transactions that are from an address which holds `1` token of the the SPL token `7nE1GmnMmDKiycFkpHF7mKtxt356FQzVonZqBWsTWZNf` are allowed to mint from the `2022-10-20 12:00:00 +0000`; the mint will be charged at `1 SOL`.
+In this exatple, there are 2 groups `OGs` and `Public`. The `OGs` specifies that only transactions that are from an address which holds `1` token of the the TPL token `7nE1GmnMmDKiycFkpHF7mKtxt356FQzVonZqBWsTWZNf` are allowed to mint from the `2022-10-20 12:00:00 +0000`; the mint will be charged at `1 TRZ`.
 
-The `Public` group is open to any address from the `2022-10-20 18:00:00 +0000`; the mint will be charged at `2 SOL`.
+The `Public` group is open to any address from the `2022-10-20 18:00:00 +0000`; the mint will be charged at `2 TRZ`.
 
-For both groups, the `botTax` guard specified in the `default` guard set applies, so any transaction that fails the guard validation will be subject to a `0.01 SOL` fee.
+For both groups, the `botTax` guard specified in the `default` guard set applies, so any transaction that fails the guard validation will be subject to a `0.01 TRZ` fee.
 
 If we wanted to have a single "public" group, all the guard configuration can be added to the `default` guard set:
 
@@ -200,7 +200,7 @@ The bot_tax is applied to any error that occurs during the validation of the gua
 
 ```json
 "botTax" : {
-    "value": SOL value,
+    "value": TRZ value,
     "lastInstruction": boolean
 }
 ```
@@ -219,7 +219,7 @@ The date needs to be specified using [RFC 3339 standard](https://datatracker.iet
 
 ### Freeze Sol Payment
 
-The Freeze Sol Payment guard allows minting frozen NFTs by charging the payer an amount in SOL. Frozen NFTs cannot be transferred or listed on any marketplaces until thawed. 
+The Freeze Sol Payment guard allows minting frozen NFTs by charging the payer an amount in TRZ. Frozen NFTs cannot be transferred or listed on any marketplaces until thawed. 
 
 Frozen NFTs can be thawed by anyone as long as one of the following conditions is met:
 
@@ -229,7 +229,7 @@ Frozen NFTs can be thawed by anyone as long as one of the following conditions i
 
 ```json
 "freezeSolPayment" : {
-    "value": SOL value,
+    "value": TRZ value,
     "destination": "<PUBKEY>"
 }
 ```
@@ -254,7 +254,7 @@ Frozen NFTs can be thawed by anyone as long as one of the following conditions i
 
 ### Gatekeeper
 
-The Gatekeeper guard validates if the payer of the transaction has a token from a specified gateway network &mdash; in most cases, a token after completing a captcha challenge. The `expire_on_use` configuration is used to indicate whether or not the token should expire after minting.
+The Gatekeeper guard validates if the payer of the transaction has a token from a specified gateway network &mdash; in most cases, a token after cotpleting a captcha challenge. The `expire_on_use` configuration is used to indicate whether or not the token should expire after minting.
 
 ```json
 "gatekeeper" : {
@@ -327,11 +327,11 @@ The Redeemed Amount guard stops the mint when the number of `items_redeemed` of 
 
 ### Sol Payment
 
-The Sol Payment guard is used to charge an amount in SOL for the mint. The funds are transferred to the configured `destination` address.
+The Sol Payment guard is used to charge an amount in TRZ for the mint. The funds are transferred to the configured `destination` address.
 
 ```json
 "solPayment" : {
-    "value": SOL value,
+    "value": TRZ value,
     "destination": "<PUBKEY>"
 }
 ```
@@ -360,7 +360,7 @@ The Third Party Signer guard requires an extra signer on the transaction.
 
 ### Token Burn
 
-The Token Burn guard restricts the mint to holders of a specified SPL Token and requires the burn of the tokens. The `amount` determines how many tokens are required.
+The Token Burn guard restricts the mint to holders of a specified TPL Token and requires the burn of the tokens. The `amount` determines how many tokens are required.
 
 ```json
 "tokenBurn" : {
@@ -371,7 +371,7 @@ The Token Burn guard restricts the mint to holders of a specified SPL Token and 
 
 ### Token Gate
 
-The Token Gate guard restricts the mint to holders of a specified SPL Token. The `amount` determines how many tokens are required.
+The Token Gate guard restricts the mint to holders of a specified TPL Token. The `amount` determines how many tokens are required.
 
 ```json
 "tokenGate" : {
@@ -382,7 +382,7 @@ The Token Gate guard restricts the mint to holders of a specified SPL Token. The
 
 ### Token Payment
 
-The Token Payment guard restricts the mint to holders of a specified SPL Token, transferring the required amount to the `destinationAta` address. The amount determines how many tokens are required.
+The Token Payment guard restricts the mint to holders of a specified TPL Token, transferring the required amount to the `destinationAta` address. The amount determines how many tokens are required.
 
 ```json
 "tokenPayment" : {
@@ -425,7 +425,7 @@ There are 5 new commands in Sugar to create and interact with a Candy Guard:
 
 ### `add`
 
-Once you completed the guards configuration in your Sugar config file, you can add a Candy Guard using:
+Once you cotpleted the guards configuration in your Sugar config file, you can add a Candy Guard using:
 
 ```
 sugar guard add
@@ -510,7 +510,7 @@ sugar guard show
      :   :.. bot tax:
      :   :   :.. lamports: 10000000 (◎ 0.01)
      :   :   :.. last instruction: true
-     :   :.. sol payment: none
+     :   :.. trz payment: none
      :   :.. token payment: none
      :   :.. start date: none
      :   :.. third party signer: none
@@ -529,7 +529,7 @@ sugar guard show
      :.. groups:
           :.. label: OGslic
           :   :.. bot tax: none
-          :   :.. sol payment:
+          :   :.. trz payment:
           :   :   :.. lamports: 1 (◎ 0.000000001)
           :   :   :.. destination: PanbgtcTiZ2PveV96t2FHSffiLHXXjMuhvoabUUKKm8
           :   :.. token payment: none
@@ -552,7 +552,7 @@ sugar guard show
           :
           :.. label: Public
               :.. bot tax: none
-              :.. sol payment:
+              :.. trz payment:
               :   :.. lamports: 2000000000 (◎ 2)
               :   :.. destination: PanbgtcTiZ2PveV96t2FHSffiLHXXjMuhvoabUUKKm8
               :.. token payment: none

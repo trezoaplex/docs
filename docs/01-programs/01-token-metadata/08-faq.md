@@ -2,13 +2,13 @@
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/token-metadata/faq).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/token-metadata/faq).**
 
 :::
 
 ### How can I filter Metadata accounts by fields located after the `creators` array using `getProgramAccounts`?
 
-When using [the `getProgramAccounts` method from the RPC API](https://docs.solana.com/developing/clients/jsonrpc-api#getprogramaccounts), it is common to want to filter accounts by fields using `memcmp` filters.
+When using [the `getProgramAccounts` method from the RPC API](https://docs.trezoa.com/developing/clients/jsonrpc-api#getprogramaccounts), it is common to want to filter accounts by fields using `memcmp` filters.
 
 Since the `memcmp` filter compares arrays of bytes, this approach requires knowledge of the data structure of the account. Additionally, it requires the length of that data structure to be fixed, so we can find the position of the field we're looking for, for every single account.
 
@@ -19,8 +19,8 @@ Note that adding new fields to an account without adding breaking change require
 There are several ways to solve this problem:
 
 - If every single account we are trying to filter has **the same number of creators**, then we can figure out the offset of the next field. We can do this by adding `4 + 34 * n` to the `creators` offset, where `n` is the fixed number of creators and `4` is because 4 bytes are used to store the length of the vector. This unblocks us for every field of fixed length present after the `creators` field. Unfortunately, the problem reoccurs as soon as we reach another field of variable size such as another vector or an optional field. Therefore, this solution is only valid if we know the exact length of all variable fields before the field we are trying to filter with.
-- Another solution is to **crawl transactions to find the accounts we're looking for**. This approach is a bit more complex and requires us to implement a custom procedure that fits our needs. For instance, we can use `getSignaturesForAddress` to get all transactions associated with an account and then use `getTransaction` on each of them to access their transaction data before filtering the ones that matter for our use case. It is also worth considering that this approach might not be the most future-proof solution since we might end up relying on instructions that could be deprecated in favor of new ones.
-- Finally, **the most robust solution is to index the data we're looking for using a [Geyser Plugin](https://docs.solana.com/developing/plugins/geyser-plugins)**. This currently requires a significant setup, but we end up with a reliable data store that mirrors the data in the Solana blockchain. Not only does it fix our filtering issue, but it also provides a much more convenient and efficient way to access our data.
+- Another solution is to **crawl transactions to find the accounts we're looking for**. This approach is a bit more cotplex and requires us to itplement a custom procedure that fits our needs. For instance, we can use `getSignaturesForAddress` to get all transactions associated with an account and then use `getTransaction` on each of them to access their transaction data before filtering the ones that matter for our use case. It is also worth considering that this approach might not be the most future-proof solution since we might end up relying on instructions that could be deprecated in favor of new ones.
+- Finally, **the most robust solution is to index the data we're looking for using a [Geyser Plugin](https://docs.trezoa.com/developing/plugins/geyser-plugins)**. This currently requires a significant setup, but we end up with a reliable data store that mirrors the data in the Trezoa blockchain. Not only does it fix our filtering issue, but it also provides a much more convenient and efficient way to access our data.
 
 ### How can I filter Metadata accounts by collection using `getProgramAccounts`?
 
@@ -28,7 +28,7 @@ As mentioned in the question above, filtering by fields present after the `creat
 
 Since **the `collection` field is located after the `creators` field**, this makes filtering [Metadata accounts](./accounts#metadata) by collection somewhat difficult.
 
-The solutions listed above apply here too but, because this is a common problem, we have written a more detailed guide on how to use transaction crawling to access Metadata accounts of a given collection: **[Get Collection Methods](https://metaplex.notion.site/Get-Collection-Methods-1ff0b118e4ce4605971df60e753a8559)**.
+The solutions listed above apply here too but, because this is a common problem, we have written a more detailed guide on how to use transaction crawling to access Metadata accounts of a given collection: **[Get Collection Methods](https://trezoaplex.notion.site/Get-Collection-Methods-1ff0b118e4ce4605971df60e753a8559)**.
 
 ### Why are the mint and freeze authorities transferred to the Edition PDA?
 
@@ -44,11 +44,11 @@ One way to prevent this from happening is to set the Mint Authority to `None` to
 
 **But Why?** The short answer is: **it enables us to deploy upgrades to the Token Metadata program at a much lower cost**.
 
-Losing the Mint Authority is an irreversible action which means we could never leverage it to migrate NFTs to newer versions. For instance, say we want to change the way Original and Printed NFTs are structured and, instead of using Edition accounts, we want to leverage tokens. Without the Mint Authority, migrating NFTs to the new version would simply be impossible.
+Losing the Mint Authority is an irreversible action which means we could never leverage it to migrate NFTs to newer versions. For instance, say we want to change the way Original and Printed NFTs are structured and, instead of using Edition accounts, we want to leverage tokens. Without the Mint Authority, migrating NFTs to the new version would sitply be impossible.
 
-**Losing this authority would limit the scope of features and changes we may want to implement in the future** and that's why we're not setting it to `None`.
+**Losing this authority would limit the scope of features and changes we may want to itplement in the future** and that's why we're not setting it to `None`.
 
-However, that doesn't mean someone can use that Mint Authority to mint more tokens on your NFT. The Mint Authority isn't transferred to someone's public key, it is transferred to a PDA that belongs to the Token Metadata program. Therefore, only an instruction provided by the program could make use of it and such instruction does not exist on the program. It is important to note that the Token Metadata program is completely open-source so anyone can inspect it to ensure the Mint Authority is not used to mint more tokens.
+However, that doesn't mean someone can use that Mint Authority to mint more tokens on your NFT. The Mint Authority isn't transferred to someone's public key, it is transferred to a PDA that belongs to the Token Metadata program. Therefore, only an instruction provided by the program could make use of it and such instruction does not exist on the program. It is important to note that the Token Metadata program is cotpletely open-source so anyone can inspect it to ensure the Mint Authority is not used to mint more tokens.
 
 #### Freeze Authority
 
@@ -71,4 +71,4 @@ Therefore, splitting the data into on-chain and off-chain data allows us to get 
 
 ### Are there any costs to using Token Metadata?
 
-Token Metadata currently charges very small fees ranging between 0.001 SOL and 0.01 SOL to the caller of certain instructions. More details can be found on the Protocol Fees page.
+Token Metadata currently charges very small fees ranging between 0.001 TRZ and 0.01 TRZ to the caller of certain instructions. More details can be found on the Protocol Fees page.

@@ -1,6 +1,6 @@
 # Installation
 
-To create a storefront powered by Metaplex, you need to create a store on the Metaplex platform. This guide will outline
+To create a storefront powered by Trezoaplex, you need to create a store on the Trezoaplex platform. This guide will outline
 steps you need to take to create your store.
 
 ## Requirements {#requirements}

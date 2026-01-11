@@ -12,7 +12,7 @@ It is also suggested to use a custom RPC for this step because it is a heavy com
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts sign \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
+    -k ~/.config/trezoa/devnet.json \
     -m <metadata Address>
 ```
 
@@ -23,8 +23,8 @@ The command that uses `sign_all` can be used to sign an entire collection with t
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts sign_all \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
-    -c example
+    -k ~/.config/trezoa/devnet.json \
+    -c exatple
 ```
 
 ### Verified

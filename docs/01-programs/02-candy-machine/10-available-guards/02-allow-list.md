@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/allow-list).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/allow-list).**
 
 :::
 
@@ -22,7 +22,7 @@ This works by creating a binary tree of hashes where all leaves hash themselves 
 
 ![CandyMachinesV3-GuardsAllowListMerkleTree1.png](/assets/candy-machine-v3/CandyMachinesV3-GuardsAllowListMerkleTree1.png#radius)
 
-To verify that a leaf is part of the tree, we simply need a list of all the intermediary hashes that allow us to go up the tree and re-compute the Merkle Root. We call this list of intermediary hashes a **Merkle Proof**. If the computed Merkle Root matches the stored Merkle Root, we can be sure that the leaf is part of the tree and therefore part of the original list.
+To verify that a leaf is part of the tree, we sitply need a list of all the intermediary hashes that allow us to go up the tree and re-compute the Merkle Root. We call this list of intermediary hashes a **Merkle Proof**. If the computed Merkle Root matches the stored Merkle Root, we can be sure that the leaf is part of the tree and therefore part of the original list.
 
 ![CandyMachinesV3-GuardsAllowListMerkleTree2.png](/assets/candy-machine-v3/CandyMachinesV3-GuardsAllowListMerkleTree2.png#radius)
 
@@ -48,7 +48,7 @@ To help us manage Merkle Trees, the Umi library provides two helper methods call
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -67,7 +67,7 @@ const invalidMerkleProof = getMerkleProof(allowList, "invalid-address");
 Once we have computed the Merkle Root of our allow list, we can use it to set up the Allow List guard on our Candy Machine.
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -83,7 +83,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [AllowList](https://mpl-candy-machine-js-docs.vercel.app/types/AllowList.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [AllowList](https://tpl-candy-machine-js-docs.vercel.app/types/AllowList.html)
 
 </div>
 </AccordionItem>
@@ -93,7 +93,7 @@ API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/
 To help us manage Merkle Trees, the JS SDK provides two helper methods called `getMerkleRoot` and `getMerkleProof` that you may use like so.
 
 ```tsx
-import { getMerkleProof, getMerkleRoot } from "@metaplex-foundation/js";
+import { getMerkleProof, getMerkleRoot } from "@trezoaplex-foundation/js";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -112,7 +112,7 @@ const invalidMerkleProof = getMerkleProof(allowList, "invalid-address");
 Once we have computed the Merkle Root of our allow list, we can use it to set up the Allow List guard on our Candy Machine.
 
 ```tsx
-import { getMerkleRoot } from "@metaplex-foundation/js";
+import { getMerkleRoot } from "@trezoaplex-foundation/js";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -144,7 +144,7 @@ The Allow List guard contains the following Mint Settings:
 
 Note that, before being able to mint, **we must validate the minting wallet by providing a Merkle Proof**. See [Validate a Merkle Proof](#validate-a-merkle-proof) below for more details.
 
-Also note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to add the Allow List Proof PDA to the remaining accounts of the mint instruction. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#allowlist) for more details.
+Also note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to add the Allow List Proof PDA to the remaining accounts of the mint instruction. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist) for more details.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -153,7 +153,7 @@ Also note that, if you’re planning on constructing instructions without the he
 You may pass the Mint Settings of the Allow List guard using the `mintArgs` argument like so.
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -169,7 +169,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [AllowListMintArgs](https://mpl-candy-machine-js-docs.vercel.app/types/AllowListMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [AllowListMintArgs](https://tpl-candy-machine-js-docs.vercel.app/types/AllowListMintArgs.html)
 
 </div>
 </AccordionItem>
@@ -194,7 +194,7 @@ Instead of passing the Merkle Proof directly to the mint instruction, the mintin
 
 This route instruction will compute the Merkle Root from the provided Merkle Proof and, if valid, will create a new PDA account acting as proof that the minting wallet is part of the allowed list. Therefore, when minting, the Allow List guard only needs to check for the existence of this PDA account to authorize or deny minting to the wallet.
 
-So why can’t we just verify the Merkle Proof directly within the mint instruction? That’s simply because, for big allow lists, Merkle Proofs can end up being pretty lengthy. After a certain size, it becomes impossible to include it within the mint transaction that already contains a decent amount of instructions. By separating the validation process from the minting process, we make it possible for allow lists to be as big as we need them to be.
+So why can’t we just verify the Merkle Proof directly within the mint instruction? That’s sitply because, for big allow lists, Merkle Proofs can end up being pretty lengthy. After a certain size, it becomes impossible to include it within the mint transaction that already contains a decent amount of instructions. By separating the validation process from the minting process, we make it possible for allow lists to be as big as we need them to be.
 
 This path of the route instruction accepts the following arguments:
 
@@ -213,8 +213,8 @@ You may pass the "Proof" Route Settings of the Allow List guard using the `route
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { base58PublicKey } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { base58PublicKey } from "@trezoaplex-foundation/umi";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -235,7 +235,7 @@ await route(umi, {
 // The `umi.identity` wallet is now allowed to mint from the Candy Machine.
 ```
 
-API References: [route](https://mpl-candy-machine-js-docs.vercel.app/functions/route.html), [AllowListRouteArgs](https://mpl-candy-machine-js-docs.vercel.app/types/AllowListRouteArgs.html)
+API References: [route](https://tpl-candy-machine-js-docs.vercel.app/functions/route.html), [AllowListRouteArgs](https://tpl-candy-machine-js-docs.vercel.app/types/AllowListRouteArgs.html)
 
 </div>
 </AccordionItem>
@@ -247,7 +247,7 @@ Here again, we can use the Merkle Tree helpers provided by the JS SDK to get the
 Note that the JS SDK does not require the Merkle Root to be passed in since it can get it from the provided Candy Machine model.
 
 ```ts
-import { getMerkleProof, getMerkleRoot } from "@metaplex-foundation/js";
+import { getMerkleProof, getMerkleRoot } from "@trezoaplex-foundation/js";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",

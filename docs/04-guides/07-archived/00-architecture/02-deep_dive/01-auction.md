@@ -28,10 +28,10 @@ pub struct AuctionData {
     pub authority: Pubkey,
     /// Pubkey of the resource being bid on.
     /// TODO try to bring this back some day. Had to remove this due to a stack access violation bug
-    /// interacting that happens in metaplex during redemptions due to some low level rust error
+    /// interacting that happens in trezoaplex during redemptions due to some low level rust error
     /// that happens when AuctionData has too many fields. This field was the least used.
     ///pub resource: Pubkey,
-    /// Token mint for the SPL token being used to bid
+    /// Token mint for the TPL token being used to bid
     pub token_mint: Pubkey,
     /// The time the last bid was placed, used to keep track of auction timing.
     pub last_bid: Option<UnixTimestamp>,
@@ -51,13 +51,13 @@ pub struct AuctionData {
 
 // Further storage for more fields. Would like to store more on the main data but due
 // to a borsh issue that causes more added fields to inflict "Access violation" errors
-// during redemption in main Metaplex app for no reason, we had to add this nasty PDA.
+// during redemption in main Trezoaplex app for no reason, we had to add this nasty PDA.
 #[repr(C)]
 #[derive(Clone, BorshSerialize, BorshDeserialize, PartialEq, Debug)]
 pub struct AuctionDataExtended {
     /// Total uncancelled bids
     pub total_uncancelled_bids: u64,
-    // Unimplemented fields
+    // Unitplemented fields
     /// Tick size
     pub tick_size: Option<u64>,
     /// gap_tick_size_percentage - two decimal points
@@ -108,7 +108,7 @@ pub struct BidderMetadata {
     // Tracks the last time this user bid.
     pub last_bid_timestamp: UnixTimestamp,
     // Whether the last bid the user made was cancelled. This should also be enough to know if the
-    // user is a winner, as if cancelled it implies previous bids were also cancelled.
+    // user is a winner, as if cancelled it itplies previous bids were also cancelled.
     pub cancelled: bool,
 }
 
@@ -127,13 +127,13 @@ pub struct BidderPot {
 
 ```
 
-The instruction set for auction can be found here: [https://github.com/metaplex-foundation/metaplex-program-library/blob/master/auction/program/src/instruction.rs](https://github.com/metaplex-foundation/metaplex-program-library/blob/master/auction/program/src/instruction.rs)
+The instruction set for auction can be found here: [https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/auction/program/src/instruction.rs](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/auction/program/src/instruction.rs)
 
 ## Types
 
 ### AuctionData
 
-This is the core data representing an auction in this program. It contains (almost) all the configuration representing an auction. You'll notice that it has a `token_mint` field which means any spl_token can be used as the base mint for an auction, so you can bid in any currency! It also keeps track of a few other goodies, so let's break them down one by one:
+This is the core data representing an auction in this program. It contains (almost) all the configuration representing an auction. You'll notice that it has a `token_mint` field which means any tpl_token can be used as the base mint for an auction, so you can bid in any currency! It also keeps track of a few other goodies, so let's break them down one by one:
 
 `last_bid`: Every time someone bids, this is set. Useful for doing math with the gap time feature.
 
@@ -149,13 +149,13 @@ AuctionData accounts always have PDA addresses of `['auction', auction_program_i
 
 ### Bid State
 
-Bid State is technically not a top level struct, but an embedded one within AuctionData. I thought it was good to give it a section anyway because it's a complex little beast. It's actually an enum that holds a bid vector and a maximum size denoting how many of those bids are actually "valid winners" vs just placeholders.
+Bid State is technically not a top level struct, but an embedded one within AuctionData. I thought it was good to give it a section anyway because it's a cotplex little beast. It's actually an enum that holds a bid vector and a maximum size denoting how many of those bids are actually "valid winners" vs just placeholders.
 
 It's reversed, which is to say that the number one winner is always at the end of the vec. It's also always bigger generally than the number of winners so that if a bid is cancelled, we have some people who got bumped out of top spots that can be moved back into them without having to cancel and replace their bids. When a bid is placed, it is inserted in the proper position based on it's amount and then the lowest bidder is bumped off the 0th position of the vec if the vec is at max size, so the vec remains sorted at all times.
 
 In the case of open edition, the max is always zero, ie there are never any winners, and we are just accepting bids and creating BidderMetadata tickets and BidderPots to accept payment for (probably) fixed price Participation NFTs.
 
-We would prefer that OpenEdition enum have no bid vector and no max, but unfortunately borsh-js does not support enums with different internal data structures, so all data structures in an enum must be identical (even if unused.) Keep that in mind when designing your own end to end borsh implementations!
+We would prefer that OpenEdition enum have no bid vector and no max, but unfortunately borsh-js does not support enums with different internal data structures, so all data structures in an enum must be identical (even if unused.) Keep that in mind when designing your own end to end borsh itplementations!
 
 ### BidderMetadata
 
@@ -165,27 +165,27 @@ BidderMetadata always has a PDA of `['auction', auction_program_id, auction_id, 
 
 ### BidderPot
 
-This ended up being a bit of a redundant struct, but this serves as a join table between the actual token account containing the funds collected by the auction for a given bidder, the bidder's sol wallet, and an auction. In the future we may merge this struct into BidderMetadata. There is also an `emptied` boolean on it to track whether the bidder pot has been claimed by the auctioneer for easy lookup.
+This ended up being a bit of a redundant struct, but this serves as a join table between the actual token account containing the funds collected by the auction for a given bidder, the bidder's trz wallet, and an auction. In the future we may merge this struct into BidderMetadata. There is also an `emptied` boolean on it to track whether the bidder pot has been claimed by the auctioneer for easy lookup.
 
 BidderPot always has a PDA of `['auction', auction_program_id, auction_id, bidder_key]`where `auction_program_id` is the program id of the auction contract, `auction_id` is the key of the auction, and `bidder_key` is the wallet making the bid.
 
 ### AuctionDataExtended
 
-If you've read this far, you now get to witness my personal shame. So as it turns out, if you build a complex enough program with enough structs flying around, there is some kind of weird interaction in the Metaplex contract that causes it to blow out with an access violation if you add more than a certain number of keys to one particular struct (AuctionData), and _only_ during the redemption endpoint calls. We were unable to discern why this was across 3 days of debugging. We had a theory it was due to some issue with borsh, but it is not 100% certain, as we're not experts with that library's internals.
+If you've read this far, you now get to witness my personal shame. So as it turns out, if you build a cotplex enough program with enough structs flying around, there is some kind of weird interaction in the Trezoaplex contract that causes it to blow out with an access violation if you add more than a certain number of keys to one particular struct (AuctionData), and _only_ during the redemption endpoint calls. We were unable to discern why this was across 3 days of debugging. We had a theory it was due to some issue with borsh, but it is not 100% certain, as we're not experts with that library's internals.
 
 Instead, our work-around was to introduce AuctionDataExtended to add new fields that we needed to AuctionData without breaking this hidden bug that seems to exist. What is odd about the whole thing is adding fields to _other_ structs doesn't cause any issues. In the future I'd love to have someone who knows way more than me about these subjects weigh in and tell me what I did wrong here to resolve this split-brain problem! We also don't have reverse lookup capability (Resource key on AuctionData) because of this bug - adding it would cause the blow out I mentioned.
 
-Another note here is `gap_tick_size_percentage` as of the time of this writing has not been implemented yet, it is just a dummy field.
+Another note here is `gap_tick_size_percentage` as of the time of this writing has not been itplemented yet, it is just a dummy field.
 
 AuctionDataExtended accounts always have PDA addresses of `['auction', auction_program_id, resource_id, 'extended']` where `resource_id` is the thing being auctioned off and `auction_program_id` is the id of the auction contract.
 
 ## Concepts
 
-### Incompleteness
+### Incotpleteness
 
-The contract currently has a deficiency in its implementation where an auctioneer can claim the funds for a winning bid without the winner having signed off on having received some sort of prize for that bid - which is why we mention the "conjunction" above in the Overview. Metaplex guarantees through the interaction with the Metaplex contract that all users of Metaplex + Auction combination get a prize, but use of Auction by itself does not guarantee a winner gets a prize for a bid, because this functionality does not exist in this contract alone yet. A future version of this contract will require the winning bidders to create a PDA admitting they have received a prize before the auctioneer can withdraw funds, making this a complete primitive that can be used without any other contract making guarantees.
+The contract currently has a deficiency in its itplementation where an auctioneer can claim the funds for a winning bid without the winner having signed off on having received some sort of prize for that bid - which is why we mention the "conjunction" above in the Overview. Trezoaplex guarantees through the interaction with the Trezoaplex contract that all users of Trezoaplex + Auction combination get a prize, but use of Auction by itself does not guarantee a winner gets a prize for a bid, because this functionality does not exist in this contract alone yet. A future version of this contract will require the winning bidders to create a PDA admitting they have received a prize before the auctioneer can withdraw funds, making this a cotplete primitive that can be used without any other contract making guarantees.
 
-The way Metaplex makes such a guarantee is that it controls the Vault resource being bid on, and if you present the Metaplex contract with a BidderMetadata account from the Auction that represents a winning bid, it will disburse the proper NFT to you from the Vault. You can do the same with your own custom implementation.
+The way Trezoaplex makes such a guarantee is that it controls the Vault resource being bid on, and if you present the Trezoaplex contract with a BidderMetadata account from the Auction that represents a winning bid, it will disburse the proper NFT to you from the Vault. You can do the same with your own custom itplementation.
 
 ### Cancelling before Placing a Bid
 

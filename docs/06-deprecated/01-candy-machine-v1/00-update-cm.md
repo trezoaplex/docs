@@ -15,7 +15,7 @@ To update an existing `CMv1`, type
 ts-node ~/metaplex-foundation/metaplex/js/packages/cli/src/candy-machine-v1-cli.ts \
   update_candy_machine \
   --env mainnet-beta \
-  --keypair ~/.config/solana/wallet.json \
+  --keypair ~/.config/trezoa/wallet.json \
   -p 1 \
   --date "10 Jan 2022 00:00:00 GMT"
 ```
@@ -32,4 +32,4 @@ wallet public key: <public key>
 update_candy_machine finished <transaction_id>
 ```
 
-You can look up your transaction id by going to the [Solana Explorer](https://explorer.solana.com/). Once there, paste in your `<transaction_id>` into the search bar.
+You can look up your transaction id by going to the [Trezoa Explorer](https://explorer.trezoa.com/). Once there, paste in your `<transaction_id>` into the search bar.

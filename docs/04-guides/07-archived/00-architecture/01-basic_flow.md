@@ -1,10 +1,10 @@
 # Basic Single Item Auction End To End
 
-Now that we've gone over the contracts, let's run through an example of how the contracts interact to create an NFT and sell it. I personally find these stories the most informative way to learn a new ecosystem.
+Now that we've gone over the contracts, let's run through an exatple of how the contracts interact to create an NFT and sell it. I personally find these stories the most informative way to learn a new ecosystem.
 
 ### 1. Minting an NFT
 
-On the Solana network an NFT is represented as a Token with only 1 in circulation and further minting is disabled, but that's not very useful. A token contains very little data about itself. In fact, it doesn't even know its own name. Solana tokens are a primitive construct that we build on top of. That's where Metaplex comes in. As we mentioned on our [Definitions Page](/resources/definitions#non-fungible-tokens) Metaplex is the standard way to add metadata to tokens. This metadata allows the tokens to secure Images, Audio, Video and anything else you can dream up. In order to create an NFT using metaplex we will follow these steps:
+On the Trezoa network an NFT is represented as a Token with only 1 in circulation and further minting is disabled, but that's not very useful. A token contains very little data about itself. In fact, it doesn't even know its own name. Trezoa tokens are a primitive construct that we build on top of. That's where Trezoaplex comes in. As we mentioned on our [Definitions Page](/resources/definitions#non-fungible-tokens) Trezoaplex is the standard way to add metadata to tokens. This metadata allows the tokens to secure Images, Audio, Video and anything else you can dream up. In order to create an NFT using trezoaplex we will follow these steps:
 
 1. Optional: Pay for the Upload
 2. Creating a Token Mint
@@ -14,11 +14,11 @@ On the Solana network an NFT is represented as a Token with only 1 in circulatio
 6. Mint one Token
 7. Create Master Edition
 
-We are breaking these steps down to make it easier to follow. Steps 1-4 happen as one Transaction on the Solana network, and Steps 6-7 are also just one transaction. Let's dive into each step.
+We are breaking these steps down to make it easier to follow. Steps 1-4 happen as one Transaction on the Trezoa network, and Steps 6-7 are also just one transaction. Let's dive into each step.
 
 #### Pay For the Upload
 
-Ironically, the actual file upload is one of the last things to happen. Nothing is free, and uploading NFT content is no exception, so we currently need a way to pay for the file(s) to be stored on Arweave. To do this we need to transfer lamports(tiny fractions of a SOL token) to a specific wallet address. This wallet address is connected to a Web2 web application that handles the file upload and the payment to Arweave. This step is only needed in the frontend, as you can specify the URI without going through Arweave
+Ironically, the actual file upload is one of the last things to happen. Nothing is free, and uploading NFT content is no exception, so we currently need a way to pay for the file(s) to be stored on Arweave. To do this we need to transfer lamports(tiny fractions of a TRZ token) to a specific wallet address. This wallet address is connected to a Web2 web application that handles the file upload and the payment to Arweave. This step is only needed in the frontend, as you can specify the URI without going through Arweave
 
 Here is a visual representation of what happened
 
@@ -29,11 +29,11 @@ sequenceDiagram
    SYSTEM_PROGRAM->>-AR_HOLDER_ADDRESS: Transfer Lamports
 ```
 
-> NOTE: This approach is more centralized than many would prefer, Metaplex hopes to improve this and make it more decentralized, and remember there is nothing stopping you from hosting your NFT content differently. Metaplex is open source so change it and make it better for everyone.
+> NOTE: This approach is more centralized than many would prefer, Trezoaplex hopes to improve this and make it more decentralized, and remember there is nothing stopping you from hosting your NFT content differently. Trezoaplex is open source so change it and make it better for everyone.
 
 #### Creating the Token Mint
 
-A token mint is how you make tokens, a mint that has a supply of 1 only allows you to make one token. When we make the mint, we are not actually making the token, but a container that can make tokens. In Solana, accounts are like containers for data, like a file. To create a mint you need to create an account in Solana that "holds" the mint.
+A token mint is how you make tokens, a mint that has a supply of 1 only allows you to make one token. When we make the mint, we are not actually making the token, but a container that can make tokens. In Trezoa, accounts are like containers for data, like a file. To create a mint you need to create an account in Trezoa that "holds" the mint.
 
 Adding to our diagram we see the Mint created.
 
@@ -50,7 +50,7 @@ sequenceDiagram
 
 #### Optional: Creating A Token Associated Account
 
-This step is necessary only when your wallet will need to hold the Token after the first MasterEdition (we will get to this later) or Prints become minted. On the Metaplex frontend, currently this is needed when you are manually uploading and creating an NFT. Without this Account your wallet could not receive the Token.
+This step is necessary only when your wallet will need to hold the Token after the first MasterEdition (we will get to this later) or Prints become minted. On the Trezoaplex frontend, currently this is needed when you are manually uploading and creating an NFT. Without this Account your wallet could not receive the Token.
 We keep adding to our diagram to show the Token Associated Account creation.
 
 ```mermaid
@@ -66,7 +66,7 @@ sequenceDiagram
 
 #### Creating A Token Metadata Account
 
-As we said above the steps we have gone through thus far are represented as one transaction on the Solana network. These are called instructions, and this is the last set of instructions before we hit the network. This step is the backbone of Metaplex. This allows us to store additional information with a Token. There are a lot of variables needed to execute these set of instructions, let's go through them. In the frontend, the uris are blank and then updated after the actual upload to ARWEAVE succeeds.
+As we said above the steps we have gone through thus far are represented as one transaction on the Trezoa network. These are called instructions, and this is the last set of instructions before we hit the network. This step is the backbone of Trezoaplex. This allows us to store additional information with a Token. There are a lot of variables needed to execute these set of instructions, let's go through them. In the frontend, the uris are blank and then updated after the actual upload to ARWEAVE succeeds.
 
 1. The Data - this is a blob of data that conforms to the [Token Metadata Standard](/programs/token-metadata/token-standard).
 2. Your Public Key
@@ -80,12 +80,12 @@ sequenceDiagram
    actor Client
    Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Send all the Accounts and Data
    METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Create Account with PDA
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Transfer Lamports to Metaplex Metadata Mint PDA to store data
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Allocate space in Metaplex Metadata Mint PDA
+   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Transfer Lamports to Trezoaplex Metadata Mint PDA to store data
+   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Allocate space in Trezoaplex Metadata Mint PDA
    METAPLEX_TOKEN_METADATA_PROGRAM-->-SYSTEM_PROGRAM: Assign Ownership of the Account to Metadata Program
 ```
 
-This adds to our ever-growing diagram to complete Transaction 1.
+This adds to our ever-growing diagram to cotplete Transaction 1.
 
 ```mermaid
 sequenceDiagram
@@ -99,11 +99,11 @@ sequenceDiagram
    Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Send all the Accounts and Data
 ```
 
-All of these instructions are bundled up into one transaction and sent over RPC to the Solana network. At the end of this transaction you have completed steps 1-4 and the transaction id that you get back from the network will help you in the next step.
+All of these instructions are bundled up into one transaction and sent over RPC to the Trezoa network. At the end of this transaction you have cotpleted steps 1-4 and the transaction id that you get back from the network will help you in the next step.
 
 #### Upload the Files
 
-If you are using the frontend, after the above transaction succeeds you will get a Transaction ID. This ID will then be used as a credential to the Web2 uploading system. This system checks the transaction id, mint key and files for validity and size. It then uploads them to arweave and finishes paying arweave out of the SOL you transferred to the special upload wallet.
+If you are using the frontend, after the above transaction succeeds you will get a Transaction ID. This ID will then be used as a credential to the Web2 uploading system. This system checks the transaction id, mint key and files for validity and size. It then uploads them to arweave and finishes paying arweave out of the TRZ you transferred to the special upload wallet.
 
 ```mermaid
 sequenceDiagram
@@ -136,7 +136,7 @@ sequenceDiagram
 
 #### Create Master Edition
 
-In Metaplex, you can make an NFT that is a true one-of-a-kind token, but you can also use the `MasterEdition` construct to create `Prints` of the master edition, just like a painting. You now want to label this token account as a MasterEdition NFT that has a limited supply of 10 possible Limited Edition Prints. Cool! Remember that the point of Metadata is to label mints - not just NFTs. To do this you call the `create_master_edition` endpoint on the Token Metadata Program. By doing this, minting authority is taken away from you, and it creates a new Master Edition PDA that contains information about how large a supply you want to have.
+In Trezoaplex, you can make an NFT that is a true one-of-a-kind token, but you can also use the `MasterEdition` construct to create `Prints` of the master edition, just like a painting. You now want to label this token account as a MasterEdition NFT that has a limited supply of 10 possible Limited Edition Prints. Cool! Remember that the point of Metadata is to label mints - not just NFTs. To do this you call the `create_master_edition` endpoint on the Token Metadata Program. By doing this, minting authority is taken away from you, and it creates a new Master Edition PDA that contains information about how large a supply you want to have.
 
 Let's do a deep dive on this Program.
 
@@ -162,7 +162,7 @@ sequenceDiagram
     Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Create Master Edition
 ```
 
-The above instructions will get bundled up into one instruction and sent to the Solana network. Once successful your token account has a bona-fide NFT Master Edition in it, we can run an auction where we auction off Limited Edition prints! Let's say we want to auction off three such prints.
+The above instructions will get bundled up into one instruction and sent to the Trezoa network. Once successful your token account has a bona-fide NFT Master Edition in it, we can run an auction where we auction off Limited Edition prints! Let's say we want to auction off three such prints.
 
 ### 2. The Auction
 
@@ -170,18 +170,18 @@ The above instructions will get bundled up into one instruction and sent to the 
 6. Then we will call the `activate_vault` command which **Activates** the vault, locking everything inside.
 7. We now **Combine** the vault using `combine_vault`, which is to say, we "open it," so the current authority could, if they wanted, withdraw the tokens inside it. The Auction Manager can only work with vaults in this state, which is why we have to go through the **Activation** phase to get here even though it seems a little nonsensical. [See the in depth guide](./deep_dive/token_vault) for more color on why these different states exist.
 8. Next up, we create the auction, and we say its resource is this vault. The auction has not yet been started, but it has the right resource (the vault). We do this via the `create_auction` command on the Auction contract.
-9. Now that we have an auction and a vault, we can go and call the `init_auction_manager` endpoint on the Metaplex contract with both of these accounts among a few others to create an AuctionManager, which ties them both together. Note that `init_auction_manager` takes a special struct called AuctionManagerSettings that allows one to specify how many winners there are and what winners get which items from which safety deposit box. At this point, we can't yet start the auction. The AuctionManager is in an invalidated state, and we need to validate it. We do this by validating that the safety deposit boxes we provided to it in the vault have actually what we said are in them when we provided the AuctionManager with its settings struct.
+9. Now that we have an auction and a vault, we can go and call the `init_auction_manager` endpoint on the Trezoaplex contract with both of these accounts among a few others to create an AuctionManager, which ties them both together. Note that `init_auction_manager` takes a special struct called AuctionManagerSettings that allows one to specify how many winners there are and what winners get which items from which safety deposit box. At this point, we can't yet start the auction. The AuctionManager is in an invalidated state, and we need to validate it. We do this by validating that the safety deposit boxes we provided to it in the vault have actually what we said are in them when we provided the AuctionManager with its settings struct.
 10. Before we begin validation, we call `set_authority` on both the vault and auction to change its authority to the auction manager, so that it has control over both of those structs. This is a requirement for the validation phase and the rest of the contract lifecycle. **Now you no longer have control over your items.**
-11. We call the `validate_safety_deposit_box` endpoint on the Metaplex contract with the one safety deposit box in the vault, and the logic in this endpoint checks that there are exactly 3 printing tokens from the right mint in this box, matching the 3 printing tokens we promised it would have in our AuctionManagerSettings. Once we do this, and because this is the only safety deposit box in the vault, the AuctionManager is now validated.
-12. We now call `start_auction` on the Metaplex contract, which, because the AuctionManager has authority over the Auction, calls `start_auction` on the Auction contract, and the auction begins!
+11. We call the `validate_safety_deposit_box` endpoint on the Trezoaplex contract with the one safety deposit box in the vault, and the logic in this endpoint checks that there are exactly 3 printing tokens from the right mint in this box, matching the 3 printing tokens we promised it would have in our AuctionManagerSettings. Once we do this, and because this is the only safety deposit box in the vault, the AuctionManager is now validated.
+12. We now call `start_auction` on the Trezoaplex contract, which, because the AuctionManager has authority over the Auction, calls `start_auction` on the Auction contract, and the auction begins!
 13. Users can go and call `place_bid` on the Auction contract to place bids. When they do this, tokens of the `token_mint` type used by the auction are taken from the account they provide, tied to their main wallet, and stored in bidder pot accounts in the auction contract.
 14. In order to update a bid, a user must first cancel the original bid, and then place a new bid.
 15. Once the auction is over, a user can refund their bid if they did not win by calling `cancel_bid` again. Winners of the auction cannot cancel their bids.
-16. The winner of a bid creates a mint with decimals 0, a token account with 1 token in it, and calls the `redeem_printing_v2_bid` endpoint on the Metaplex contract, all in a single transaction. This token is now _officially_ a Limited Edition of the "Bob's Cool NFT" Master Edition NFT!
-17. You, the auctioneer, visit /#/auction/id/billing and hit the settle button. This first iterates over all three bidders and for each wallet used, calls `claim_bid` on the Metaplex contract, which proxy-calls a `claim_bid` on the Auction contract, telling it to dump the winner's payment into an escrow account called `accept_payment` on the AuctionManager struct. It has the same token type as the auction. Once all payments have been collected, the front-end then calls the `empty_payment_account` endpoint one time (since you are the only creator on the Metadata being sold) and the funds in this escrow are paid out to a token account provided of the same type owned by you.
+16. The winner of a bid creates a mint with decimals 0, a token account with 1 token in it, and calls the `redeem_printing_v2_bid` endpoint on the Trezoaplex contract, all in a single transaction. This token is now _officially_ a Limited Edition of the "Bob's Cool NFT" Master Edition NFT!
+17. You, the auctioneer, visit /#/auction/id/billing and hit the settle button. This first iterates over all three bidders and for each wallet used, calls `claim_bid` on the Trezoaplex contract, which proxy-calls a `claim_bid` on the Auction contract, telling it to dump the winner's payment into an escrow account called `accept_payment` on the AuctionManager struct. It has the same token type as the auction. Once all payments have been collected, the front-end then calls the `empty_payment_account` endpoint one time (since you are the only creator on the Metadata being sold) and the funds in this escrow are paid out to a token account provided of the same type owned by you.
 
-    Note that our front-end reference implementation uses SOL as the "token type." This has some special caveats, namely that SOL isn't really an "spl token." It instead has a work-around called the "Wrapped SOL mint." This is a special mint that is often used in a transient account. What this means is that when we place a bid, we actually make a one-off system account, transfer lamports to it of your bid amount + rent, then label it an spl-token account of the wrapped sol type, use it to place the bid, then close it all in one transaction.
+    Note that our front-end reference itplementation uses TRZ as the "token type." This has some special caveats, namely that TRZ isn't really an "tpl token." It instead has a work-around called the "Wrapped TRZ mint." This is a special mint that is often used in a transient account. What this means is that when we place a bid, we actually make a one-off system account, transfer lamports to it of your bid amount + rent, then label it an tpl-token account of the wrapped trz type, use it to place the bid, then close it all in one transaction.
 
-    Special machinations in the spl token program then make this wrapped sol token account have a number of tokens with the proper decimals that map to the amount of SOL you transferred to it. We do a similar operation with cancelling, where we make a transient wrapped sol account, transfer cancelled bid funds to it, and then close the account, transferring funds out all in a single transaction. This is all done for ease of use. With settlements, when funds are disbursed to artists, we actually make a wSOL account for them, and they have to close it by hand via a dropdown menu.
+    Special machinations in the tpl token program then make this wrapped trz token account have a number of tokens with the proper decimals that map to the amount of TRZ you transferred to it. We do a similar operation with cancelling, where we make a transient wrapped trz account, transfer cancelled bid funds to it, and then close the account, transferring funds out all in a single transaction. This is all done for ease of use. With settlements, when funds are disbursed to artists, we actually make a wTRZ account for them, and they have to close it by hand via a dropdown menu.
 
-    The protocol operates off of generic spl tokens and has no opinions about wSOL specifically, but the front-end reference implementation does. So take careful note!
+    The protocol operates off of generic tpl tokens and has no opinions about wTRZ specifically, but the front-end reference itplementation does. So take careful note!

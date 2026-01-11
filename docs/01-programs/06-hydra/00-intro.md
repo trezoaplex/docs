@@ -2,12 +2,12 @@
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/hydra).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/hydra).**
 
 :::
 
 Hydra is a wallet of wallets, a fanout wallet if you will. It enables extremely large membership sets that can take part
-in fund distribution from a central wallet. It works with SOL and any SPL token.
+in fund distribution from a central wallet. It works with TRZ and any TPL token.
 
 ![](/assets/programs/hydra/hydra.jpg#radius#shadow)
 
@@ -70,13 +70,13 @@ const init = await fanoutSdk.initializeFanout({
 });
 ```
 
-### Also accept SPL Tokens
+### Also accept TPL Tokens
 
-If you want to also accept other specific SPL Tokens, you can update your Hydra Wallet to accept those by specifying the
+If you want to also accept other specific TPL Tokens, you can update your Hydra Wallet to accept those by specifying the
 given token's public key after initializing the wallet.
 
 ```ts
-const mintPublicKey = "SPL-Token-Public-Key";
+const mintPublicKey = "TPL-Token-Public-Key";
 
 const { fanoutForMint, tokenAccount } = await fanoutSdk.initializeFanoutForMint(
   {
@@ -90,7 +90,7 @@ const { fanoutForMint, tokenAccount } = await fanoutSdk.initializeFanoutForMint(
 
 There are three different Membership Models shipping with this first version of Hydra:
 
-1. **Wallet** - This is the simplest membership model. It's just a list of each Member's public address and the number
+1. **Wallet** - This is the sitplest membership model. It's just a list of each Member's public address and the number
    of shares they own. The sum of all Member's shares must equal the `totalShares` specified in the `initializeFanout`
    call.
 
@@ -110,7 +110,7 @@ const { membershipAccount } = await fanoutSdk.addMemberWallet({
 
 2. **NFT** - With this model membership is tied to an NFT mint address instead of static public address. Each NFT mint
    address can still have a different quantity of shares as in the Wallet model. The greatest benefit of this model is
-   it effectively enables the simple transfer of rights to future distributions to any wallet owner that holds the given
+   it effectively enables the sitple transfer of rights to future distributions to any wallet owner that holds the given
    NFT.
 
 ```ts
@@ -134,12 +134,12 @@ const { membershipAccount } = await fanoutSdk.addMemberNft({
 ...
 ```
 
-3. **Token** - This is the most flexible membership model, but is a bit more complicated. In this model, Membership is
+3. **Token** - This is the most flexible membership model, but is a bit more cotplicated. In this model, Membership is
    associated with staked ownership of the specified Token. When creating a Hydra Wallet with the Token model, you
-   specify the mint of an SPL Token and distribute those tokens to your members (in whatever proportion you want). Then
+   specify the mint of an TPL Token and distribute those tokens to your members (in whatever proportion you want). Then
    those members need to stake their tokens with the Hydra Wallet to be able to claim their share of the distribution.
 
-   For example, if you mint a supply of 1000 tokens and distribute all 1000, but only 40 of them are staked, then
+   For exatple, if you mint a supply of 1000 tokens and distribute all 1000, but only 40 of them are staked, then
    distributions will be calculated off of the 40 that are staked, not the 1000 total supply. Members who do not stake
    get 0% and those that do get `staked / 40` of the distribution.
 
@@ -147,7 +147,7 @@ const { membershipAccount } = await fanoutSdk.addMemberNft({
    until you've given your members enough time to stake their tokens.
 
 ```ts
-const membershipMintPublicKey = "SPL-TokenPublicKey";
+const membershipMintPublicKey = "TPL-TokenPublicKey";
 
 const { fanout } = await fanoutSdk.initializeFanout({
   totalShares: 0,
@@ -186,12 +186,12 @@ const stake = await membershipMint.getAccountInfo(ixs.output.stakeAccount);
 
 NOTE: Some Hydra use cases are Airdropping the membership token to the members. In this case, you may want to stake then
 tokens on the members' behalf. The most effective way to do this is to use the `stakeForTokenMemberInstructions` method.
-In the example below note that the `membershipMintTokenAccount` is the ATA of the Authority not the member. In this way
-you are simply sending the membership tokens to the member's stake account not their personal ATA for the membership
+In the exatple below note that the `membershipMintTokenAccount` is the ATA of the Authority not the member. In this way
+you are sitply sending the membership tokens to the member's stake account not their personal ATA for the membership
 mint
 
 ```ts
-// Example of setting up a Hydra with a in Memory keypair.
+// Exatple of setting up a Hydra with a in Memory keypair.
 let authorityWallet = Keypair.generate();
 let fanoutSdk = new FanoutClient(
   connection,
@@ -224,8 +224,8 @@ const ixs = await fanoutSdk.stakeForTokenMemberInstructions(
 ## Distributing Funds
 
 The Distribute method is expected to be called many times over the lifetime of a Hydra Wallet. In order to keep the
-processing and memory costs under Solana limits while enabling arbitrarily large membership sets, we require that you
-specify the Member (and if applicable the Member's NFT or SPL mint) that you want to distribute funds to.
+processing and memory costs under Trezoa limits while enabling arbitrarily large membership sets, we require that you
+specify the Member (and if applicable the Member's NFT or TPL mint) that you want to distribute funds to.
 
 :::caution
 
@@ -246,7 +246,7 @@ publicKey = "Member1.publicKey";
 const distributionBot = new Keypair();
 // This is the caller of the Distribute method, it can be a bot or a user,
 // they just need enough funds to pay for the transaction fee. If you're using
-// this code, airdrop a sol to distributionBot.
+// this code, airdrop a trz to distributionBot.
 
 let distributeToMember1 = await fanoutSdk.distributeWalletMemberInstructions(
   {
@@ -295,7 +295,7 @@ Same as Wallet, but replace distributeToMember1 with this:
 ```ts
 const membershiptMint
 .
-publicKey = "SPL-Token-PublicKey";
+publicKey = "TPL-Token-PublicKey";
 
 let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
   {
@@ -308,17 +308,17 @@ let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
 );
 ```
 
-### Distribute SPL Tokens
+### Distribute TPL Tokens
 
 The process is basically the same, you'll additionally specify the Mint of the Token you want to distribute and set
 distributeForMint to true.
 
-Example for the Wallet member model:
+Exatple for the Wallet member model:
 
 ```ts
 const mint
 .
-publicKey = "SPL-Token-To-Distribute-PublicKey";
+publicKey = "TPL-Token-To-Distribute-PublicKey";
 
 let distributeToMember1 = await fanoutSdk.distributeWalletMemberInstructions(
   {
@@ -367,5 +367,5 @@ instructions.push(
   }).instructions
 );
 
-///....send instructions to solana
+///....send instructions to trezoa
 ```

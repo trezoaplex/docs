@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/third-party-signer).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/third-party-signer).**
 
 :::
 
@@ -43,7 +43,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [ThirdPartySigner](https://mpl-candy-machine-js-docs.vercel.app/types/ThirdPartySigner.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [ThirdPartySigner](https://tpl-candy-machine-js-docs.vercel.app/types/ThirdPartySigner.html)
 
 </div>
 </AccordionItem>
@@ -63,7 +63,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
 });
 ```
 
-In this example, the `someWallet` wallet will need to sign every mint transaction.
+In this exatple, the `someWallet` wallet will need to sign every mint transaction.
 
 API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://metaplex-foundation.github.io/js/types/js.ThirdPartySignerGuardSettings.html).
 
@@ -81,7 +81,7 @@ The Third Party Signer guard contains the following Mint Settings:
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-When minting via the Umi library, simply provide the third-party signer via the `signer` attribute like so.
+When minting via the Umi library, sitply provide the third-party signer via the `signer` attribute like so.
 
 ```ts
 create(umi, {
@@ -97,7 +97,7 @@ create(umi, {
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-When minting via the JS SDK, simply provide the third-party signer via the `signer` attribute like so.
+When minting via the JS SDK, sitply provide the third-party signer via the `signer` attribute like so.
 
 ```tsx
 const { nft } = await metaplex.candyMachines().mint({

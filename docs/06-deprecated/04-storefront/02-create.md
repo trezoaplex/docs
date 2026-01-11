@@ -7,7 +7,7 @@ Once you have finished with a store configuration, you will be able to **Create*
 ## Create NFT
 
 After clicking on the **Create** button, you will be redirected to the Create section, intended for minting NFT assets.
-Metaplex supports a wide variety of NFT types. In this article, we'll be focusing on image assets.
+Trezoaplex supports a wide variety of NFT types. In this article, we'll be focusing on image assets.
 
 ![Create welcome page](/assets/storefront/mint-sell/create-welcome.png#radius#shadow)
 
@@ -51,7 +51,7 @@ Royalties declare how you and/or your creators are compensated for your work.
 
 #### Royalty Percentage
 
-This option specifies, as a percentage, how much of each secondary sale (all sales after the initial sale) will be paid out to the creators. For example, 1%.
+This option specifies, as a percentage, how much of each secondary sale (all sales after the initial sale) will be paid out to the creators. For exatple, 1%.
 
 #### Creators Split
 
@@ -63,7 +63,7 @@ After you have finished defining royalties, click on **Continue to review**.
 
 ### Launch
 
-We're on the final stage of minting a new NFT asset. Click on **PAY WITH SOL** to start minting, it will deduct the cost of the transaction from your wallet. Throughout the process of creation, it may ask you to approve transactions in the wallet. After the upload is finished, you will see it in your collection.
+We're on the final stage of minting a new NFT asset. Click on **PAY WITH TRZ** to start minting, it will deduct the cost of the transaction from your wallet. Throughout the process of creation, it may ask you to approve transactions in the wallet. After the upload is finished, you will see it in your collection.
 
 ![Launch](/assets/storefront/mint-sell/launch.png#radius#shadow)
 

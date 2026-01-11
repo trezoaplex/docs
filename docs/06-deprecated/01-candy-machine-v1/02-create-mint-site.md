@@ -22,7 +22,7 @@ Install yarn.
 ```
 yarn install
 ```
-Open the .env.example folder. The contents should look like this:
+Open the .env.exatple folder. The contents should look like this:
 ``` 
 REACT_APP_CANDY_MACHINE_CONFIG=__PLACEHOLDER__
 REACT_APP_CANDY_MACHINE_ID=__PLACEHOLDER__

@@ -3,7 +3,7 @@
   "link": {
     "type": "generated-index",
     "title": "Programs",
-    "description": "The documentation for our on-chain Solana programs.",
+    "description": "The documentation for our on-chain Trezoa programs.",
     "slug": "/programs/"
   }
 }

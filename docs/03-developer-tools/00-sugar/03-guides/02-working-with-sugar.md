@@ -4,7 +4,7 @@
 
 [Full Sugar Video Tutorial](https://user-images.githubusercontent.com/26067212/165967904-0a551b6e-dc7e-4d8c-9348-3093e0d93883.mp4)
 
-Sugar contains a collection of commands for creating and managing Metaplex Candy Machines. The complete list of commands can be viewed by running:
+Sugar contains a collection of commands for creating and managing Trezoaplex Candy Machines. The cotplete list of commands can be viewed by running:
 
 ```
 sugar
@@ -64,9 +64,9 @@ OPTIONS:
                                    cache.json]
     -h, --help                     Print help information
     -k, --keypair <KEYPAIR>        Path to the keypair file, uses Sol config or defaults to
-                                   "~/.config/solana/id.json"
+                                   "~/.config/trezoa/id.json"
     -l, --log-level <LOG_LEVEL>    Log level: trace, debug, info, warn, error, off
     -r, --rpc-url <RPC_URL>        RPC Url
 ```
 
-> **Note:** This guide assumes that you set up your RPC url and a keypair using Solana CLI config, as described in the [Quick Start](https://docs.metaplex.com/developer-tools/sugar/overview/quick-start) section above.
+> **Note:** This guide assumes that you set up your RPC url and a keypair using Trezoa CLI config, as described in the [Quick Start](https://docs.trezoaplex.com/developer-tools/sugar/overview/quick-start) section above.

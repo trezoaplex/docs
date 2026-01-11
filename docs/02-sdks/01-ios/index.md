@@ -4,7 +4,7 @@ sidebar_label: iOS SDK
 
 # Introduction
 
-The [Metaplex iOS SDK][docs] is a library that allows you to:
+The [Trezoaplex iOS SDK][docs] is a library that allows you to:
 
 - Load and Deserialize Accounts
 - Create transactions
@@ -31,34 +31,34 @@ This project is in active development. **All** interfaces are _very likely_ to c
 - iOS 11.0+ / macOS 10.13+ / tvOS 11.0+ / watchOS 3.0+
 - Swift 5.3+
 
-From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Solana.swift to your project.
+From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoa.swift to your project.
 
 - File > Swift Packages > Add Package Dependency
 - Add `https://github.com/metaplex-foundation/metaplex-ios`
 - Select "branch" with "master"
-- Select Metaplex
+- Select Trezoaplex
 
 If you encounter any problems or have a question on adding the package to an Xcode project, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app) guide article from Apple.
 
 ### Setup
-The entry point to the Swift SDK is a `Metaplex` instance that will give you access to its API.
+The entry point to the Swift SDK is a `Trezoaplex` instance that will give you access to its API.
 
-Set the `SolanaConnectionDriver` and set up your environment. Provide a `StorageDriver` and `IdentityDriver`. You can also use the concrete implementations URLSharedStorageDriver for URLShared and GuestIdentityDriver for a guest Identity Driver. 
+Set the `TrezoaConnectionDriver` and set up your environment. Provide a `StorageDriver` and `IdentityDriver`. You can also use the concrete itplementations URLSharedStorageDriver for URLShared and GuestIdentityDriver for a guest Identity Driver. 
 
-You can customise who the SDK should interact on behalf of and which storage provider to use when uploading assets. We might provide a default and simple implementation in the future.
+You can customise who the SDK should interact on behalf of and which storage provider to use when uploading assets. We might provide a default and sitple itplementation in the future.
 
 ```swift
-let solanaDriver = SolanaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaSolana)
-let identityDriver = GuestIdentityDriver(solanaRPC: solana.solanaRPC)
+let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
+let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Metaplex(connection: solana, identityDriver: identityDriver, storageDriver: storageDriver)
+let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # Usage
-Once properly configured, that `Metaplex` instance can be used to access modules providing different sets of features. Currently, there is only one NFT module that can be accessed via the `nfts()` method. From that module, you will be able to find, create and update NFTs with more features to come.
+Once properly configured, that `Trezoaplex` instance can be used to access modules providing different sets of features. Currently, there is only one NFT module that can be accessed via the `nfts()` method. From that module, you will be able to find, create and update NFTs with more features to come.
 
 ## NFTs
-The NFT module can be accessed via `Metaplex.nfts()` and provide the following methods. Currently, we only support reading methods. Writing and creating NFTs will be supported in the future.
+The NFT module can be accessed via `Trezoaplex.nfts()` and provide the following methods. Currently, we only support reading methods. Writing and creating NFTs will be supported in the future.
 
 - findNftByMint(mint, callback)
 - findNftByMintList(mints, callback)
@@ -102,7 +102,7 @@ public let name: String
 public let symbol: String
 public let uri: String
 public let sellerFeeBasisPoints: UInt16
-public let creators: [MetaplexCreator]
+public let creators: [TrezoaplexCreator]
 public let primarySaleHappened: Bool
 public let isMutable: Bool
 public let editionNonce: UInt8?
@@ -127,26 +127,26 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## Identity
-The current identity of a `Metaplex` instance can be accessed via `metaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
+The current identity of a `Trezoaplex` instance can be accessed via `metaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
 
-This method returns an identity object with the following interface. All the methods required a solana api instance
+This method returns an identity object with the following interface. All the methods required a trezoa api instance
 
 ```swift
 public protocol IdentityDriver {
     var publicKey: PublicKey { get }
-    func sendTransaction(serializedTransaction: String, onComplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
-    func signTransaction(transaction: Transaction, onComplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
-    func signAllTransactions(transactions: [Transaction], onComplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
+    func sendTransaction(serializedTransaction: String, onCotplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
+    func signTransaction(transaction: Transaction, onCotplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
+    func signAllTransactions(transactions: [Transaction], onCotplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
 }
 ```
 
-The implementation of these methods depends on the concrete identity driver being used. For example, using a KeypairIdentity or a Guest (no publickey added).
+The itplementation of these methods depends on the concrete identity driver being used. For exatple, using a KeypairIdentity or a Guest (no publickey added).
 
 Let’s have a quick look at the concrete identity drivers available to us.
 
 ### GuestIdentityDriver
 
-The `GuestIdentityDriver` driver is the simplest identity driver. It is essentially a `null` driver that can be useful when we don’t need to send any signed transactions. It will return failure if you use `signTransaction` methods.
+The `GuestIdentityDriver` driver is the sitplest identity driver. It is essentially a `null` driver that can be useful when we don’t need to send any signed transactions. It will return failure if you use `signTransaction` methods.
 
 
 ### KeypairIdentityDriver
@@ -164,7 +164,7 @@ You may access the current storage driver using `metaplex.storage()` which will 
 
 ```swift
 public protocol StorageDriver {
-    func download(url: URL, onComplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
+    func download(url: URL, onCotplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
 }
 ```
 
@@ -172,20 +172,20 @@ Currently, it's only used to retrieve json data off-chain.
 
 ### URLSharedStorageDriver
 
-This will use URLShared networking. Which is the default iOS networking implementation. This maybe the most useful call.
+This will use URLShared networking. Which is the default iOS networking itplementation. This maybe the most useful call.
 
 ### MemoryStorageDriver
 
 This will use return Empty Data object with 0 size. 
 
-## Sample app
+## Satple app
 
-The SDK comes with a [sample app][sample]. Please clone it run it on your phone and take what is can help you. 
+The SDK comes with a [satple app][satple]. Please clone it run it on your phone and take what is can help you. 
 
-![Sample App](/assets/ios/app.gif#radius#shadow "Sample App")
+![Satple App](/assets/ios/app.gif#radius#shadow "Satple App")
 
 [github]: https://github.com/metaplex-foundation/metaplex-ios
 [docs]: https://github.com/metaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[sample]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Sample
+[satple]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple
 
 

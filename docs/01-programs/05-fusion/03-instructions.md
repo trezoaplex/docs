@@ -6,7 +6,7 @@ description: "A deep dive on the instruction handlers."
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/fusion).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/fusion).**
 
 :::
 
@@ -20,7 +20,7 @@ Creates a Trifle Account to be used on an NFT. A mandatory Constraint Model acco
 
 ## Transfer In
 
-Transfer a token into the Creator Owned Escrow managed by the Trifle account. While it is possible to do a standard spl-token transfer to the COE, using this instruction is the only way for the Trifle account to manage and track the owned tokens. This instruction also performs checks against the Constraint Model to verify that the token being transferred in is valid.
+Transfer a token into the Creator Owned Escrow managed by the Trifle account. While it is possible to do a standard tpl-token transfer to the COE, using this instruction is the only way for the Trifle account to manage and track the owned tokens. This instruction also performs checks against the Constraint Model to verify that the token being transferred in is valid.
 
 ## Transfer Out
 

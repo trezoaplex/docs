@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/token-burn).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/token-burn).**
 
 :::
 
@@ -23,7 +23,7 @@ The **Token Burn** guard allows minting by burning some of the payer’s tokens 
 The Token Burn guard contains the following settings:
 
 - **Amount**: The number of tokens to burn.
-- **Mint**: The address of the mint account defining the SPL Token we want to burn.
+- **Mint**: The address of the mint account defining the TPL Token we want to burn.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -43,19 +43,19 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [TokenBurn](https://mpl-candy-machine-js-docs.vercel.app/types/TokenBurnArgs.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [TokenBurn](https://tpl-candy-machine-js-docs.vercel.app/types/TokenBurnArgs.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-Here’s an example of how to set up a Candy Machine using the Token Burn guard.
+Here’s an exatple of how to set up a Candy Machine using the Token Burn guard.
 
 ```tsx
-import { token } from "@metaplex-foundation/js";
+import { token } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     tokenBurn: {
@@ -66,7 +66,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://metaplex-foundation.github.io/js/types/js.TokenBurnGuardSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://trezoaplex-foundation.github.io/js/types/js.TokenBurnGuardSettings.html).
 
 </div>
 </AccordionItem>
@@ -76,9 +76,9 @@ API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.
 
 The Token Burn guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to burn.
+- **Mint**: The address of the mint account defining the TPL Token we want to burn.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokenburn) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenburn) for more details.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -95,7 +95,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [TokenBurnMintArgs](https://mpl-candy-machine-js-docs.vercel.app/types/TokenBurnMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [TokenBurnMintArgs](https://tpl-candy-machine-js-docs.vercel.app/types/TokenBurnMintArgs.html)
 
 </div>
 </AccordionItem>

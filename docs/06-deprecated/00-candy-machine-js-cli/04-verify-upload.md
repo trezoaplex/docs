@@ -14,8 +14,8 @@ The Candy Machine provides a command to verify if the metadata URI on chain has 
 ```bash
 ts-node ~/deprecated-clis/src/candy-machine-v2-cli.ts verify_upload \
     -e devnet \
-    -k ~/.config/solana/devnet.json \
-    -c example
+    -k ~/.config/trezoa/devnet.json \
+    -c exatple
 ```
 
 The command will check that each entry in the cache file matches the URI stored on-chain. A successful execution will generate an output similar to:

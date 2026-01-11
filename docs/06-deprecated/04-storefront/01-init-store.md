@@ -14,7 +14,7 @@ From the wallet dropdown (Phantom pictured below), select a network (mainnet for
 
 :::tip
 
-Before proceeding, you must have some SOL on your wallet to be able to pay the Init Store transaction fee. In the case of using devnet or testnet you can airdrop SOL to yourself via [Sol Faucet](https://solfaucet.com/).
+Before proceeding, you must have some TRZ on your wallet to be able to pay the Init Store transaction fee. In the case of using devnet or testnet you can airdrop TRZ to yourself via [Sol Faucet](https://solfaucet.com/).
 
 :::
 
@@ -22,7 +22,7 @@ Click the **Init Store** button. This starts the store initialization process by
 
 ![Approve transaction](/assets/storefront/installation/approve-transaction.png#radius#shadow)
 
-After store initialization completes, you must save your new store addresses. In the **Store configuration** section on the store page click on the **Copy** button and paste in the `.env` file in `js/packages/web`.
+After store initialization cotpletes, you must save your new store addresses. In the **Store configuration** section on the store page click on the **Copy** button and paste in the `.env` file in `js/packages/web`.
 
 ![Save env](/assets/storefront/installation/save-env.png#radius#shadow)
 

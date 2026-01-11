@@ -4,37 +4,37 @@
 This guide is for Candy Machine v2. You might want to follow the [more up to date guide](/programs/candy-machine/how-to-guides/my-first-candy-machine-part1) for Candy Machine v3.
 :::
 
-The goal of this tutorial is to take you from zero to one: you will learn to install Sugar and use its basic commands to configure and deploy a candy machine to Solana's devnet. It will provide you with a foothold on the basics and enough knowledge that you can then use the rest of the developer resources to learn the more advanced details for using Sugar.
+The goal of this tutorial is to take you from zero to one: you will learn to install Sugar and use its basic commands to configure and deploy a candy machine to Trezoa's devnet. It will provide you with a foothold on the basics and enough knowledge that you can then use the rest of the developer resources to learn the more advanced details for using Sugar.
 
 ## Prerequisite Knowledge
 
-- You should have a basic understanding of how to find and use a terminal on your OS, including navigating directories, and running commands: an example of a terminal for macOS is [iTerm2](https://iterm2.com/).
-- You should have basic familiarity with what Solana is but don't need advanced technical knowledge.
-- You should have basic familiarity with the Metaplex Standard but, again, do not need advanced technical knowledge.
+- You should have a basic understanding of how to find and use a terminal on your OS, including navigating directories, and running commands: an exatple of a terminal for macOS is [iTerm2](https://iterm2.com/).
+- You should have basic familiarity with what Trezoa is but don't need advanced technical knowledge.
+- You should have basic familiarity with the Trezoaplex Standard but, again, do not need advanced technical knowledge.
 
 ## Setup
 
 This tutorial targets macOS, Linux, and Windows Subsystem Linux (WSL), but all commands and screenshots are from a macOS system. It should work on any of those three systems. For installing on Windows see the Windows method on the [installation page](../01-overview/01-installation.md).
 
-### Install the Solana CLI Tool Suite
+### Install the Trezoa CLI Tool Suite
 
-The [Solana CLI Tool Suite](https://docs.solana.com/cli/install-solana-cli-tools) is useful to have for Solana development, and we will use the config file to store our keypair file path and RPC node url to simplify the Sugar commands we run, by eliding those options.
+The [Trezoa CLI Tool Suite](https://docs.trezoa.com/cli/install-trezoa-cli-tools) is useful to have for Trezoa development, and we will use the config file to store our keypair file path and RPC node url to sitplify the Sugar commands we run, by eliding those options.
 
-To install, follow [this guide](../../../guides/cli-wallet#setting-up-a-devnet-wallet-for-testing) to install the Solana Tool Suite and set up a devnet wallet.
+To install, follow [this guide](../../../guides/cli-wallet#setting-up-a-devnet-wallet-for-testing) to install the Trezoa Tool Suite and set up a devnet wallet.
 
 Once finished, come back here to resume the tutorial.
 
 ## Install Sugar
 
-To install Sugar, simply copy and paste and run this command in your terminal:
+To install Sugar, sitply copy and paste and run this command in your terminal:
 
 ```bash
-bash <(curl -sSf https://sugar.metaplex.com/install.sh)
+bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 ```
 
-This will download and run an install script from the Metaplex Sugar repo. The install script checks your OS and downloads the correct binary for it and installs it on your system PATH, so you can run the Sugar command from any directory on your system.
+This will download and run an install script from the Trezoaplex Sugar repo. The install script checks your OS and downloads the correct binary for it and installs it on your system PATH, so you can run the Sugar command from any directory on your system.
 
-Follow any instructions from the install script regarding updating your PATH. This may require closing and reopening your terminal. Once complete you should be able to run the command `sugar` in your terminal and get a list of available commands:
+Follow any instructions from the install script regarding updating your PATH. This may require closing and reopening your terminal. Once cotplete you should be able to run the command `sugar` in your terminal and get a list of available commands:
 
 ```bash
 sugar
@@ -46,7 +46,7 @@ sugar
 
 ```
 sugar-cli 0.6.0
-Command line tool for creating and managing Metaplex Candy Machines.
+Command line tool for creating and managing Trezoaplex Candy Machines.
 
 USAGE:
 sugar [OPTIONS] <SUBCOMMAND>
@@ -82,11 +82,11 @@ SUBCOMMANDS:
 </p>
 </details>
 
-## Set Up Your Project
+## Set Up Your Trezoa
 
-Next we are going to set up a simple project directory with some example assets which you can download from [here](https://arweave.net/RhNCVZoqC6iO0xEL0DnsqZGPSG_CK_KeiU4vluOeIoI). Extract the zip file and rename the folder to 'assets'.
+Next we are going to set up a sitple trezoa directory with some exatple assets which you can download from [here](https://arweave.net/RhNCVZoqC6iO0xEL0DnsqZGPSG_CK_KeiU4vluOeIoI). Extract the zip file and rename the folder to 'assets'.
 
-Create a folder for your project somewhere convenient on your OS. For this tutorial we are creating a folder called MyProject on the Desktop. Next, copy the "assets" folder you downloaded into this folder so your project directory looks like the following:
+Create a folder for your trezoa somewhere convenient on your OS. For this tutorial we are creating a folder called MyProject on the Desktop. Next, copy the "assets" folder you downloaded into this folder so your trezoa directory looks like the following:
 
 ```
 MyProject/
@@ -98,13 +98,13 @@ MyProject/
          . . .
 ```
 
-We will run all our Sugar commands from within the project directory and Sugar will create our config and cache files in that directory. If we do this, we can elide the cache and config files from our commands as Sugar will look in the current directory for `config.json` and `cache.json` files.
+We will run all our Sugar commands from within the trezoa directory and Sugar will create our config and cache files in that directory. If we do this, we can elide the cache and config files from our commands as Sugar will look in the current directory for `config.json` and `cache.json` files.
 
 ## Create a Config File
 
 The config file tells Sugar how to configure your candy machine with values such as number of assets, what creators to use, what settings to apply, etc. To create a config file we are going to use the Sugar `create-config` interactive command.
 
-Run the following command in your terminal from within your project directory:
+Run the following command in your terminal from within your trezoa directory:
 
 ```bash
 sugar create-config
@@ -116,13 +116,13 @@ We will now get a series of questions we need to answer to set up our config fil
 ? What is the price of each NFT? ›
 ```
 
-This is the price we wish to charge for selling each of our NFTs. The price is either in SOL or in an SPL token we specify. For this tutorial we are just setting up a basic candy machine that charges users in SOL. Input your desired price and then press "enter" to go to the next step. Decimal values such as `1.33` are ok.
+This is the price we wish to charge for selling each of our NFTs. The price is either in TRZ or in an TPL token we specify. For this tutorial we are just setting up a basic candy machine that charges users in TRZ. Input your desired price and then press "enter" to go to the next step. Decimal values such as `1.33` are ok.
 
 ```
 ? Found 10 file pairs in "assets". Is this how many NFTs you will have in your candy machine? (y/n) ›
 ```
 
-This is the number of NFTs we are configuring our candy machine to mint and must match the number of asset pairs we have in our `assets` directory. In this case, Sugar has detected we have 10 asset files pairs, so we can simply input `y` to confirm this is correct.
+This is the number of NFTs we are configuring our candy machine to mint and must match the number of asset pairs we have in our `assets` directory. In this case, Sugar has detected we have 10 asset files pairs, so we can sitply input `y` to confirm this is correct.
 
 ```
 ? Found symbol "TEST" in your metadata file. Is this value correct? (y/n) ›
@@ -138,7 +138,7 @@ Sugar has detected the symbol for our NFT from our assets files so once again we
 The seller fee basis points is the amount of royalty we want to charge on secondary sales (all sales after the candy machine minting). Basis points are percentage times 100, so e.g. 500 basis points is 5%, and 150 is 1.5%. Input the value you wish to use for this and press "enter" to go to the next step.
 
 ```
-? What is your go live date? Enter it this format, YYYY-MM-DD HH:MM:SS [+/-]UTC-OFFSET or type 'now' for current time. For example 2022-05-02 18:00:00 +0000 for May 2, 2022 18:00:00 UTC. ›
+? What is your go live date? Enter it this format, YYYY-MM-DD HH:MM:SS [+/-]UTC-OFFSET or type 'now' for current time. For exatple 2022-05-02 18:00:00 +0000 for May 2, 2022 18:00:00 UTC. ›
 ```
 
 The candy machine "go live date" is when the candy machine becomes active and minting from it is allowed. We can either input a date here in the format specified or we can input "now" for the current time. Input "now" and hit enter to go to the next step.
@@ -147,13 +147,13 @@ The candy machine "go live date" is when the candy machine becomes active and mi
 ? How many creator wallets do you have? (max limit of 4) ›
 ```
 
-Here we enter the number of creators who are part of this project and who we want to receive royalties from secondary sales. For this tutorial we will use one creator so input "1" and press enter.
+Here we enter the number of creators who are part of this trezoa and who we want to receive royalties from secondary sales. For this tutorial we will use one creator so input "1" and press enter.
 
 ```
 ? Enter creator wallet address #1 ›
 ```
 
-Now we need to provide the Solana wallet address for each creator. In this case, we only have one creator, and we are going to use our own address for that creator, so we can run `solana address` in a separate terminal window to retrieve the address of the wallet we configured in a previous step. Input this value and press enter.
+Now we need to provide the Trezoa wallet address for each creator. In this case, we only have one creator, and we are going to use our own address for that creator, so we can run `trezoa address` in a separate terminal window to retrieve the address of the wallet we configured in a previous step. Input this value and press enter.
 
 ```
 ? Enter royalty percentage share for creator #1 (e.g., 70). Total shares must add to 100. ›
@@ -163,7 +163,7 @@ We only have a single creator, so we put in `100` here.
 
 ```
 ? Which extra features do you want to use? (use [SPACEBAR] to select options you want and hit [ENTER] when done) ›
-✔ SPL Token Mint
+✔ TPL Token Mint
 ✔ Gatekeeper
 ✔ Whitelist Mint
 ✔ End Settings
@@ -171,13 +171,13 @@ We only have a single creator, so we put in `100` here.
 ✔ Freeze Settings
 ```
 
-This step allows us to configure advanced settings for our candy machine, but we are not using any of them in this tutorial, so we simply press [Enter] to continue on.
+This step allows us to configure advanced settings for our candy machine, but we are not using any of them in this tutorial, so we sitply press [Enter] to continue on.
 
 ```
-? What is your SOL treasury address? ›
+? What is your TRZ treasury address? ›
 ```
 
-Once again we will use the address of our keypair set in the Solana config in a previous step. If you have it handy you can enter it here, otherwise, you can run `solana address` again in a separate window to retrieve it.
+Once again we will use the address of our keypair set in the Trezoa config in a previous step. If you have it handy you can enter it here, otherwise, you can run `trezoa address` again in a separate window to retrieve it.
 
 ```
 ? What upload method do you want to use? ›
@@ -187,7 +187,7 @@ NFT Storage
 SHDW
 ```
 
-This lets us choose which method we are using to store our off-chain NFT metadata (the images and data in the .json files for our assets). The simplest one to start with is `Bundlr` as it does not require any extra configuration other than having a funded Solana address. Bundlr will upload our metadata and images to [Arweave](https://www.arweave.org/), a blockchain designed for permanent and decentralized data storage.
+This lets us choose which method we are using to store our off-chain NFT metadata (the images and data in the .json files for our assets). The sitplest one to start with is `Bundlr` as it does not require any extra configuration other than having a funded Trezoa address. Bundlr will upload our metadata and images to [Arweave](https://www.arweave.org/), a blockchain designed for permanent and decentralized data storage.
 
 Use the [SPACEBAR] to select the Bundlr option.
 
@@ -254,7 +254,7 @@ Your values will be different depending on and what you input for various settin
 In this step, we will upload all our assets file pairs to Arweave via Bundlr.
 
 :::info
-Solana is designed to be a high-throughput, low-latency blockchain that can host smart contracts, but one of the design tradeoffs is that storing data on Solana is fairly expensive. For NFTs, we only store basic information about the NFT, such as the name, symbol, creators, and seller fee basis points. For the image and all the other metadata, we have a URL on-chain on Solana that points to an external JSON file containing all that information.
+Trezoa is designed to be a high-throughput, low-latency blockchain that can host smart contracts, but one of the design tradeoffs is that storing data on Trezoa is fairly expensive. For NFTs, we only store basic information about the NFT, such as the name, symbol, creators, and seller fee basis points. For the image and all the other metadata, we have a URL on-chain on Trezoa that points to an external JSON file containing all that information.
 
 This URL can point to any JSON file anywhere. It can be a decentralized file storage blockchain like Arweave or Filecoin, a peer-to-peer distributed file system like IPFS, or even a centralized cloud server like AWS.
 
@@ -313,10 +313,10 @@ In such cases it's safe to rerun the command until it succeeds.
 :::
 
 :::caution
-However, some upload methods such as Bundlr, do cost funds to upload and store the data. If you successfully upload your data and then run it again, it will charge you again. If you do this repeatedly with a large amount of data it can cost you a significant amount of SOL. Once you have successfully uploaded your data you should not have to do it again, as the cache file will store all the links to the data. Ask on the Metaplex Discord if you run into any unexpected issues.
+However, some upload methods such as Bundlr, do cost funds to upload and store the data. If you successfully upload your data and then run it again, it will charge you again. If you do this repeatedly with a large amount of data it can cost you a significant amount of TRZ. Once you have successfully uploaded your data you should not have to do it again, as the cache file will store all the links to the data. Ask on the Trezoaplex Discord if you run into any unexpected issues.
 :::
 
-When uploading is finished, sugar will have created a `cache.json` file in our project directory. Open this file, and you will see something similar to:
+When uploading is finished, sugar will have created a `cache.json` file in our trezoa directory. Open this file, and you will see something similar to:
 
 <details>
 <summary>Output</summary>
@@ -457,7 +457,7 @@ sugar verify
 <details>
 <summary>Output</summary>
 <p>
-▪▪▪▪▪ Completed
+▪▪▪▪▪ Cotpleted
 
 [2/2] 📝 Verification
 Verifying 10 config line(s): (Ctrl+C to abort)
@@ -502,7 +502,7 @@ Minting to PanbgtcTiZ2PveV96t2FHSffiLHXXjMuhvoabUUKKm8
 </p>
 </details>
 
-Now you can open your wallet in an explorer like [Solana Explorer](https://explorer.solana.com/?cluster=devnet) and view the NFT you just minted by clicking on the "Tokens" tab.
+Now you can open your wallet in an explorer like [Trezoa Explorer](https://explorer.trezoa.com/?cluster=devnet) and view the NFT you just minted by clicking on the "Tokens" tab.
 
 To set up a front end to allow users to mint from your candy machine, see the [Mint UI Guide](../../../guides/candy-machine-ui)
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Token Vault serves two purposes in the Metaplex ecosystem: Storing tokens for safe-keeping for the Auction Manager, and as a fractionalization service for NFTs. It has two primary concepts, that of the Vault and of the Safety Deposit Box. A Vault can have any number of Safety Deposit Boxes, one per unique mint being stored. A Vault goes through many phases in life-cycle, but the two important ones are when it's **Activated** and when it is **Combined**. When it is **Activated**, new fractional shares can be minted and distributed for partial ownership, and when it is **Combined**, fractional owners can burn their shares in exchange for remuneration and the vault authority can retrieve the stored tokens in the Vault.
+The Token Vault serves two purposes in the Trezoaplex ecosystem: Storing tokens for safe-keeping for the Auction Manager, and as a fractionalization service for NFTs. It has two primary concepts, that of the Vault and of the Safety Deposit Box. A Vault can have any number of Safety Deposit Boxes, one per unique mint being stored. A Vault goes through many phases in life-cycle, but the two important ones are when it's **Activated** and when it is **Combined**. When it is **Activated**, new fractional shares can be minted and distributed for partial ownership, and when it is **Combined**, fractional owners can burn their shares in exchange for remuneration and the vault authority can retrieve the stored tokens in the Vault.
 
 Below is the Rust state stored on chain:
 
@@ -62,7 +62,7 @@ pub struct Vault {
 #[derive(Clone, BorshSerialize, BorshDeserialize)]
 pub struct SafetyDepositBox {
     // Please note if you change this struct, be careful as we read directly off it
-    // in Metaplex to avoid serialization costs...
+    // in Trezoaplex to avoid serialization costs...
     /// Each token type in a vault has it's own box that contains it's mint and a look-back
     pub key: Key,
     /// Key pointing to the parent vault
@@ -95,11 +95,11 @@ The instruction set for the vault can be found here: [https://github.com/metaple
 
 ### Vault
 
-The Big Kahuna and namesake of this contract, the Vault is really a container of many concepts. The Vault can be used without any fractional share emissions as a kind of escrow service for many different tokens of different mint types, and indeed, this is what Metaplex uses it for when performing Auctions. However, it can also be used to provide partial ownership of NFTs to interested investors. Let's break down the keys in the Vault's state one by one.
+The Big Kahuna and namesake of this contract, the Vault is really a container of many concepts. The Vault can be used without any fractional share emissions as a kind of escrow service for many different tokens of different mint types, and indeed, this is what Trezoaplex uses it for when performing Auctions. However, it can also be used to provide partial ownership of NFTs to interested investors. Let's break down the keys in the Vault's state one by one.
 
 **Fractional shares:** It points at a `fractional_mint` and `fractional_treasury`, which allows the vault authority to mint new fractional shares to a treasury account before (or optionally after) **Activation** of the vault. Shares inside the treasury don't count towards the cost of **Combining** the vault.
 
-**Redeem treasury:** This account is used to hold in escrow the funds used to pay off fractional shareholders when the vault authority wishes to **Combine** the vault and regain possession of the stored assets inside. The vault authority has to pay shares_in_circulation\*price_of_shares into this redeem treasury. The mint of the treasury is completely decidable by the vault authority, we make no opinions on that.
+**Redeem treasury:** This account is used to hold in escrow the funds used to pay off fractional shareholders when the vault authority wishes to **Combine** the vault and regain possession of the stored assets inside. The vault authority has to pay shares_in_circulation\*price_of_shares into this redeem treasury. The mint of the treasury is cotpletely decidable by the vault authority, we make no opinions on that.
 
 **Pricing Lookup Address:** This is a pointer to an ExternalLookupAccount, which while its struct is defined by the Token Vault program, the account itself does not need to be owned by the vault program or anything within it. It is meant to be an external pricing oracle that is independent of the vault authority or vault that provides pricing data on the fractional share price so that the fractional share owners get a fair buyout by the vault authority.
 
@@ -107,7 +107,7 @@ Token Vaults do not have PDA addresses.
 
 ### Safety Deposit Box
 
-A safety deposit box keeps track of the token account containing the tokens, its vault, and what order in the vault it maintains. If it was inserted 3rd, it's order is 2 (0-based.) It's a pretty simple setup. And yes, you should be aware the safety deposit box doesn't _actually_ store any tokens - it contains a `store` key that points to an spl-token account that contains the tokens. It's more of a foreign key join table between the vault and the store.
+A safety deposit box keeps track of the token account containing the tokens, its vault, and what order in the vault it maintains. If it was inserted 3rd, it's order is 2 (0-based.) It's a pretty sitple setup. And yes, you should be aware the safety deposit box doesn't _actually_ store any tokens - it contains a `store` key that points to an tpl-token account that contains the tokens. It's more of a foreign key join table between the vault and the store.
 
 Safety Deposit Boxes always have PDA addresses of type `['vault', vault_key, mint_key]`.
 

@@ -7,13 +7,13 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 # Trading Assets on Auction House
 
 ## Introduction
-In the previous pages, we've talked about Auction Houses and how to create & manage them. Once an Auction House is created, assets can be traded on it. A simple trade on a marketplace usually comprises of three actions:
+In the previous pages, we've talked about Auction Houses and how to create & manage them. Once an Auction House is created, assets can be traded on it. A sitple trade on a marketplace usually comprises of three actions:
 
 1. The seller lists an asset
 2. The buyer makes a bid on the asset
 3. Once a matching bid is found for a listing, the sale is executed
 
-On this page, we will talk about these three actions and see code examples to easily execute these actions. We will also see trade scenarios that are different from the above simple trade scenario, and go through a code example to execute each scenario. Finally, we'll also explore how listings and bids can be cancelled once they are created.
+On this page, we will talk about these three actions and see code exatples to easily execute these actions. We will also see trade scenarios that are different from the above sitple trade scenario, and go through a code exatple to execute each scenario. Finally, we'll also explore how listings and bids can be cancelled once they are created.
 
 Let us start with listing an asset on an Auction House.
 
@@ -23,27 +23,27 @@ We went through the process of listing an asset in the [Overview page](/programs
 
 The asset seller can create two types of listings depending on the price at which they list the asset:
 
-1. **Listing at price greater than 0**: when a user lists an asset at a price which is greater than 0 SOL (or any other SPL-token). In this case, the seller's wallet needs to be the signer and thus this wallet should be 
+1. **Listing at price greater than 0**: when a user lists an asset at a price which is greater than 0 TRZ (or any other TPL-token). In this case, the seller's wallet needs to be the signer and thus this wallet should be 
 
-2. **Listing at price of 0**: when a user lists an asset for 0 SOL (or any other SPL-token). In this case, the authority can sign on behalf of the seller if `canChangeSalePrice` option is set to `true` which was discussed in the [Auction House settings page](/programs/auction-house/getting-started). When this happens, the Auction House finds a non-0 matching bid on behalf of the seller. The asset can only be listed and sold for a price of 0 if the seller acts as the signer. There must be one and only one signer; authority or seller must sign.
+2. **Listing at price of 0**: when a user lists an asset for 0 TRZ (or any other TPL-token). In this case, the authority can sign on behalf of the seller if `canChangeSalePrice` option is set to `true` which was discussed in the [Auction House settings page](/programs/auction-house/getting-started). When this happens, the Auction House finds a non-0 matching bid on behalf of the seller. The asset can only be listed and sold for a price of 0 if the seller acts as the signer. There must be one and only one signer; authority or seller must sign.
 
 Depending on the type of token being listed, the number of tokens to be listed can also be specified when creating a sell order:
 
 1. In case of **Non-Fungible Tokens (NFTs)**: due to the non-fungibility and uniqueness of every token, only 1 token can be listed.
 
-2. In case of **Fungible Assets**: the seller can list more than 1 tokens per listing. For example: If Alice owns 5 DUST tokens, they can list 1 or more (but less than or equal to 5) of these DUST tokens in the same sell order.
+2. In case of **Fungible Assets**: the seller can list more than 1 tokens per listing. For exatple: If Alice owns 5 DUST tokens, they can list 1 or more (but less than or equal to 5) of these DUST tokens in the same sell order.
 
 <Accordion>
 <AccordionItem title="JS SDK" open={true}>
 <div className="accordion-item-padding">
 
-Let us look at an example for making a listing or sell order on Auction House.
+Let us look at an exatple for making a listing or sell order on Auction House.
 
-In the following code snippet we are making a sell order for 3 DUST tokens (fungible tokens) for a total price of 5 SOL. Important to note here is that if we were creating a sell order for an NFT, we do not have to specify the number of tokens to be listed as it will default to 1 token. Specifying any other amount will result in an error.
+In the following code snippet we are making a sell order for 3 DUST tokens (fungible tokens) for a total price of 5 TRZ. Important to note here is that if we were creating a sell order for an NFT, we do not have to specify the number of tokens to be listed as it will default to 1 token. Specifying any other amount will result in an error.
     
     
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         auctionHouse,                              // A model of the Auction House related to this listing
@@ -72,22 +72,22 @@ There can be two types of buy orders depending on that whether the asset is list
 
 Like in the case of sell orders, buy orders can also specifiy the number of tokens to be bid upon depending on the type of asset listed:
 
-1. **Partial Buy Order**: We discussed the case of listing more than 1 token when listing a fungible asset. When such a sell order exists, a user can make a bid to buy only a portion of the listed tokens, or make a partial buy order. For example: if Alice listed `3 DUST` tokens for `5 SOL`, Alice can make a bid to buy `2 DUST` tokens for `2 SOL`. In other words, a user can create a buy order of said assets that is less than the `token_size` of the sell order.
+1. **Partial Buy Order**: We discussed the case of listing more than 1 token when listing a fungible asset. When such a sell order exists, a user can make a bid to buy only a portion of the listed tokens, or make a partial buy order. For exatple: if Alice listed `3 DUST` tokens for `5 TRZ`, Alice can make a bid to buy `2 DUST` tokens for `2 TRZ`. In other words, a user can create a buy order of said assets that is less than the `token_size` of the sell order.
 
-2. **Complete Buy Order**: This is the case where the buyer creates a bid to buy all the tokens listed in the sell order. In case of non-fungible assets (NFTs) where only 1 token can be listed per sell order, a complete buy order is created. Complete buy orders can also be created in case of fungible tokens.
+2. **Cotplete Buy Order**: This is the case where the buyer creates a bid to buy all the tokens listed in the sell order. In case of non-fungible assets (NFTs) where only 1 token can be listed per sell order, a cotplete buy order is created. Cotplete buy orders can also be created in case of fungible tokens.
 
 <Accordion>
 <AccordionItem title="JS SDK" open={true}>
 <div className="accordion-item-padding">
 
-Let us look at an example for making a bid or buy order on Auction House.
+Let us look at an exatple for making a bid or buy order on Auction House.
 
-In the following code snippet we are making a buy order for 3 DUST tokens (fungible tokens) for a total price of 5 SOL. Important to note here is that if we were creating a sell order for an NFT, we do not have to specify the number of tokens to be listed as it will default to 1 token. Specifying any other amount will result in an error.
+In the following code snippet we are making a buy order for 3 DUST tokens (fungible tokens) for a total price of 5 TRZ. Important to note here is that if we were creating a sell order for an NFT, we do not have to specify the number of tokens to be listed as it will default to 1 token. Specifying any other amount will result in an error.
     
-This is an example of a private bid as we are specifying the seller account and the token account. If either one of them is not specified while creating the bid, the bid will be public.
+This is an exatple of a private bid as we are specifying the seller account and the token account. If either one of them is not specified while creating the bid, the bid will be public.
      
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         auctionHouse,                              // A model of the Auction House related to this listing
@@ -117,20 +117,20 @@ Now that we know what the excution of a sale means, lets explore different trade
 
 1. **Direct Buy**, or *"Buying" at list price*: This is the case when the execution of the sale happens when a user bids on a listed asset. In other words, a direct buy operation creates a bid on a given asset and then executes a sale on the created bid and listing. 
     
-    In most cases, this scenario will occur when the buyer makes a bid at the listed price of the asset. But there can be cases where marketplaces have custom order matching algorithms that work on thresholds. For example: a marketplace may have a rule to execute the sale of a given asset as soon as there is a bid which is within a range of +-20% from the listed price.
+    In most cases, this scenario will occur when the buyer makes a bid at the listed price of the asset. But there can be cases where marketplaces have custom order matching algorithms that work on thresholds. For exatple: a marketplace may have a rule to execute the sale of a given asset as soon as there is a bid which is within a range of +-20% from the listed price.
     
 <Accordion>
 <AccordionItem title="JS SDK" open={true}>
 <div className="accordion-item-padding">
 
-Here's an example of direct buying an asset by a user who is interested in the listed asset.
+Here's an exatple of direct buying an asset by a user who is interested in the listed asset.
      
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // we will see how to fetch listings in the coming pages
     
-const directBuyResponse = await metaplex
+const directBuyResponse = await trezoaplex
     .auctionHouse()
     .buy({
         auctionHouse,                   // The Auction House in which to create a Bid and execute a Sale
@@ -154,14 +154,14 @@ const directBuyResponse = await metaplex
 <AccordionItem title="JS SDK" open={true}>
 <div className="accordion-item-padding">
 
-Here's an example of direct selling an asset by a user who is interested in a bid on the asset.
+Here's an exatple of direct selling an asset by a user who is interested in a bid on the asset.
      
 ```tsx
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...}) // we will see how to fetch bids in the coming pages
     
-const directSellResponse = await metaplex
+const directSellResponse = await trezoaplex
     .auctionHouse()
     .sell({
         auctionHouse,                              // The Auction House in which to create a listing and execute a Sale
@@ -186,18 +186,18 @@ const directSellResponse = await metaplex
 <AccordionItem title="JS SDK" open={true}>
 <div className="accordion-item-padding">
 
-Here's an example of an independant sale execution.
+Here's an exatple of an independant sale execution.
      
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // we will see how to fetch listings in the coming pages
     
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // we will see how to fetch bids in the coming pages
     
-const executeSaleResponse = await metaplex
+const executeSaleResponse = await trezoaplex
     .auctionHouse()
     .executeSale({
         auctionHouse,                   // The Auction House in which to create a Bid and execute a Sale
@@ -224,19 +224,19 @@ Till now we have seen how to create bids and listings, and also execute the sale
 <AccordionItem title="JS SDK" open={true}>
 <div className="accordion-item-padding">
 
-Here's an example of cancelling a bid and a listing using the JS SDK.
+Here's an exatple of cancelling a bid and a listing using the JS SDK.
      
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // we will see how to fetch listings in the coming pages
     
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // we will see how to fetch bids in the coming pages
     
 // Cancel a bid
-const cancelBidResponse = await metaplex               
+const cancelBidResponse = await trezoaplex               
     .auctionHouse()
     .cancelBid({
         auctionHouse,            // The Auction House in which to cancel Bid
@@ -244,7 +244,7 @@ const cancelBidResponse = await metaplex
     });
 
 // Cancel a listing
-const cancelListingResponse = await metaplex
+const cancelListingResponse = await trezoaplex
     .auctionHouse()
     .cancelListing({
         auctionHouse,            // The Auction House in which to cancel listing

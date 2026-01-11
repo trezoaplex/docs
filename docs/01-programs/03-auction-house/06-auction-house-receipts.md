@@ -20,7 +20,7 @@ To generate these receipts, the receipt printing function should be called immed
 
 Additionally, the `CancelListingReceipt `and `CancelBidReceipt` instructions should be called in the case of canceled listings and bids. Calling these two instructions will fill the `canceled_at` fields of the `ListingReceipt` and `BidReceipt` accounts.
 
-> While the receipts can be retrieved using the standard getProgramAccounts data flow, the official recommendation is to use Solana's AccountsDB plug-in to index and track the generated receipts.
+> While the receipts can be retrieved using the standard getProgramAccounts data flow, the official recommendation is to use Trezoa's AccountsDB plug-in to index and track the generated receipts.
 
 <Accordion>
 <AccordionItem title="JS SDK" open={true}>
@@ -32,7 +32,7 @@ There are two fields that can be introduced to each function above to print the 
 
 2. `bookkeeper`: The address of the bookkeeper wallet responsible for the receipt. In other words, the bookeeper is the wallet that paid for the receipt. It's only responsibility at this time is tracking the payer of the receipt so that in the future if the account is allowed to be closed the program knows who should be refunded for the rent. This field defaults to `metaplex.identity()`.
 
-Here's an example of printing receipts for bid, list and execute sale instructions.
+Here's an exatple of printing receipts for bid, list and execute sale instructions.
      
 ```tsx
 // printing the ListReceipt

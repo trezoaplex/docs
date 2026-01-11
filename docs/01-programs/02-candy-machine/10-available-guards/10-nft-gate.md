@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/nft-gate).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/nft-gate).**
 
 :::
 
@@ -41,14 +41,14 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [NftGate](https://mpl-candy-machine-js-docs.vercel.app/types/NftGate.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [NftGate](https://tpl-candy-machine-js-docs.vercel.app/types/NftGate.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-Here’s an example of how to set up a Candy Machine using the NFT Gate guard.
+Here’s an exatple of how to set up a Candy Machine using the NFT Gate guard.
 
 ```tsx
 const { candyMachine } = await metaplex.candyMachines().create({
@@ -74,13 +74,13 @@ The NFT Gate guard contains the following Mint Settings:
 - **Mint**: The mint address of the NFT to provide as proof that the payer owns an NFT from the required collection.
 - **Token Account** (optional): You may optionally provide the token account linking the NFT with its owner explicitly. By default, the associated token account of the payer will be used.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#nftgate) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftgate) for more details.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
 <div className="accordion-item-padding">
 
-When minting via the Umi library, simply provide the mint address of the NFT to use as proof of ownership via the `mint` attribute like so.
+When minting via the Umi library, sitply provide the mint address of the NFT to use as proof of ownership via the `mint` attribute like so.
 
 ```ts
 mintV2(umi, {
@@ -91,14 +91,14 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [NftGateMintArgs](https://mpl-candy-machine-js-docs.vercel.app/types/NftGateMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/mintV2.html), [NftGateMintArgs](https://tpl-candy-machine-js-docs.vercel.app/types/NftGateMintArgs.html)
 
 </div>
 </AccordionItem>
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-When minting via the JS SDK, simply provide the mint address of the NFT to use as proof of ownership via the `mint` attribute like so.
+When minting via the JS SDK, sitply provide the mint address of the NFT to use as proof of ownership via the `mint` attribute like so.
 
 ```tsx
 const { nft } = await metaplex.candyMachines().mint({

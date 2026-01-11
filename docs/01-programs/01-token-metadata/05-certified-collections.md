@@ -1,12 +1,12 @@
 ---
-description: "All about the on-chain Metaplex Certified Collections spec."
+description: "All about the on-chain Trezoaplex Certified Collections spec."
 ---
 
 # Certified Collections
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/token-metadata/collections).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/token-metadata/collections).**
 
 :::
 
@@ -43,7 +43,7 @@ Collection NFTs and Regular NFTs are **linked together using a "Belong To" relat
 
 As such, the `Collection` field contains two nested fields:
 
-- `Key`: This field points to the Collection NFT the NFT belongs to. More precisely, it points to **the public key of the Mint Account** of the Collection NFT. This Mint Account must be owned by the SPL Token program.
+- `Key`: This field points to the Collection NFT the NFT belongs to. More precisely, it points to **the public key of the Mint Account** of the Collection NFT. This Mint Account must be owned by the TPL Token program.
 - `Verified`: This boolean is very important as it is used to verify that the NFT is truly part of the collection it points to. More on that below.
 
 ### Differentiating Regular NFTs from Collection NFTs.
@@ -119,13 +119,13 @@ The following instructions enable us to approve and reject a Collection Authorit
 - [Approve a new Collection Authority](./instructions#approve-a-new-collection-authority)
 - [Revoke an existing Collection Authority](./instructions#revoke-an-existing-collection-authority)
 
-## Set and verify a collection using collections.metaplex.com
+## Set and verify a collection using collections.trezoaplex.com
 
-Metaplex provides a helpful [web tool](https://collections.metaplex.com/) that allows us to create Collection NFTs and add verified NFTs to them.
+Trezoaplex provides a helpful [web tool](https://collections.trezoaplex.com/) that allows us to create Collection NFTs and add verified NFTs to them.
 
 You may use the following step to get started with that tool:
 
-1. Visit [collections.metaplex.com](https://collections.metaplex.com/)
+1. Visit [collections.trezoaplex.com](https://collections.trezoaplex.com/)
 2. Connect your wallet, but first, verify this wallet is the Update Authority.
 3. Select the cluster you want to work on — e.g. devnet, mainnet, etc.
 4. Click on "**Create a Collection**".
@@ -135,7 +135,7 @@ You may use the following step to get started with that tool:
    2. **First verified creator**: Insert the public key of the first creator defined in your NFTs. This can help with Candy Machines as the first creator address is derived from their public key.
    3. **CSV file**: Upload a CSV file that contains the list of mint addresses. The CSV file should contain all the public keys, separated by commas with no spaces.
 7. Click "**Create Collection**" and two transaction approvals will be required.
-   1. The first transaction approval will allow Metaplex to be the delegate to make the migration.
+   1. The first transaction approval will allow Trezoaplex to be the delegate to make the migration.
    2. The second transaction will create the parent Collection NFT.
 8. After the parent Collection NFT is created, **the migration will start** in the background. You may close the tab and come back to it later with the same wallet to see the status.
 
@@ -143,7 +143,7 @@ You may use the following step to get started with that tool:
 
 For a smoother experience, please consider the following points when using this tool:
 
-- Always check Solana's network before you start up a migration. You can check here https://solscan.io.
+- Always check Trezoa's network before you start up a migration. You can check here https://solscan.io.
 - If a "Retry" button appears it could be due to network congestion, so click retry and monitor the network.
 - If a "Fail to Migrate Collection" appears, it is likely because a wrong Update Authority was provided.
 
@@ -151,7 +151,7 @@ For all other issues regarding this tool, please visit our discord for further s
 
 :::
 
-Note that the Metaplex team has recorded a video tutorial on how Verified Collections work and how to use the web tool mentioned above. You can [watch it here](https://drive.google.com/file/d/1VU4xL_yF6LCe0UogVn4As5PMAzUV__8C/view?usp=sharing):
+Note that the Trezoaplex team has recorded a video tutorial on how Verified Collections work and how to use the web tool mentioned above. You can [watch it here](https://drive.google.com/file/d/1VU4xL_yF6LCe0UogVn4As5PMAzUV__8C/view?usp=sharing):
 
 <div style={{textAlign:'center'}}>
 

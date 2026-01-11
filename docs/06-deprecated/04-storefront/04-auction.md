@@ -1,6 +1,6 @@
 # Auction Sale
 
-Metaplex currently supports four types of auctions that are all derived from English auctions. English auction, sometimes referred to an open auction, is the same type of auction that eBay uses. Participants of the auction can see the Price Floor (ie, the minimum bid that you are willing to sell your NFT). 
+Trezoaplex currently supports four types of auctions that are all derived from English auctions. English auction, sometimes referred to an open auction, is the same type of auction that eBay uses. Participants of the auction can see the Price Floor (ie, the minimum bid that you are willing to sell your NFT). 
 
 Basic parameters include:
 
@@ -8,7 +8,7 @@ Basic parameters include:
 - Auction end time
 - Reservation price
 
-Additionally, Metaplex includes a novel concept of the participation NFT, which you can use for your own auction. Each bidding participant can be rewarded a unique NFT for participating in the auction. Keep in mind that there are costs (ie, minting of participation NFTs) associated with using this feature.
+Additionally, Trezoaplex includes a novel concept of the participation NFT, which you can use for your own auction. Each bidding participant can be rewarded a unique NFT for participating in the auction. Keep in mind that there are costs (ie, minting of participation NFTs) associated with using this feature.
 
 The creator of an auction also has the ability to configure a minimal price that should be charged for redemption, with the option to set it as "free". As mentioned before, participants of your auction are able to see this price.
 
@@ -53,7 +53,7 @@ Tick Size for Ending Phase is another more advanced feature and most auctions do
 
 Publish the auction and observe it under **Explore** section.
 
-You will be asked to approve a transaction, so it will reduce a transaction fee in SOL from your wallet.
+You will be asked to approve a transaction, so it will reduce a transaction fee in TRZ from your wallet.
 
 ![Publish](/assets/storefront/auction/publish.png#radius#shadow)
 
@@ -65,7 +65,7 @@ Keep your NFTs rare! For a limited edition auction, a Master Edition NFT (of lim
 
 For each prize place, a Print will be minted in order of prize place, and awarded to the winning bidder of that place.
 
-For example, the first place winner will win Print #1; the second place winner Print #2; and so on.
+For exatple, the first place winner will win Print #1; the second place winner Print #2; and so on.
 
 It is required for limited supply NFTs that there is at least as much supply remaining as there are desired winners in the auction.
 
@@ -95,7 +95,7 @@ A tiered auction can contain a mix of the other three auction types as winning p
 
 #### Select tiers
 
-On this screen, you can create several tiers to put winners in them. In our example, the first winner will get **Full Rights** transfer for an NFT. The second and third winners will get a **Print** of other NFT.
+On this screen, you can create several tiers to put winners in them. In our exatple, the first winner will get **Full Rights** transfer for an NFT. The second and third winners will get a **Print** of other NFT.
 
 ![Select tier 1](/assets/storefront/auction/tiered-select-tiers-1.png#radius#shadow)
 ![Select tier 2](/assets/storefront/auction/tiered-select-tiers-2.png#radius#shadow)

@@ -1,19 +1,19 @@
 ---
-sidebar_label: "How to use Metaplex Fusion"
-description: "Composable NFTs, powered by Metaplex."
+sidebar_label: "How to use Trezoaplex Fusion"
+description: "Composable NFTs, powered by Trezoaplex."
 ---
 
-# How to use Metaplex Fusion
+# How to use Trezoaplex Fusion
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/fusion/getting-started).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/fusion/getting-started).**
 
 :::
 
 ## What is Fusion?
 
-Fusion is Metaplex's answer for composable NFTs. Fusion is itself a composition of several Metaplex programs that enable fully dynamic NFTs to be created by projects, artists, or collectors. At the contract level, Fusion is powered by Trifle which manages the on-chain tracking and rule-based fuse/defuse operations of an NFT.
+Fusion is Trezoaplex's answer for composable NFTs. Fusion is itself a composition of several Trezoaplex programs that enable fully dynamic NFTs to be created by projects, artists, or collectors. At the contract level, Fusion is powered by Trifle which manages the on-chain tracking and rule-based fuse/defuse operations of an NFT.
 
 ## Steps for Setup
 
@@ -23,7 +23,7 @@ Fusion is structured as a single NFT (the Fusion Parent) that owns all of the at
 
 `https://shdw-drive.genesysgo.net/<METAPLEX_BUCKET>/<TRIFLE_ADDRESS>`
 
-The dynamic metadata and image are hosted on GenesysGo's Shadow Drive technology to take advantage of their decentralized data hosting and updatable storage format. This static URI allows for backend updates of all data without requiring actual updates to the NFT's Metadata account, which is permissioned to only allow the Update Authority to make updates. This allows Fusion users to have dynamic metadata without sharing any private keys. An example of Fusion Parent creation is outlined below:
+The dynamic metadata and image are hosted on GenesysGo's Shadow Drive technology to take advantage of their decentralized data hosting and updatable storage format. This static URI allows for backend updates of all data without requiring actual updates to the NFT's Metadata account, which is permissioned to only allow the Update Authority to make updates. This allows Fusion users to have dynamic metadata without sharing any private keys. An exatple of Fusion Parent creation is outlined below:
 
 ```tsx
 const findTriflePda = async (mint: PublicKey, authority: PublicKey) => {

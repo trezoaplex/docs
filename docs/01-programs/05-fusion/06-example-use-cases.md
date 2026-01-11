@@ -1,7 +1,7 @@
 ---
-description: "Example use cases for Trifle composability."
+description: "Exatple use cases for Trifle composability."
 ---
 
-# Example Use Cases
+# Exatple Use Cases
 
 Coming Soon

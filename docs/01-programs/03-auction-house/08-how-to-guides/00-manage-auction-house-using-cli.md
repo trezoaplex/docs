@@ -15,7 +15,7 @@ description: "How to manage Auction House using CLI"
 In order to get started with the Auction House CLI please follow these steps.
 
 ```
-git clone https://github.com/metaplex-foundation/metaplex-program-library.git
+git clone https://github.com/trezoaplex-foundation/trezoaplex-program-library.git
 cd auction-house/cli
 ```
 Note: By default you will be using the latest code on the tip of the `main` branch.
@@ -28,8 +28,8 @@ cd src
 
 Once you have cloned the repo and installed packages, make sure you have a local `Keypair` setup. If you need help with that see these guides.
 
-- https://docs.solana.com/cli/install-solana-cli-tools
-- https://docs.solana.com/wallet-guide/file-system-wallet
+- https://docs.trezoa.com/cli/install-trezoa-cli-tools
+- https://docs.trezoa.com/wallet-guide/file-system-wallet
 
 ## Running Commands
 
@@ -79,7 +79,7 @@ Find your current Keypair, lets say it lives at `~/mywallet.key` or on Windows `
 ts-node auction-house-cli.ts create_auction_house --keypair ~/mywallet.key -e devnet -sfbp 1000 -ccsp false -rso false
 ```
 
-In this case we don't need to require sign-off because we want to make a fully decentralized auction house. Since we did not specify `-tm, --treasury-mint <string>` The currency for payment will be SOL.
+In this case we don't need to require sign-off because we want to make a fully decentralized auction house. Since we did not specify `-tm, --treasury-mint <string>` The currency for payment will be TRZ.
 Also, the options below will default to being set as the public key of `~/mywallet.key`
 
 ```
@@ -93,11 +93,11 @@ If all goes well you will see
 wallet public key: Gsv13oph2i6nkJvNkVfuzkcbHWchz6viUtEg2vsxQMtM
 No treasury withdrawal dest detected, using keypair
 No fee withdrawal dest detected, using keypair
-No treasury mint detected, using SOL.
+No treasury mint detected, using TRZ.
 Created auction house HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS <--- Your auction house key will be different
 ```
 
-Save this key `HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS` since it is the public key of the solana account that holds your Auction House. In all subsequent commands you will pass this key with the `-ah` option.
+Save this key `HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS` since it is the public key of the trezoa account that holds your Auction House. In all subsequent commands you will pass this key with the `-ah` option.
 
 ## Show
 
@@ -118,7 +118,7 @@ ts-node auction-house-cli.ts show -k ~/mywallet.key -ah HsKwc8dQtm8KLxshw67dwsNe
 The output will differ but similar to the following.
 
 ```
-No treasury mint detected, using SOL.
+No treasury mint detected, using TRZ.
 -----
 Auction House: HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS
 Mint: So11111111111111111111111111111111111111112
@@ -141,18 +141,18 @@ AH Treasury Bump: 254
 ### Fee Account
 
 In the above Show command you see a Fee Payer account.
-This account can be used to pay the fees on chain for sales execution, transfers and account creation. For this exercise we will teach you how to fund that account by airdropping some SOL on devnet. Your Auction House fee account is used only when the Auction House authority is signing the transaction. This is usually only in the case of `Requires Sign Off`
+This account can be used to pay the fees on chain for sales execution, transfers and account creation. For this exercise we will teach you how to fund that account by airdropping some TRZ on devnet. Your Auction House fee account is used only when the Auction House authority is signing the transaction. This is usually only in the case of `Requires Sign Off`
 
 ```
-$ solana airdrop 2 AcWpR41NPMq73FZUspCiXxoLrJnW7zytgHKY5xqtETkU
-Requesting airdrop of 2 SOL
+$ trezoa airdrop 2 AcWpR41NPMq73FZUspCiXxoLrJnW7zytgHKY5xqtETkU
+Requesting airdrop of 2 TRZ
 Signature: 4qYFoD8GN6TZLDjLsqyyt6mhjYEjwKF36LJCDLtL88nTD3y3bFzXmVFHP6Nczf5Dn4GnmBJYtbqV9tN2WbsYynpX
-2 SOL
+2 TRZ
 ```
 
 :::caution
 
-The `solana airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
+The `trezoa airdrop` command is sometimes unreliable. If the command doesn't work, you can use the airdrop tool at https://solfaucet.com.
 
 :::
 
@@ -166,7 +166,7 @@ See the command help with
 ts-node auction-house-cli.ts help sell
 ```
 
-Place an NFT for sale by its mint address with the auction house for 1 SOL.
+Place an NFT for sale by its mint address with the auction house for 1 TRZ.
 
 ```
 ts-node auction-house-cli.ts sell \
@@ -196,11 +196,11 @@ See the command help with
 ts-node auction-house-cli.ts help sell
 ```
 
-In a production scenario where the keypair for the auction house is stored on a sever managed by the organization hosting the auction house the transaction should be partially signed by the seller from the client then passed to the server for signing by the auction house before submitting to Solana.
+In a production scenario where the keypair for the auction house is stored on a sever managed by the organization hosting the auction house the transaction should be partially signed by the seller from the client then passed to the server for signing by the auction house before submitting to Trezoa.
 
 ## Buy
 
-Place an offer on an NFT by its mint address at some price in SOL when using native SOL as the mint.
+Place an offer on an NFT by its mint address at some price in TRZ when using native TRZ as the mint.
 
 See the command help with
 
@@ -208,7 +208,7 @@ See the command help with
 ts-node auction-house-cli.ts help buy
 ```
 
-The buy command is an offer on the NFT and will not result in a sale until the `execute_sale` action is triggered. This command offers 2 SOL for the NFT.
+The buy command is an offer on the NFT and will not result in a sale until the `execute_sale` action is triggered. This command offers 2 TRZ for the NFT.
 
 ```
 ts-node auction-house-cli.ts buy \

@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/settings).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/settings).**
 
 :::
 
@@ -18,7 +18,7 @@ On this page, we’re going to dig into all the settings available on a Candy Ma
 
 ## The authority
 
-One of the most important pieces of information when creating accounts on Solana is the wallet that is allowed to manage them, known as the **Authority**. Thus, when creating a new Candy Machine, you will need to provide the address of the authority that will, later on, be able to update it, insert items to it, delete it, etc.
+One of the most important pieces of information when creating accounts on Trezoa is the wallet that is allowed to manage them, known as the **Authority**. Thus, when creating a new Candy Machine, you will need to provide the address of the authority that will, later on, be able to update it, insert items to it, delete it, etc.
 
 There is an additional authority specifically for the minting process called the **Mint Authority**. When a Candy Machine is created without a Candy Guard, this authority is the only wallet that is allowed to mint from the Candy Machine. No one else can mint. However, in practice, this mint authority is set to the address of a Candy Guard which controls the minting process based on some preconfigured sets of rules known as **guards**.
 
@@ -31,7 +31,7 @@ It is important to note that, when using our SDKs, Candy Machines will always be
 When creating a new Candy Machine, the authority will default to the Umi identity. You may explicitly set this authority by providing a valid signer to the `authority` property.
 
 ```tsx
-import { generateSigner } from "@metaplex-foundation/umi";
+import { generateSigner } from "@trezoaplex-foundation/umi";
 
 const myCustomAuthority = generateSigner(umi);
 const candyMachineSettings = {
@@ -47,7 +47,7 @@ const candyMachineSettings = {
 When using the JS SDK, the authority of a Candy Machine will always default to the current identity. You may explicitly set this authority by providing a valid signer to the `authority` property.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const myCustomAuthority = Keypair.generate();
 const candyMachineSettings = {
@@ -88,8 +88,8 @@ From the attributes listed above, only the `sellerFeeBasisPoints`, `creators` an
 You may explicitly provide any of these attributes like so.
 
 ```tsx
-import { percentAmount, generateSigner, some } from "@metaplex-foundation/umi";
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { percentAmount, generateSigner, some } from "@trezoaplex-foundation/umi";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 const creatorA = generateSigner(umi).publicKey;
 const creatorB = generateSigner(umi).publicKey;
@@ -129,8 +129,8 @@ When creating a Candy Machine, only the `sellerFeeBasisPoints` attribute is requ
 You may explicitly provide any of these attributes like so.
 
 ```tsx
-import { toBigNumber } from "@metaplex-foundation/js";
-import { Keypair } from "@solana/web3.js";
+import { toBigNumber } from "@trezoaplex-foundation/js";
+import { Keypair } from "@trezoa/web3.js";
 
 const creatorA = Keypair.generate();
 const creatorB = Keypair.generate();
@@ -150,9 +150,9 @@ const candyMachineSettings = {
 </AccordionItem>
 </Accordion>
 
-## Metaplex Certified Collections
+## Trezoaplex Certified Collections
 
-Each Candy Machine must be associated with a special NFT known as a [Metaplex Certified Collection (MCC)](/programs/token-metadata/certified-collections). This **Collection NFT** enables minted NFTs to be grouped together
+Each Candy Machine must be associated with a special NFT known as a [Trezoaplex Certified Collection (MCC)](/programs/token-metadata/certified-collections). This **Collection NFT** enables minted NFTs to be grouped together
 and for that information to be verified on-chain.
 
 To ensure no one else can use your Collection NFT on their Candy Machine, the **Collection's Update Authority** is required to sign any transaction that changes the Collection on a Candy Machine. As a result, the Candy Machine can safely verify the Collection of all minted NFTs automatically.
@@ -166,11 +166,11 @@ When creating a new candy machine or when updating its collection NFT, you will 
 - `collectionMint`: The address of the mint account of the Collection NFT.
 - `collectionUpdateAuthority`: The update authority of the Collection NFT as a signer.
 
-Here’s an example.
+Here’s an exatple.
 
 ```tsx
-import { generateSigner, percentAmount } from "@metaplex-foundation/umi";
-import { createNft } from "@metaplex-foundation/mpl-token-metadata";
+import { generateSigner, percentAmount } from "@trezoaplex-foundation/umi";
+import { createNft } from "@trezoaplex-foundation/tpl-token-metadata";
 
 // Create the Collection NFT.
 const collectionUpdateAuthority = generateSigner(umi);
@@ -179,7 +179,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: collectionUpdateAuthority,
   name: "My Collection NFT",
-  uri: "https://example.com/path/to/some/json/metadata.json",
+  uri: "https://exatple.com/path/to/some/json/metadata.json",
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
 }).sendAndConfirm(umi);
@@ -201,16 +201,16 @@ When creating a new Candy Machine or updating the collection of a Candy Machine,
 - `address`: The address of the mint account of the Collection NFT.
 - `updateAuthority`: The update authority of the Collection NFT as a signer.
 
-Here’s an example.
+Here’s an exatple.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 // Create the Collection NFT.
 const collectionAuthority = Keypair.generate();
 const { nft: collectionNft } = await metaplex.nfts().create({
   name: "My Collection NFT",
-  uri: "https://example.com/path/to/some/json/metadata.json",
+  uri: "https://exatple.com/path/to/some/json/metadata.json",
   sellerFeeBasisPoints: 0,
   isCollection: true,
   updateAuthority: collectionAuthority,
@@ -253,7 +253,7 @@ const candyMachineSettings = {
 When creating a new Candy Machine, the `itemsAvailable` attribute is required and must be passed like so.
 
 ```tsx
-import { toBigNumber } from "@metaplex-foundation/js";
+import { toBigNumber } from "@trezoaplex-foundation/js";
 
 const candyMachineSettings = {
   itemsAvailable: toBigNumber(500),
@@ -283,13 +283,13 @@ The **Config Line Settings** attribute allows us to describe the items that are 
 - **URI Length**: The maximum length for the URI of each inserted item excluding the URI prefix.
 - **Is Sequential**: Indicates whether to mint NFTs sequentially — `true` — or in random order — `false`. We recommend setting this to `false` to prevent buyers from predicting which NFT will be minted next. Note that our SDKs will default to using Config Line Settings with Is Sequential set to `false` when creating new Candy Machines.
 
-To understand these **Name** and **URI** properties a bit better, let’s go through an example. Say you want to create a Candy Machine with the following characteristics:
+To understand these **Name** and **URI** properties a bit better, let’s go through an exatple. Say you want to create a Candy Machine with the following characteristics:
 
 - It contains `1000` items.
 - The name of each item is “My NFT Project #X” where X is the item’s index starting from 1.
 - Each item’s JSON metadata has been uploaded to Arweave so their URIs start with “https://arweave.net/” and finish with a unique identifier with a maximum length of 43 characters.
 
-In this example, without prefixes, we would end up with:
+In this exatple, without prefixes, we would end up with:
 
 - Name Length = 20. 16 characters for “My NFT Project #” and 4 characters for the highest number which is “1000”.
 - URI Length = 63. 20 characters for “https://arweave.net/” and 43 characters for the unique identifier.
@@ -308,7 +308,7 @@ But that’s not it! You may use **two special variables** within your name or U
 - `$ID$`: This will be replaced by the index of the item starting at 0.
 - `$ID+1$`: This will be replaced by the index of the item starting at 1.
 
-In our above example, we could leverage the `$ID+1$` variable for the name prefix so we wouldn’t need to insert it on every item. We end up with the following Config Line Settings:
+In our above exatple, we could leverage the `$ID+1$` variable for the name prefix so we wouldn’t need to insert it on every item. We end up with the following Config Line Settings:
 
 - Name Prefix = “My NFT Project #$ID+1$”
 - Name Length = 0
@@ -323,10 +323,10 @@ That’s right, **our name length is now zero** and we’ve reduced the characte
 
 When using Umi, you can use the `some` and `none` helper functions to tell the library whether to use Config Line Settings or Hidden Settings via the `configLineSettings` and `hiddenSettings` attributes respectively. Only one of these settings must be used, thus, one of them must be configured and the other one must be set to `none()`.
 
-Here’s a code snippet showing how you can set up the above example using the Umi library.
+Here’s a code snippet showing how you can set up the above exatple using the Umi library.
 
 ```tsx
-import { some, none } from "@metaplex-foundation/umi";
+import { some, none } from "@trezoaplex-foundation/umi";
 
 const candyMachineSettings = {
   hiddenSettings: none(),
@@ -350,7 +350,7 @@ When using the JS SDK, both **Config Line Settings** and **Hidden Settings** liv
 - When `type` is equal to `"configLines"`, Config Line Settings are used.
 - When `type` is equal to `"hidden"`, Hidden Settings are used.
 
-Here’s a code snippet showing how you can set up the above example using the SDK.
+Here’s a code snippet showing how you can set up the above exatple using the SDK.
 
 ```tsx
 const candyMachineSettings = {
@@ -371,7 +371,7 @@ const candyMachineSettings = {
 
 ### Hidden Settings
 
-Another way of preparing items is by using **Hidden Settings**. This is a completely different approach than Config Line Settings as, using Hidden Settings, you do not need to insert any items to the Candy Machine as every single minted NFT will share the same name and the same URI. You might be wondering: why would someone want to do that? The reason for that is to create a **hide-and-reveal NFT drop** that reveals all NFTs after they have been minted. So how does that work?
+Another way of preparing items is by using **Hidden Settings**. This is a cotpletely different approach than Config Line Settings as, using Hidden Settings, you do not need to insert any items to the Candy Machine as every single minted NFT will share the same name and the same URI. You might be wondering: why would someone want to do that? The reason for that is to create a **hide-and-reveal NFT drop** that reveals all NFTs after they have been minted. So how does that work?
 
 - First, the creator configures the name and the URI of every minted NFTs using the Hidden Settings. The URI usually points to a “teaser” JSON metadata that makes it clear that a reveal is about to happen.
 - Then, buyers mint all these NFTs with the same URI and therefore the same “teaser” JSON metadata.
@@ -398,16 +398,16 @@ Also note that, since we are not inserting any item to the Candy Machine, Hidden
 
 When using Umi, you can use the `some` and `none` helper functions to tell the library whether to use Config Line Settings or Hidden Settings via the `configLineSettings` and `hiddenSettings` attributes respectively. Only one of these settings must be used, thus, one of them must be configured and the other one must be set to `none()`.
 
-Here’s a code snippet showing how you can set up the above example using the Umi library.
+Here’s a code snippet showing how you can set up the above exatple using the Umi library.
 
 ```tsx
-import { some, none } from "@metaplex-foundation/umi";
+import { some, none } from "@trezoaplex-foundation/umi";
 
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
     name: "My NFT Project #$ID+1$",
-    uri: "https://example.com/path/to/teaser.json",
+    uri: "https://exatple.com/path/to/teaser.json",
     hash: hashOfTheFileThatMapsUris,
   }),
 };
@@ -430,7 +430,7 @@ const candyMachineSettings = {
   itemSettings: {
     type: "hidden",
     name: "My NFT Project #$ID+1$",
-    uri: "https://example.com/path/to/teaser.json",
+    uri: "https://exatple.com/path/to/teaser.json",
     hash: hashOfTheFileThatMapsUris,
   },
 };

@@ -60,7 +60,7 @@ const DefaultActions = ({ vertical = false }: { vertical?: boolean }) => {
 };
 ```
 
-or edit `MetaplexMenu` component for mobile version of menu, located inside this rule:
+or edit `TrezoaplexMenu` component for mobile version of menu, located inside this rule:
 ```js
  if (width < 768) {
    '...component structure'
@@ -131,7 +131,7 @@ js/packages/web/src/components/AuctionCard/index.tsx
 ```
 
 This component has a props `style` where you can change global styles
-example:
+exatple:
 ```js
 <AuctionCard
     style={{

@@ -4,7 +4,7 @@ This section is a reference to all of the Sugar commands and a brief description
 
 ## bundlr
 
-When you use `bundlr` as your upload method, Sugar automatically funds your account on the Bundlr Network to cover the storage costs. Once the upload is completed, there could be leftover funds in your Bundlr account. You can verify your balance on the Bundlr Network with the following command:
+When you use `bundlr` as your upload method, Sugar automatically funds your account on the Bundlr Network to cover the storage costs. Once the upload is cotpleted, there could be leftover funds in your Bundlr account. You can verify your balance on the Bundlr Network with the following command:
 
 ```bash
 sugar bundlr balance
@@ -16,7 +16,7 @@ This will retrieve the balance for the current keypair. You can specify an alter
 sugar bundlr withdraw
 ```
 
-At the end of the withdrawal, the funds available on the Bundlr Network will be transferred to your Solana address.
+At the end of the withdrawal, the funds available on the Bundlr Network will be transferred to your Trezoa address.
 
 ## collection
 
@@ -54,8 +54,8 @@ ARGS:
 OPTIONS:
     -c, --config <CONFIG>          Path to the config file
     -h, --help                     Print help information
-    -k, --keypair <KEYPAIR>        Path to the keypair file [default: solana config or
-                                   "~/.config/solana/id.json"]
+    -k, --keypair <KEYPAIR>        Path to the keypair file [default: trezoa config or
+                                   "~/.config/trezoa/id.json"]
     -l, --log-level <LOG_LEVEL>    Log level: trace, debug, info, warn, error, off
     -r, --rpc-url <RPC_URL>        RPC Url
 ```
@@ -97,7 +97,7 @@ OPTIONS:
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -134,7 +134,7 @@ OPTIONS:
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -148,13 +148,13 @@ OPTIONS:
 
 ## deploy
 
-Once all assets are uploaded and the cache file is successfully created, you are ready to deploy your items to Solana:
+Once all assets are uploaded and the cache file is successfully created, you are ready to deploy your items to Trezoa:
 
 ```bash
 sugar deploy
 ```
 
-The `deploy` command will write the information of your cache file to the Candy Machine account on-chain. This effectively creates the Candy Machine and displays its on-chain ID &mdash; use this ID to query its information on-chain using an [explorer](https://explorer.solana.com/). You can specify the path for the configuration file with the `-c` option (default `config.json`) and the name of the cache file with the option `--cache` (default `cache.json`) in case you are not using the default names.
+The `deploy` command will write the information of your cache file to the Candy Machine account on-chain. This effectively creates the Candy Machine and displays its on-chain ID &mdash; use this ID to query its information on-chain using an [explorer](https://explorer.trezoa.com/). You can specify the path for the configuration file with the `-c` option (default `config.json`) and the name of the cache file with the option `--cache` (default `cache.json`) in case you are not using the default names.
 
 After a successful deployment, the Candy Machine is ready to be minted according to its `goLiveDate` and `whitelistMintSettings`.
 
@@ -264,7 +264,7 @@ where the `<CANDY MACHINE>` is the Candy Machine ID &mdash; the ID given by the 
 
 ## sign
 
-This command allows signing all NFTs with a creator's keypair, to verify that creator in the creators array in the NFT metadata. Each creator can only sign for themself and only one creator can sign at a time with this command. The creator's keypair can be passed in with the `--keypair` option, otherwise it defaults to using whatever keypair is specified in your Solana CLI config.
+This command allows signing all NFTs with a creator's keypair, to verify that creator in the creators array in the NFT metadata. Each creator can only sign for themself and only one creator can sign at a time with this command. The creator's keypair can be passed in with the `--keypair` option, otherwise it defaults to using whatever keypair is specified in your Trezoa CLI config.
 
 ```bash
 sugar sign
@@ -353,7 +353,7 @@ sugar upload <ASSETS DIR>
 
 There is also the option to specify the path for the configuration file with the `-c` option (default `config.json`) and the name of the cache file with the option `--cache` (default `cache.json`).
 
-The `upload` command can be resumed (re-run) at any point in case the upload is not completed successfully &mdash; only files that have not yet been uploaded are processed. It also automatically detects when the content of media/metadata files changes and re-uploads them, updating the cache file accordingly. In other words, if you need to change a file, you only need to copy the new (modified) file to your assets folder and re-run the `upload` command. There is no need to manually edit the cache file.
+The `upload` command can be resumed (re-run) at any point in case the upload is not cotpleted successfully &mdash; only files that have not yet been uploaded are processed. It also automatically detects when the content of media/metadata files changes and re-uploads them, updating the cache file accordingly. In other words, if you need to change a file, you only need to copy the new (modified) file to your assets folder and re-run the `upload` command. There is no need to manually edit the cache file.
 
 ## validate
 
@@ -391,7 +391,7 @@ to specify a different cache file path. If you deploy has been successfully, the
 
 ## withdraw
 
-When the mint from a Candy Machine is complete, it is possible to recover the funds used to pay rent for the data stored on-chain. To initiate the withdrawal:
+When the mint from a Candy Machine is cotplete, it is possible to recover the funds used to pay rent for the data stored on-chain. To initiate the withdrawal:
 
 ```bash
 sugar withdraw <CANDY MACHINE>

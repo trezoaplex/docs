@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/end-date).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/end-date).**
 
 :::
 
@@ -31,7 +31,7 @@ The End Date guard contains the following settings:
 Here’s how we can set up a Candy Machine using the End Date guard.
 
 ```ts
-import { dateTime } from "@metaplex-foundation/umi";
+import { dateTime } from "@trezoaplex-foundation/umi";
 
 create(umi, {
   // ...
@@ -41,7 +41,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [EndDate](https://mpl-candy-machine-js-docs.vercel.app/types/EndDate.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [EndDate](https://tpl-candy-machine-js-docs.vercel.app/types/EndDate.html)
 
 </div>
 </AccordionItem>
@@ -51,7 +51,7 @@ API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/
 Here’s how we can set up a Candy Machine using the End Date guard via the JS SDK.
 
 ```tsx
-import { toDateTime } from "@metaplex-foundation/js";
+import { toDateTime } from "@trezoaplex-foundation/js";
 
 const { candyMachine } = await metaplex.candyMachines().create({
   // ...

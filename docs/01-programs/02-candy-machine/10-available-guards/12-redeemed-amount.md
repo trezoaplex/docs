@@ -8,7 +8,7 @@ import { Accordion, AccordionItem } from '/src/accordion.jsx';
 
 :::info
 
-**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.metaplex.com/candy-machine/guards/redeemed-amount).**
+**A newer version of this page is available in the Developer Hub. [Click here to read it](https://developers.trezoaplex.com/candy-machine/guards/redeemed-amount).**
 
 :::
 
@@ -44,7 +44,7 @@ create(umi, {
 
 Notice that, even if the Candy Machine contains 500 items, only 300 of these items will be mintable because of this guard.
 
-Thus, this guard becomes more useful when using [Guard Groups](/programs/candy-machine/guard-groups). Here’s another example using two groups such that the first 300 NFTs can be minted for 1 SOL but the last 200 will need 2 SOL to mint.
+Thus, this guard becomes more useful when using [Guard Groups](/programs/candy-machine/guard-groups). Here’s another exatple using two groups such that the first 300 NFTs can be minted for 1 TRZ but the last 200 will need 2 TRZ to mint.
 
 ```ts
 create(umi, {
@@ -55,20 +55,20 @@ create(umi, {
       label: "early",
       guards: {
         redeemedAmount: some({ maximum: 300 }),
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
       },
     },
   ],
 });
 ```
 
-API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/create.html), [RedeemedAmount](https://mpl-candy-machine-js-docs.vercel.app/types/RedeemedAmountArgs.html)
+API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/create.html), [RedeemedAmount](https://tpl-candy-machine-js-docs.vercel.app/types/RedeemedAmountArgs.html)
 
 </div>
 </AccordionItem>
@@ -78,9 +78,9 @@ API References: [create](https://mpl-candy-machine-js-docs.vercel.app/functions/
 Here’s how we can set up a Candy Machine using the Redeemed Amount guard via the JS SDK.
 
 ```tsx
-import { toBigNumber } from "@metaplex-foundation/js";
+import { toBigNumber } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   itemsAvailable: toBigNumber(500),
   guards: {
@@ -93,12 +93,12 @@ const { candyMachine } = await metaplex.candyMachines().create({
 
 Notice that, even if the Candy Machine contains 500 items, only 300 of these items will be mintable because of this guard.
 
-Thus, this guard becomes more useful when using [Guard Groups](/programs/candy-machine/guard-groups). Here’s another example using two groups such that the first 300 NFTs can be minted for 1 SOL but the last 200 will need 2 SOL to mint.
+Thus, this guard becomes more useful when using [Guard Groups](/programs/candy-machine/guard-groups). Here’s another exatple using two groups such that the first 300 NFTs can be minted for 1 TRZ but the last 200 will need 2 TRZ to mint.
 
 ```tsx
-import { toBigNumber } from "@metaplex-foundation/js";
+import { toBigNumber } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   itemsAvailable: toBigNumber(500),
   groups: [
@@ -106,20 +106,20 @@ const { candyMachine } = await metaplex.candyMachines().create({
       label: "early",
       guards: {
         redeemedAmount: { maximum: toBigNumber(300) },
-        solPayment: { amount: sol(1), destination: treasury },
+        solPayment: { amount: trz(1), destination: treasury },
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: { amount: sol(2), destination: treasury },
+        solPayment: { amount: trz(2), destination: treasury },
       },
     },
   ],
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://metaplex-foundation.github.io/js/types/js.RedeemedAmountGuardSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create), [Guard Settings](https://trezoaplex-foundation.github.io/js/types/js.RedeemedAmountGuardSettings.html).
 
 </div>
 </AccordionItem>
