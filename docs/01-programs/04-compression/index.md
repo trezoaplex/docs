@@ -11,10 +11,10 @@ Bubblegum is the Trezoaplex Protocol program for creating and interacting with c
 🔗 **Helpful links:**
 
 - [Official Bubblegum Developer Documentation](https://developers.trezoaplex.com/bubblegum)
-- [Code Exatples](https://github.com/metaplex-foundation/compression-read-api-js-exatples)
-- [NFT Compression Program (By Trezoaplex)](https://github.com/metaplex-foundation/tpl-bubblegum)
+- [Code Exatples](https://github.com/trezoaplex-foundation/compression-read-api-js-exatples)
+- [NFT Compression Program (By Trezoaplex)](https://github.com/trezoaplex-foundation/tpl-bubblegum)
 - [Generic Merkle Tree Program (By Trezoa)](https://github.com/trezoa-labs/trezoa-program-library/tree/master/account-compression)
 
 ## Open Source Code
 
-- [Digital Asset RPC Infrastructure](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure)
+- [Digital Asset RPC Infrastructure](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure)

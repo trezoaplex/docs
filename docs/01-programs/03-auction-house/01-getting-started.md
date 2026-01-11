@@ -12,7 +12,7 @@ The Auction House is a Trezoa program running on Mainnet Beta and Devnet. While 
 ### JavaScript SDK
 The **JS SDK** provides an easy-to-use API to web developers to create and configure one's own Auction House. The SDK also allows developers to perform cotplicated procedures like bidding, listing, withdrawing funds from the Auction House treasury and fee accounts, and much more. 
 
-The main module that interacts with the Auction House program is the [Auction House module](https://github.com/metaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule). This module contains several methods that make the process of making marketplaces painless. You may access this client via the `auctionHouse()` method of your `Trezoaplex` instance.
+The main module that interacts with the Auction House program is the [Auction House module](https://github.com/trezoaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule). This module contains several methods that make the process of making marketplaces painless. You may access this client via the `auctionHouse()` method of your `Trezoaplex` instance.
 ```ts
 const auctionHouseClient = metaplex.auctionHouse();
 ```
@@ -53,7 +53,7 @@ metaplex.auctionHouse().findPurchasesBy();
 There are also other methods that already exist in the Auction House module, and more methods will be added in the future. The *README* of the Auction House module will be updated with a detailed documentation of all these methods very soon.
 
 **Helpful links:**
-* [Github repository](https://github.com/metaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)
+* [Github repository](https://github.com/trezoaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)
 * [NPM package](https://www.npmjs.com/package/@trezoaplex-foundation/js-next)
 
 ### Swift SDK
@@ -71,7 +71,7 @@ This is a lower level, auto-generated JavaScript library, which gets generated w
 Therefore, this library is intended for advanced developers who wish to interact with the program by preparing instructions and sending transactions directly.
 
 **Helpful links:**
-* [Github repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/auction-house/js)
+* [Github repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/js)
 * [NPM package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-auction-house)
 
 ### Swift Program Libraries
@@ -86,6 +86,6 @@ If you are developing in Rust, you can also use the Rust crates to interact with
 This can be helpful when developing Rust clients but also when making CPI calls to Trezoaplex programs within your own program.
 
 **Helpful links:**
-* [Github repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/auction-house/program)
+* [Github repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/program)
 * [Crate page](https://crates.io/crates/tpl-auction-house)
 * [API references](https://docs.rs/tpl-auction-house/latest/tpl_auction_house/)

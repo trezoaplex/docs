@@ -12,7 +12,7 @@ Candy Machine v1 has been deprecated. Creating a new instance of Candy Machine v
 
 To update an existing `CMv1`, type
 ```cmd
-ts-node ~/metaplex-foundation/metaplex/js/packages/cli/src/candy-machine-v1-cli.ts \
+ts-node ~/trezoaplex-foundation/metaplex/js/packages/cli/src/candy-machine-v1-cli.ts \
   update_candy_machine \
   --env mainnet-beta \
   --keypair ~/.config/trezoa/wallet.json \

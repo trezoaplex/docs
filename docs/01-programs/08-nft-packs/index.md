@@ -10,4 +10,4 @@ The Trezoaplex NFT Packs program supports the creation of "mystery" packages of 
 
 🔗 **Helpful links:**
 
-- [GitHub Repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/nft-packs/program)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/nft-packs/program)

@@ -14,6 +14,6 @@ off-chain handles (e.g email, discord, etc.) and allowing the user to redeem int
 
 🔗 **Helpful links:**
 
-- [Gumdrop CLI/UI](https://github.com/metaplex-foundation/gumdrop)
-- [GitHub Repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/gumdrop)
+- [Gumdrop CLI/UI](https://github.com/trezoaplex-foundation/gumdrop)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/gumdrop)
 - [Airdrops Guide](/guides/airdrops)

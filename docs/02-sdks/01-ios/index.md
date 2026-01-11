@@ -34,7 +34,7 @@ This project is in active development. **All** interfaces are _very likely_ to c
 From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoa.swift to your project.
 
 - File > Swift Packages > Add Package Dependency
-- Add `https://github.com/metaplex-foundation/metaplex-ios`
+- Add `https://github.com/trezoaplex-foundation/metaplex-ios`
 - Select "branch" with "master"
 - Select Trezoaplex
 
@@ -184,8 +184,8 @@ The SDK comes with a [satple app][satple]. Please clone it run it on your phone 
 
 ![Satple App](/assets/ios/app.gif#radius#shadow "Satple App")
 
-[github]: https://github.com/metaplex-foundation/metaplex-ios
-[docs]: https://github.com/metaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[satple]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple
+[github]: https://github.com/trezoaplex-foundation/metaplex-ios
+[docs]: https://github.com/trezoaplex-foundation/metaplex-ios#metaplex-ios-sdk
+[satple]: https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple
 
 

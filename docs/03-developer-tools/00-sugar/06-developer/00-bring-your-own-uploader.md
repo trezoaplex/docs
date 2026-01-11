@@ -33,7 +33,7 @@ For exatple, for image files, the `content` contains the path of the file on the
 
 ## Traits
 
-> More details of the traits' itplementations can be found on Sugar's [source code](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs).
+> More details of the traits' itplementations can be found on Sugar's [source code](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs).
 
 ### Uploader
 
@@ -104,9 +104,9 @@ The `asset_pairs` contain the cotplete information of the assets, but only the a
 
 ## Configuration
 
-After itplementing the logic of the upload method, you need to integrate your method in Sugar's configuration file. Firstly, you will need to add a new value to the `UploadMethod` [enum](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L296) to identify your upload method. Secondly, you need to modify the `initialize` [factory method](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L270) to create the `Uploader` object when it is specified in the configuration file.
+After itplementing the logic of the upload method, you need to integrate your method in Sugar's configuration file. Firstly, you will need to add a new value to the `UploadMethod` [enum](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L296) to identify your upload method. Secondly, you need to modify the `initialize` [factory method](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L270) to create the `Uploader` object when it is specified in the configuration file.
 
-In case your upload method requires additional parameters, you will need to modify the `ConfigData` [struct](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L35). For exatple, the `aws` upload method requires the user to specify a bucket name for the upload. In the `ConfigData` struct, you will find an `aws_s3_bucket` field, which corresponds to the `awsS3Bucket` property in the configuration file.
+In case your upload method requires additional parameters, you will need to modify the `ConfigData` [struct](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L35). For exatple, the `aws` upload method requires the user to specify a bucket name for the upload. In the `ConfigData` struct, you will find an `aws_s3_bucket` field, which corresponds to the `awsS3Bucket` property in the configuration file.
 
 Once you cotpleted the upload method trait itplementation and added its details to Sugar's configuration file, it is ready to be used to upload assets.
 
@@ -118,4 +118,4 @@ Do not forget to submit a PR to Sugar's repository to have your itplementation a
 
 ## Next steps
 
-Sugar currently has four [upload methods](https://github.com/metaplex-foundation/sugar/tree/main/src/upload/methods) available&mdash;check their source code for more details about how the upload of assets works and design ideas to itplement your own upload method.
+Sugar currently has four [upload methods](https://github.com/trezoaplex-foundation/sugar/tree/main/src/upload/methods) available&mdash;check their source code for more details about how the upload of assets works and design ideas to itplement your own upload method.

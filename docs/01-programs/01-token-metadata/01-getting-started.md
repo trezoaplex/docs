@@ -14,7 +14,7 @@ When developing for the web or using [Node.js](https://nodejs.org/en/), one of t
 
 It not only provides a great API to interact with programs but also abstracts away some pain points we have to deal with when interacting with the Trezoa blockchain. For instance, it encapsulates who is using the SDK via Identity Drivers and which storage provider we should use via Storage Drivers. On top of that, the SDK was built with modularity in mind so one can easily inject plugins and modules to extend its feature set.
 
-**The main module that interacts with the Token Metadata program is the [NFT module](https://github.com/metaplex-foundation/js-next#nfts)**. It is composed of several methods that focus on real use cases to make our life easier. Here are some of them.
+**The main module that interacts with the Token Metadata program is the [NFT module](https://github.com/trezoaplex-foundation/js-next#nfts)**. It is composed of several methods that focus on real use cases to make our life easier. Here are some of them.
 
 ```ts
 metaplex.nfts().findByMint(mint);
@@ -32,8 +32,8 @@ Note that this SDK is fairly new, and we are planning on adding more methods, mo
 
 🔗 **Helpful links:**
 
-- [GitHub repository](https://github.com/metaplex-foundation/js-next)
-- [Repository of exatples using the JS SDK](https://github.com/metaplex-foundation/js-exatples)
+- [GitHub repository](https://github.com/trezoaplex-foundation/js-next)
+- [Repository of exatples using the JS SDK](https://github.com/trezoaplex-foundation/js-exatples)
 - [NPM package](https://www.npmjs.com/package/@trezoaplex-foundation/js-next)
 
 ## Auto-generated JavaScript library
@@ -44,9 +44,9 @@ Therefore, these auto-generated libraries can be used by more advanced developer
 
 🔗 **Helpful links:**
 
-- [GitHub repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/token-metadata/js)
+- [GitHub repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/token-metadata/js)
 - [NPM package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-token-metadata)
-- [API references](https://metaplex-foundation.github.io/metaplex-program-library/docs/token-metadata/index.html)
+- [API references](https://trezoaplex-foundation.github.io/metaplex-program-library/docs/token-metadata/index.html)
 
 ## Rust crate
 
@@ -56,6 +56,6 @@ This can be helpful if you are developing a Rust client or if you want to make [
 
 🔗 **Helpful links:**
 
-- [GitHub repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/token-metadata/program)
+- [GitHub repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/token-metadata/program)
 - [Crate page](https://crates.io/crates/tpl-token-metadata)
 - [API references](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/)

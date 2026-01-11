@@ -5,6 +5,6 @@ can then be fed to [Solita](../solita) in order to generate low level TypeScript
 
 🔗 **Helpful links:**
 
-- [GitHub Repository](https://github.com/metaplex-foundation/shank)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/shank)
 - [Rust Crate](https://crates.io/crates/shank)
 - [CLI Rust Crate](https://crates.io/crates/shank-cli)

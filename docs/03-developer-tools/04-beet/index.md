@@ -7,6 +7,6 @@ such as GPA builders due to Beet's knowledge of account layouts.
 
 🔗 **Helpful links:**
 
-- [GitHub Repository](https://github.com/metaplex-foundation/beet)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/beet)
 - [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/beet-trezoa)
-- [API Docs](https://metaplex-foundation.github.io/beet/docs/beet/)
+- [API Docs](https://trezoaplex-foundation.github.io/beet/docs/beet/)

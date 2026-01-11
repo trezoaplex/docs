@@ -6,7 +6,7 @@ state changes in real time!
 
 🔗 **Helpful links:**
 
-- [GitHub Repository](https://github.com/metaplex-foundation/amman)
-- [Amman Explorer GitHub](https://github.com/metaplex-foundation/amman-explorer)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/amman)
+- [Amman Explorer GitHub](https://github.com/trezoaplex-foundation/amman-explorer)
 - [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/amman)
 

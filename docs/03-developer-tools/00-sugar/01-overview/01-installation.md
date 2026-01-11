@@ -30,7 +30,7 @@ This will install the binary to your machine and add it to your PATH. You will b
 
 <TabItem value="windows" label="Windows">
 
-1. Download the Winstaller executable from [here](https://github.com/metaplex-foundation/winstaller/releases/latest/download/winstaller.exe).
+1. Download the Winstaller executable from [here](https://github.com/trezoaplex-foundation/winstaller/releases/latest/download/winstaller.exe).
 
 2. Try to run the binary by double-clicking on it. If you get a pop-up message warning about an untrusted binary try clicking `More Info` and then `Run Anyway`. If you do not have this option, follow steps 3 - 6. 
 
@@ -74,7 +74,7 @@ The modifications to your `PATH` variable may not take effect until the terminal
 
 Binaries for the supported OS can be found at:
 
-- [Sugar Releases](https://github.com/metaplex-foundation/sugar/releases)
+- [Sugar Releases](https://github.com/trezoaplex-foundation/sugar/releases)
 
 
 ## Advanced Installation Methods
@@ -122,7 +122,7 @@ should print the version of the Rust compiler. If the command fails, check if th
 The next step is to clone Sugar repository:
 
 ```bash
-git clone https://github.com/metaplex-foundation/sugar.git
+git clone https://github.com/trezoaplex-foundation/sugar.git
 ```
 
 This will create a directory `sugar` with the latest code from the repository. Switch to the newly created directory:

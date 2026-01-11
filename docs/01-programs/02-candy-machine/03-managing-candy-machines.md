@@ -141,7 +141,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
 
 In these exatples, we only focused on the required parameters but you may want to check out the following API References to see what you can do with this `create` operation.
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#create), [Input](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CreateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#create).
 
 </div>
 </AccordionItem>
@@ -168,7 +168,7 @@ Finally, it stores all items inserted in the Candy Machine and whether or not th
 
 Note that this last section is purposely not deserialised on the program but our SDKs parse all that data for you in a human-friendly format.
 
-For more detailed information about the Candy Machine account, check out the [program’s API References](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account).
+For more detailed information about the Candy Machine account, check out the [program’s API References](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account).
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -202,7 +202,7 @@ candyMachine.items[0].minted; // Whether the first item has been minted.
 <AccordionItem title="JavaScript — SDK">
 <div className="accordion-item-padding">
 
-The best way to check how Candy Machines are modelled in the JS SDK is by checking [the API References of the `CandyMachine` model](https://metaplex-foundation.github.io/js/types/js.CandyMachine.html). Notice how the `CandyMachine` model encapsulates both the Candy Machine account and the (optional) Candy Guard account so you have everything you need under the same object.
+The best way to check how Candy Machines are modelled in the JS SDK is by checking [the API References of the `CandyMachine` model](https://trezoaplex-foundation.github.io/js/types/js.CandyMachine.html). Notice how the `CandyMachine` model encapsulates both the Candy Machine account and the (optional) Candy Guard account so you have everything you need under the same object.
 
 Here’s a small code exatple showcasing some of the Candy Machine attributes.
 
@@ -261,7 +261,7 @@ const candyMachine = await metaplex
   .findByAddress({ address: new PublicKey("Gjwc...thJS") });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#findByAddress), [Input](https://metaplex-foundation.github.io/js/types/js.FindCandyMachineByAddressInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CandyMachine.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#findByAddress), [Input](https://trezoaplex-foundation.github.io/js/types/js.FindCandyMachineByAddressInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CandyMachine.html).
 
 </div>
 </AccordionItem>
@@ -365,7 +365,7 @@ await metaplex.candyMachines().update({
 
 Finally, note that the `update` method can be used to update for a variety of settings and you may also update them all at once. Check out the following API References to see everything available to you.
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
 
 </div>
 </AccordionItem>
@@ -420,7 +420,7 @@ await metaplex.candyMachines().update({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
 
 </div>
 </AccordionItem>
@@ -555,7 +555,7 @@ await metaplex.candyMachines().update({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
 
 </div>
 </AccordionItem>
@@ -624,7 +624,7 @@ await metaplex.candyMachines().update({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#update), [Input](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.UpdateCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#update).
 
 </div>
 </AccordionItem>
@@ -679,7 +679,7 @@ await metaplex.candyMachines().delete({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#delete), [Input](https://metaplex-foundation.github.io/js/types/js.DeleteCandyMachineInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.DeleteCandyMachineOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#delete).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#delete), [Input](https://trezoaplex-foundation.github.io/js/types/js.DeleteCandyMachineInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.DeleteCandyMachineOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#delete).
 
 </div>
 </AccordionItem>

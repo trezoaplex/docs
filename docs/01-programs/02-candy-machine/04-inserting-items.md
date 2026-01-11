@@ -87,7 +87,7 @@ const { uri } = await metaplex.nfts().uploadMetadata({
 });
 ```
 
-If the assets inside your JSON metadata also need to be uploaded to the same storage provider, you may give a [`TrezoaplexFile`](https://metaplex-foundation.github.io/js/types/js.TrezoaplexFile.html) instead of a URI and it will upload it for you. For instance, here’s how you would upload some JSON metadata using a file uploaded in the browser.
+If the assets inside your JSON metadata also need to be uploaded to the same storage provider, you may give a [`TrezoaplexFile`](https://trezoaplex-foundation.github.io/js/types/js.TrezoaplexFile.html) instead of a URI and it will upload it for you. For instance, here’s how you would upload some JSON metadata using a file uploaded in the browser.
 
 ```tsx
 // Uploading some JSON metadata and its assets (here, in the browser).
@@ -98,7 +98,7 @@ const { uri } = await metaplex.nfts().uploadMetadata({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.NftClient.html#uploadMetadata), [Input](https://metaplex-foundation.github.io/js/types/js.UploadMetadataInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.UploadMetadataOutput.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.NftClient.html#uploadMetadata), [Input](https://trezoaplex-foundation.github.io/js/types/js.UploadMetadataInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.UploadMetadataOutput.html).
 
 </div>
 </AccordionItem>
@@ -179,7 +179,7 @@ await metaplex.candyMachines().insertItems({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#insertItems), [Input](https://metaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#insertItems).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#insertItems), [Input](https://trezoaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#insertItems).
 
 </div>
 </AccordionItem>
@@ -261,7 +261,7 @@ await metaplex.candyMachines().insertItems({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#insertItems), [Input](https://metaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#insertItems).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#insertItems), [Input](https://trezoaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#insertItems).
 
 </div>
 </AccordionItem>
@@ -331,7 +331,7 @@ candyMachine.items[1].name; // "My NFT #X"
 candyMachine.items[2].name; // "My NFT #3"
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#insertItems), [Input](https://metaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#insertItems).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#insertItems), [Input](https://trezoaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.InsertCandyMachineItemsOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#insertItems).
 
 </div>
 </AccordionItem>

@@ -32,7 +32,7 @@
   - ⏳ Gumdrop
   - 📝 Trifle (Under Construction)
 - ⏳ Tools
-  - ⏳ JavaScript SDK (The new one at [`metaplex-foundation/js-next`](https://github.com/metaplex-foundation/js-next))
+  - ⏳ JavaScript SDK (The new one at [`trezoaplex-foundation/js-next`](https://github.com/trezoaplex-foundation/js-next))
     - ⏳ Overview
     - ⏳ Installation
     - ⏳ Choosing an Identity

@@ -146,7 +146,7 @@ await metaplex.candyMachines().callGuardRoute({
 // If we try to mint now, it will succeed.
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Default Route Settings](https://metaplex-foundation.github.io/js/types/js.DefaultCandyGuardRouteSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Default Route Settings](https://trezoaplex-foundation.github.io/js/types/js.DefaultCandyGuardRouteSettings.html).
 
 </div>
 </AccordionItem>
@@ -262,7 +262,7 @@ await metaplex.candyMachines().callGuardRoute({
 });
 ```
 
-API References: [Operation](https://metaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://metaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://metaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Default Route Settings](https://metaplex-foundation.github.io/js/types/js.DefaultCandyGuardRouteSettings.html).
+API References: [Operation](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineClient.html#callGuardRoute), [Input](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteInput.html), [Output](https://trezoaplex-foundation.github.io/js/types/js.CallCandyGuardRouteOutput.html), [Transaction Builder](https://trezoaplex-foundation.github.io/js/classes/js.CandyMachineBuildersClient.html#callGuardRoute), [Default Route Settings](https://trezoaplex-foundation.github.io/js/types/js.DefaultCandyGuardRouteSettings.html).
 
 </div>
 </AccordionItem>

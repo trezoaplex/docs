@@ -22,4 +22,4 @@ To report a security issue, please follow the guidance on our [security](/securi
 
 [discord]: https://discord.com/invite/metaplex
 [twitter]: https://twitter.com/metaplex
-[github]: https://github.com/metaplex-foundation
+[github]: https://github.com/trezoaplex-foundation

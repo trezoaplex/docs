@@ -366,7 +366,7 @@ export default {
           description:
             "The state of the token account as defined by the <code>TokenState</code> enum. " +
             "You can read more about the different states and what their behaviour in the " +
-            "<a href='https://github.com/metaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#token-delegate'>Programmable NFT guide</a>.",
+            "<a href='https://github.com/trezoaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#token-delegate'>Programmable NFT guide</a>.",
         },
         ruleSetRevision: {
           size: 9,

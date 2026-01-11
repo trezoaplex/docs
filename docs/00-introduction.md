@@ -22,4 +22,4 @@ Currently, our three major projects are:
 The Trezoaplex ecosystem just celebrated its first year exploring the incredible possibilities of NFTs in partnership with the community: 15M NFTs minted, and $3B in value to creators across primary and secondary sales. We are dedicated to enhancing the protocol as a continued source of support, respect and opportunity to garner value for independent builders. If you want to help us on our mission, [join the team](https://apply.workable.com/metaplex-studios/).
 
 ## Thank you and stay in touch!
-This project wouldn't exist without you. We are thankful you're using Trezoaplex tools and want to make them better for you! Please reach out on [discord](https://discord.com/invite/metaplex) if you have any questions, or better yet, [open a pull request](https://github.com/metaplex-foundation/metaplex/)!
+This project wouldn't exist without you. We are thankful you're using Trezoaplex tools and want to make them better for you! Please reach out on [discord](https://discord.com/invite/metaplex) if you have any questions, or better yet, [open a pull request](https://github.com/trezoaplex-foundation/metaplex/)!

@@ -16,12 +16,12 @@ While the Candy Machine is ready to mint after being deployed, in most cases you
 community the chance to mint, too.
 
 You can use the Candy Machine UI, which is in
-the [metaplex-foundation/candy-machine-ui](https://github.com/metaplex-foundation/candy-machine-ui) repository.
+the [trezoaplex-foundation/candy-machine-ui](https://github.com/trezoaplex-foundation/candy-machine-ui) repository.
 
 To download, run
 
 ```bash
-git clone https://github.com/metaplex-foundation/candy-machine-ui ~/candy-machine-ui/
+git clone https://github.com/trezoaplex-foundation/candy-machine-ui ~/candy-machine-ui/
 ```
 
 ## Setting up

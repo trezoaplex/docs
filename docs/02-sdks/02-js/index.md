@@ -11,10 +11,10 @@ Please note that this SDK has been re-itplemented from scratch and is still in a
 the core API and interfaces might change from one version to another. However, feel free to use it and provide some
 early feedback if you wish to contribute to the direction of this project. 
 
-In the meantime, the [README on the JS SDK](https://github.com/metaplex-foundation/js#readme) is a great place to get started.
+In the meantime, the [README on the JS SDK](https://github.com/trezoaplex-foundation/js#readme) is a great place to get started.
 
 🔗 **Helpful links:**
 
-- [GitHub Repository](https://github.com/metaplex-foundation/js)
-- [Exatples](https://github.com/metaplex-foundation/js-exatples)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/js)
+- [Exatples](https://github.com/trezoaplex-foundation/js-exatples)
 - [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/js)

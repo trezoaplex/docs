@@ -83,7 +83,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
         },
         items: [
           {
-            href: 'https://github.com/metaplex-foundation/docs',
+            href: 'https://github.com/trezoaplex-foundation/docs',
             position: 'right',
             className: 'header-github-link',
             'aria-label': 'GitHub repository',
@@ -110,7 +110,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/metaplex-foundation/metaplex',
+                href: 'https://github.com/trezoaplex-foundation/metaplex',
               },
             ],
           },
