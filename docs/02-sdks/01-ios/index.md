@@ -34,7 +34,7 @@ This project is in active development. **All** interfaces are _very likely_ to c
 From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoa.swift to your project.
 
 - File > Swift Packages > Add Package Dependency
-- Add `https://github.com/trezoaplex-foundation/metaplex-ios`
+- Add `https://github.com/trezoaplex-foundation/trezoaplex-ios`
 - Select "branch" with "master"
 - Select Trezoaplex
 
@@ -51,7 +51,7 @@ You can customise who the SDK should interact on behalf of and which storage pro
 let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
 let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
+let trezoaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # Usage
@@ -74,7 +74,7 @@ The following code snippet is a basic one you can use to get NFTs from a publicK
 
 ```swift
 let ownerPublicKey = PublicKey(string: "5LeMDmNW6bQFWQjMhcTZnp6LVHTQQfUpY9jn6YH6RpyE")!
-metaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
+trezoaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
 	switch result {
 		case .success(let nftList):
 			break
@@ -116,7 +116,7 @@ As you can see, some properties are loaded on demand. This is because they are n
 In order to load these properties, you may run the `metadata` properties of the `Nft` object.
 
 ```swift
-nft.metadata(metaplex: self.metaplex) { result in
+nft.metadata(trezoaplex: self.trezoaplex) { result in
     switch result {
     case .success(let metadata):
         ...
@@ -127,7 +127,7 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## Identity
-The current identity of a `Trezoaplex` instance can be accessed via `metaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
+The current identity of a `Trezoaplex` instance can be accessed via `trezoaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
 
 This method returns an identity object with the following interface. All the methods required a trezoa api instance
 
@@ -160,7 +160,7 @@ The `KeypairIdentityDriver` driver accepts a `PublicKey` object as a parameter. 
 
 ## Storage
 
-You may access the current storage driver using `metaplex.storage()` which will give you access to the following interface.
+You may access the current storage driver using `trezoaplex.storage()` which will give you access to the following interface.
 
 ```swift
 public protocol StorageDriver {
@@ -184,8 +184,8 @@ The SDK comes with a [satple app][satple]. Please clone it run it on your phone 
 
 ![Satple App](/assets/ios/app.gif#radius#shadow "Satple App")
 
-[github]: https://github.com/trezoaplex-foundation/metaplex-ios
-[docs]: https://github.com/trezoaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[satple]: https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple
+[github]: https://github.com/trezoaplex-foundation/trezoaplex-ios
+[docs]: https://github.com/trezoaplex-foundation/trezoaplex-ios#trezoaplex-ios-sdk
+[satple]: https://github.com/trezoaplex-foundation/trezoaplex-ios/tree/main/Satple
 
 

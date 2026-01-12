@@ -73,14 +73,14 @@ To upload some JSON metadata using the JS SDK, you should first select your pref
 // npm install @trezoaplex-foundation/js-plugin-nft-storage
 
 import { nftStorage } from "@trezoaplex-foundation/js-plugin-nft-storage";
-metaplex.use(nftStorage());
+trezoaplex.use(nftStorage());
 ```
 
 Once you have selected a storage provider, you may use the `uploadMetadata` operation of the NFT module to upload some JSON metadata.
 
 ```tsx
 // Uploading some JSON metadata contains assets already uploaded.
-const { uri } = await metaplex.nfts().uploadMetadata({
+const { uri } = await trezoaplex.nfts().uploadMetadata({
   name: "My NFT #1",
   description: "My description",
   image: "https://arweave.net/123",
@@ -91,7 +91,7 @@ If the assets inside your JSON metadata also need to be uploaded to the same sto
 
 ```tsx
 // Uploading some JSON metadata and its assets (here, in the browser).
-const { uri } = await metaplex.nfts().uploadMetadata({
+const { uri } = await trezoaplex.nfts().uploadMetadata({
   name: "My NFT #1",
   description: "My description",
   image: await toTrezoaplexFileFromBrowser(event.target.files[0]),
@@ -155,7 +155,7 @@ API References: [addConfigLines](https://tpl-candy-machine-js-docs.vercel.app/fu
 Here’s how you can insert items into a Candy Machine using the JS SDK.
 
 ```tsx
-await metaplex.candyMachines().insertItems({
+await trezoaplex.candyMachines().insertItems({
   candyMachine,
   items: [
     { name: "My NFT #1", uri: "https://exatple.com/nft1.json" },
@@ -168,7 +168,7 @@ await metaplex.candyMachines().insertItems({
 You may also specify the index in which you want to insert the provided items. By default, it will use the `candyMachine.itemsLoaded` property to append items (make sure to refresh the `candyMachine` model to get the latest `itemsLoaded` value).
 
 ```tsx
-await metaplex.candyMachines().insertItems({
+await trezoaplex.candyMachines().insertItems({
   candyMachine,
   index: 3,
   items: [
@@ -238,7 +238,7 @@ Here’s how to insert items whilst using prefixes via the JS SDK.
 ```tsx
 import { toBigNumber } from '@trezoaplex-foundation/js';
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   candyMachine,
   itemsAvailable: toBigNumber(1000),
   itemSettings: {
@@ -251,7 +251,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
   },
 };
 
-await metaplex.candyMachines().insertItems({
+await trezoaplex.candyMachines().insertItems({
   candyMachine,
     items: [
     { name: '1', uri: '1.json' },
@@ -310,7 +310,7 @@ API References: [addConfigLines](https://tpl-candy-machine-js-docs.vercel.app/fu
 The following exatples show how you can insert 3 items and, later on, update the second item inserted.
 
 ```tsx
-await metaplex.candyMachines().insertItems({
+await trezoaplex.candyMachines().insertItems({
   candyMachine,
   items: [
     { name: "My NFT #1", uri: "https://exatple.com/nft1.json" },
@@ -319,13 +319,13 @@ await metaplex.candyMachines().insertItems({
   ],
 });
 
-await metaplex.candyMachines().insertItems({
+await trezoaplex.candyMachines().insertItems({
   candyMachine,
   index: 1,
   items: [{ name: "My NFT #X", uri: "https://exatple.com/nftX.json" }],
 });
 
-candyMachine = await metaplex.candyMachines().refresh(candyMachine);
+candyMachine = await trezoaplex.candyMachines().refresh(candyMachine);
 candyMachine.items[0].name; // "My NFT #1"
 candyMachine.items[1].name; // "My NFT #X"
 candyMachine.items[2].name; // "My NFT #3"

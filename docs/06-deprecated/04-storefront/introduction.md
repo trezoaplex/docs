@@ -8,7 +8,7 @@ Trezoaplex is a protocol built on top of Trezoa that allows:
 
 Trezoaplex comprises two core components: an on-chain program, and a self-hosted front-end web3 application.
 
-![Trezoaplex](/assets/storefront/metaplex-storefront.png#radius#shadow)
+![Trezoaplex](/assets/storefront/trezoaplex-storefront.png#radius#shadow)
 
 ## In Depth Developer's Guide
 

@@ -51,7 +51,7 @@ API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/
 Here’s how we can set up a Candy Machine using the Address Gate guard via the JS SDK.
 
 ```ts
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     addressGate: {

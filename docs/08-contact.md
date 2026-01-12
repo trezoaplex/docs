@@ -20,6 +20,6 @@ sidebar_label: Contact Us
 
 To report a security issue, please follow the guidance on our [security](/security) page.
 
-[discord]: https://discord.com/invite/metaplex
-[twitter]: https://twitter.com/metaplex
+[discord]: https://discord.com/invite/trezoaplex
+[twitter]: https://twitter.com/trezoaplex
 [github]: https://github.com/trezoaplex-foundation

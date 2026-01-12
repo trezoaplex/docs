@@ -51,7 +51,7 @@ API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/
 Here’s an exatple of how to set up a Candy Machine using the NFT Gate guard.
 
 ```tsx
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     nftGate: {
@@ -101,7 +101,7 @@ API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/
 When minting via the JS SDK, sitply provide the mint address of the NFT to use as proof of ownership via the `mint` attribute like so.
 
 ```tsx
-const { nft } = await metaplex.candyMachines().mint({
+const { nft } = await trezoaplex.candyMachines().mint({
   // ...
   guards: {
     nftGate: {

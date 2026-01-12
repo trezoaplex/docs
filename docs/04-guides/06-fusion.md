@@ -21,7 +21,7 @@ Fusion is Trezoaplex's answer for composable NFTs. Fusion is itself a compositio
 
 Fusion is structured as a single NFT (the Fusion Parent) that owns all of the attributes it is composed of. The Fusion Parent will dynamically have its Metadata and Image re-rendered to reflect the layering of all of the Attribute Tokens tracked in its on-chain Trifle account. To enable seamless recomposition of the metadata, a static URI is created using a deterministic format.
 
-`https://shdw-drive.genesysgo.net/<METAPLEX_BUCKET>/<TRIFLE_ADDRESS>`
+`https://shdw-drive.genesysgo.net/<TREZOAPLEX_BUCKET>/<TRIFLE_ADDRESS>`
 
 The dynamic metadata and image are hosted on GenesysGo's Shadow Drive technology to take advantage of their decentralized data hosting and updatable storage format. This static URI allows for backend updates of all data without requiring actual updates to the NFT's Metadata account, which is permissioned to only allow the Update Authority to make updates. This allows Fusion users to have dynamic metadata without sharing any private keys. An exatple of Fusion Parent creation is outlined below:
 
@@ -33,14 +33,14 @@ const findTriflePda = async (mint: PublicKey, authority: PublicKey) => {
   );
 };
 
-const METAPLEX_BUCKET = "Jf27xwhv6bH1aaPYtvJxvHvKRHoDe3DyQVqe4CJyxsP";
+const TREZOAPLEX_BUCKET = "Jf27xwhv6bH1aaPYtvJxvHvKRHoDe3DyQVqe4CJyxsP";
 let nftMint = Keypair.generate();
 let trifleAddress = await findTriflePda(nftMint.publicKey, updateAuthority);
 let result;
-result = await metaplex!.nfts().create({
+result = await trezoaplex!.nfts().create({
   uri:
     "https://shdw-drive.genesysgo.net/" +
-    METAPLEX_BUCKET +
+    TREZOAPLEX_BUCKET +
     "/" +
     trifleAddress[0].toString() +
     ".json",

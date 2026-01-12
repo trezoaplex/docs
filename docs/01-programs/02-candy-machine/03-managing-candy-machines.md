@@ -24,7 +24,7 @@ You may use the settings discussed on the previous page to create a brand-new Ca
 
 Our SDKs push this even further and will associate every new Candy Machine account with a new Candy Guard account which keeps track of all activated guards affecting the minting process. On this page, we will focus on the Candy Machine account but we’ll dig into Candy Guard accounts and what we can do with them on [dedicated pages](/programs/candy-machine/candy-guards).
 
-Remember that a Candy Machine [must be associated with a Collection NFT](/programs/candy-machine/candy-machine-settings#metaplex-certified-collections) and its update authority must authorize this operation. If you haven’t got a Collection NFT for your Candy Machine yet, our SDKs can help with that too.
+Remember that a Candy Machine [must be associated with a Collection NFT](/programs/candy-machine/candy-machine-settings#trezoaplex-certified-collections) and its update authority must authorize this operation. If you haven’t got a Collection NFT for your Candy Machine yet, our SDKs can help with that too.
 
 <Accordion>
 <AccordionItem title="JavaScript — Umi library (recommended)" open={true}>
@@ -112,7 +112,7 @@ import { toBigNumber } from "@trezoaplex-foundation/js";
 import { Keypair } from "@trezoa/web3.js";
 
 // Create the Collection NFT.
-const { nft: collectionNft } = await metaplex.nfts().create({
+const { nft: collectionNft } = await trezoaplex.nfts().create({
   name: "My Collection NFT",
   uri: "https://exatple.com/path/to/some/json/metadata.json",
   sellerFeeBasisPoints: 0,
@@ -120,12 +120,12 @@ const { nft: collectionNft } = await metaplex.nfts().create({
 });
 
 // Create the Candy Machine.
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   itemsAvailable: toBigNumber(5000),
   sellerFeeBasisPoints: 333, // 3.33%
   collection: {
     address: collectionNft.address,
-    updateAuthority: metaplex.identity(),
+    updateAuthority: trezoaplex.identity(),
   },
 });
 ```
@@ -133,7 +133,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
 As mentioned above, this operation will also take care of creating and associating a new Candy Guard account with the created Candy Machine. That’s because a Candy Machine without a Candy Guard is not very useful and you’ll want to do that most of the time. Still, if you’d like to disable that behaviour, you may use the `withoutCandyGuard` option.
 
 ```tsx
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   withoutCandyGuard: true,
   // ...
 });
@@ -207,7 +207,7 @@ The best way to check how Candy Machines are modelled in the JS SDK is by checki
 Here’s a small code exatple showcasing some of the Candy Machine attributes.
 
 ```tsx
-const { candyMachine } = await metaplex.candyMachines().create({...});
+const { candyMachine } = await trezoaplex.candyMachines().create({...});
 
 candyMachine.address;         // The public key of the Candy Machine account.
 candyMachine.itemsAvailable;  // Number of NFTs available.
@@ -256,7 +256,7 @@ Here’s how you can fetch a Candy Machine using its address on the JS SDK.
 ```tsx
 import { PublicKey } from "@trezoa/web3.js";
 
-const candyMachine = await metaplex
+const candyMachine = await trezoaplex
   .candyMachines()
   .findByAddress({ address: new PublicKey("Gjwc...thJS") });
 ```
@@ -331,17 +331,17 @@ import { Keypair } from '@trezoa/web3.js';
 
 const currentAuthority = Keypair.generate();
 const newAuthority = Keypair.generate();
-const candyMachine = await metaplex
+const candyMachine = await trezoaplex
   .candyMachines()
   .findByAddress({...});
 
-await metaplex.candyMachines().update({
+await trezoaplex.candyMachines().update({
   candyMachine,
   authority: currentAuthority,
   newAuthority: newAuthority.address,
 });
 
-const updatedCandyMachine = await metaplex
+const updatedCandyMachine = await trezoaplex
   .candyMachines()
   .refresh(candyMachine);
 ```
@@ -356,7 +356,7 @@ import { Keypair } from "@trezoa/web3.js";
 const currentAuthority = Keypair.generate();
 const newMintAuthority = Keypair.generate();
 
-await metaplex.candyMachines().update({
+await trezoaplex.candyMachines().update({
   candyMachine,
   authority: currentAuthority,
   newMintAuthority: newMintAuthority, // Notice this must be a Signer.
@@ -412,7 +412,7 @@ API References: [updateCandyMachine](https://tpl-candy-machine-js-docs.vercel.ap
 Here’s an exatple of updating some of the shared NFT data on a Candy Machine. Any attributes that are not explicitly provided will stay the same.
 
 ```tsx
-await metaplex.candyMachines().update({
+await trezoaplex.candyMachines().update({
   candyMachine,
   symbol: "NEW",
   sellerFeeBasisPoints: 100,
@@ -546,7 +546,7 @@ See [Programmable NFTs](/programs/candy-machine/programmable-nfts) for more deta
 To update the Collection NFT of a Candy Machine using the JS SDK you must provide a `collection` object containing the `address` of the Collection NFT’s mint account and the `updateAuthority` of the Collection NFT as a signer.
 
 ```tsx
-await metaplex.candyMachines().update({
+await trezoaplex.candyMachines().update({
   candyMachine,
   collection: {
     address: newCollection.address,
@@ -611,7 +611,7 @@ API References: [updateCandyMachine](https://tpl-candy-machine-js-docs.vercel.ap
 The following exatple shows how to update the Config Line Settings of a Candy Machine using the JS SDK. The same can be done with Hidden Settings and the Items Available attribute (when using Hidden Settings).
 
 ```tsx
-await metaplex.candyMachines().update({
+await trezoaplex.candyMachines().update({
   candyMachine,
   itemSettings: {
     type: "configLines",
@@ -665,7 +665,7 @@ API References: [deleteCandyMachine](https://tpl-candy-machine-js-docs.vercel.ap
 You may delete a Candy Machine account using the JS SDK like so.
 
 ```tsx
-await metaplex.candyMachines().delete({
+await trezoaplex.candyMachines().delete({
   candyMachine: candyMachine.address,
 });
 ```
@@ -673,7 +673,7 @@ await metaplex.candyMachines().delete({
 Note that this will only delete the Candy Machine account and not the associated Candy Guard account to avoid bad surprises. If you want to delete both of them, you must also provide the address of the Candy Guard address like so.
 
 ```tsx
-await metaplex.candyMachines().delete({
+await trezoaplex.candyMachines().delete({
   candyMachine: candyMachine.address,
   candyGuard: candyMachine.candyGuard.address,
 });

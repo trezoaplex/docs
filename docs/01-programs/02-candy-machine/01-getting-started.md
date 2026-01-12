@@ -68,7 +68,7 @@ Before releasing the Umi framework, we provided program-specific libraries gener
 - **Candy Machine Core**
   - [GitHub Repository](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/clients/js-solita-candy-machine-core)
   - [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-candy-machine-core)
-  - [API References](https://trezoaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/index.html)
+  - [API References](https://trezoaplex-foundation.github.io/trezoaplex-program-library/docs/candy-machine-core/index.html)
 - **Candy Guard**
   - [GitHub Repository](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/clients/js-solita-candy-guard)
   - [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-candy-guard)
@@ -78,16 +78,16 @@ Before releasing the Umi framework, we provided program-specific libraries gener
 
 Before releasing the Umi framework, we provided a monolithic [JavaScript SDK](https://github.com/trezoaplex-foundation/js) that encapsulated the Solita library into one big heavy API. This SDK is still available for you to use but we now recommend using the Umi library instead. Also, note that the JS SDK does not support minting Programmable NFTs.
 
-Once the JS SDK is installed, you can access its Candy Machine module via `metaplex.candyMachines()`. It is composed of several methods that focus on real use cases to make our life easier. Here are some of them.
+Once the JS SDK is installed, you can access its Candy Machine module via `trezoaplex.candyMachines()`. It is composed of several methods that focus on real use cases to make our life easier. Here are some of them.
 
 ```tsx
-metaplex.candyMachines().create();
-metaplex.candyMachines().update();
-metaplex.candyMachines().insertItems();
-metaplex.candyMachines().delete();
-metaplex.candyMachines().mint();
-metaplex.candyMachines().findByAddress();
-metaplex.candyMachines().callGuardRoute();
+trezoaplex.candyMachines().create();
+trezoaplex.candyMachines().update();
+trezoaplex.candyMachines().insertItems();
+trezoaplex.candyMachines().delete();
+trezoaplex.candyMachines().mint();
+trezoaplex.candyMachines().findByAddress();
+trezoaplex.candyMachines().callGuardRoute();
 ```
 
 🔗 **Helpful Links:**

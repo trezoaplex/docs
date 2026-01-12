@@ -4,7 +4,7 @@ _A collection of articles/projects from Trezoaplex Community_
 
 :::tip
 
-Send a tweet to [@trezoaplex](https://twitter.com/metaplex) or edit this page on GitHub to suggest additions.
+Send a tweet to [@trezoaplex](https://twitter.com/trezoaplex) or edit this page on GitHub to suggest additions.
 
 :::
 
@@ -15,7 +15,7 @@ Send a tweet to [@trezoaplex](https://twitter.com/metaplex) or edit this page on
 
 ## Storefronts
 
-- [Setting up a Trezoa Trezoaplex NFT Storefront in the Cloud](https://artifact-staking.medium.com/setting-up-a-trezoa-metaplex-nft-storefront-in-the-cloud-a10ea2490ed9)
+- [Setting up a Trezoa Trezoaplex NFT Storefront in the Cloud](https://artifact-staking.medium.com/setting-up-a-trezoa-trezoaplex-nft-storefront-in-the-cloud-a10ea2490ed9)
 
 ## Awesome Trezoa NFTs
 
@@ -33,15 +33,15 @@ Send a tweet to [@trezoaplex](https://twitter.com/metaplex) or edit this page on
 
 ## Token Metadata
 
-- [Mint NFTs on Trezoa Using Rust and Trezoaplex Token Metadata](https://betterprogramming.pub/how-to-mint-nfts-on-trezoa-using-rust-and-metaplex-f66bac717cb8)
+- [Mint NFTs on Trezoa Using Rust and Trezoaplex Token Metadata](https://betterprogramming.pub/how-to-mint-nfts-on-trezoa-using-rust-and-trezoaplex-f66bac717cb8)
 
 ## Candy Machine
 
-- [MintUI - cmv3-v2/sugar 2.1.1](https://porcupineplaygroundpals.com/how-to-create-a-minting-ui-for-collection-deployed-with-metaplex-sugar-2-1-1/) How to/starter project to mint using umi for collection deployed with sugar 2.1.1 (Candy Machine V3 Account V2)
+- [MintUI - cmv3-v2/sugar 2.1.1](https://porcupineplaygroundpals.com/how-to-create-a-minting-ui-for-collection-deployed-with-trezoaplex-sugar-2-1-1/) How to/starter project to mint using umi for collection deployed with sugar 2.1.1 (Candy Machine V3 Account V2)
 - [MintUI - An extensible UI for creating Trezoaplex Candy Machines](https://github.com/InnerMindDAO/MintUI)
 - [TreatToolbox - Generative art manager for the non-technical](https://treattoolbox.com/)
 - [Trezoaplex Candy Machine Missing Guide](https://hackmd.io/@levicook/HJcDneEWF)
-- [Ultimate Trezoaplex Candy Machine guide on Trezoa](https://medium.com/@giacavicchioli/ultimate-metaplex-candy-machine-guide-on-trezoa-7643ed3b7267)
+- [Ultimate Trezoaplex Candy Machine guide on Trezoa](https://medium.com/@giacavicchioli/ultimate-trezoaplex-candy-machine-guide-on-trezoa-7643ed3b7267)
 - [Hash Table tool](https://aiphotos.art/hash-table) for listing your Candy Machine NFT Collection on secondary marketplaces
 - [Candy Machine V2 Guide](https://hackmd.io/@MarkSackerberg/candyV2)
 - [HashLips](https://github.com/HashLips/hashlips_art_engine) for creating generative art
@@ -77,4 +77,4 @@ Send a tweet to [@trezoaplex](https://twitter.com/metaplex) or edit this page on
 
 ## Other
 
-- [Zero-to-Trezoa First Trezoaplex](https://lightcycle.xyz/zero-to-trezoa-first-metaplex/)
+- [Zero-to-Trezoa First Trezoaplex](https://lightcycle.xyz/zero-to-trezoa-first-trezoaplex/)

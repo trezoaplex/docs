@@ -6,12 +6,12 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 (module.exports = {
   title: 'Trezoaplex Docs',
   tagline: 'Documentation for the Trezoaplex frontend and NFT standard.',
-  url: 'https://docs.metaplex.com',
+  url: 'https://docs.trezoaplex.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
   favicon: 'logo/favicon.png',
-  organizationName: 'metaplex',
+  organizationName: 'trezoaplex',
   projectName: 'docs',
   scripts: [
     {
@@ -20,7 +20,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
     }
   ],
   customFields: {
-    feedbackUrl: 'https://metaplex.canny.io/developers?selectedCategory=documentation',
+    feedbackUrl: 'https://trezoaplex.canny.io/developers?selectedCategory=documentation',
     happyReactToken: '8c828a21-ead0-4998-b98b-f465fd3e4e4f'
   },
   presets: [
@@ -31,7 +31,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
-          editUrl: 'https://github.com/metaplex/docs/tree/main/',
+          editUrl: 'https://github.com/trezoaplex/docs/tree/main/',
           remarkPlugins: [require('mdx-mermaid')],
           showLastUpdateTime: true
         },
@@ -61,7 +61,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
         // Public API key: it is safe to commit it
         apiKey: '09fae30a579686b02e9effdcd429b2d1',
 
-        indexName: 'metaplex',
+        indexName: 'trezoaplex',
 
         // Optional: see doc section below
         contextualSearch: true,
@@ -98,19 +98,19 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
             items: [
               {
                 label: 'Discord',
-                href: 'https://discord.gg/metaplex',
+                href: 'https://discord.gg/trezoaplex',
               },
               {
                 label: 'Twitter',
-                href: 'https://twitter.com/metaplex',
+                href: 'https://twitter.com/trezoaplex',
               },
               {
                 label: 'StackExchange',
-                href: 'https://trezoa.stackexchange.com/questions/tagged/metaplex',
+                href: 'https://trezoa.stackexchange.com/questions/tagged/trezoaplex',
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/trezoaplex-foundation/metaplex',
+                href: 'https://github.com/trezoaplex-foundation/trezoaplex',
               },
             ],
           },
@@ -138,7 +138,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
       announcementBar: {
         id: 'deprecation-notice',
         content:
-          'These docs are old and won\'t be updated. Go to <a target="_blank" rel="noopener noreferrer" href="https://developers.metaplex.com">developers.metaplex.com</a> to access the new Trezoaplex Developer Hub.',
+          'These docs are old and won\'t be updated. Go to <a target="_blank" rel="noopener noreferrer" href="https://developers.trezoaplex.com">developers.trezoaplex.com</a> to access the new Trezoaplex Developer Hub.',
         backgroundColor: '#0284c7',
         textColor: '#ffffff',
         isCloseable: false,

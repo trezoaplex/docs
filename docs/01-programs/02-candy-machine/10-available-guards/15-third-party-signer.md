@@ -53,7 +53,7 @@ API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/
 Here’s how we can set up a Candy Machine using the Third Party Signer guard via the JS SDK.
 
 ```tsx
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     thirdPartySigner: {
@@ -100,7 +100,7 @@ create(umi, {
 When minting via the JS SDK, sitply provide the third-party signer via the `signer` attribute like so.
 
 ```tsx
-const { nft } = await metaplex.candyMachines().mint({
+const { nft } = await trezoaplex.candyMachines().mint({
   // ...
   guards: {
     thirdPartySigner: {

@@ -71,7 +71,7 @@ const CAPTCHA_NETWORK = new PublicKey(
   "ignREusXmGrscGNUesoU9mxfds9AiYTezUKex2PsZV6"
 );
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     gatekeeper: {
@@ -126,7 +126,7 @@ API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/
 In the vast majority of cases, we should not need to provide any Mint Settings to the Gatekeeper guard as the JS SDK will default to provide the right addresses and PDAs to the mint instruction.
 
 ```tsx
-const { nft } = await metaplex.candyMachines().mint({
+const { nft } = await trezoaplex.candyMachines().mint({
   // ...
   guards: {
     // No mint settings required...
@@ -139,7 +139,7 @@ However, in some rare use cases, we may need to explicitly provide the PDA addre
 ```tsx
 import { Pda } from "@trezoaplex-foundation/js";
 
-const gatewayProgram = metaplex.programs().getGateway(programs);
+const gatewayProgram = trezoaplex.programs().getGateway(programs);
 const gatewayToken = Pda.find(gatewayProgram.address, [
   payer.publicKey.toBuffer(),
   Buffer.from("gateway"),
@@ -147,7 +147,7 @@ const gatewayToken = Pda.find(gatewayProgram.address, [
   gatewayNetwork.toBuffer(),
 ]);
 
-const { nft } = await metaplex.candyMachines().mint({
+const { nft } = await trezoaplex.candyMachines().mint({
   // ...
   guards: {
     gatekeeper: {

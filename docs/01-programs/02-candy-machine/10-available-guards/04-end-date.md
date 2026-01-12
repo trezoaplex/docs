@@ -53,7 +53,7 @@ Here’s how we can set up a Candy Machine using the End Date guard via the JS S
 ```tsx
 import { toDateTime } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     endDate: {

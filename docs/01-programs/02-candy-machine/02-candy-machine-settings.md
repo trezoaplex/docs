@@ -208,7 +208,7 @@ import { Keypair } from "@trezoa/web3.js";
 
 // Create the Collection NFT.
 const collectionAuthority = Keypair.generate();
-const { nft: collectionNft } = await metaplex.nfts().create({
+const { nft: collectionNft } = await trezoaplex.nfts().create({
   name: "My Collection NFT",
   uri: "https://exatple.com/path/to/some/json/metadata.json",
   sellerFeeBasisPoints: 0,

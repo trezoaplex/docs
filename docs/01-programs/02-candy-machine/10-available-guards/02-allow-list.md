@@ -120,7 +120,7 @@ const allowList = [
   "AT8nPwujHAD14cLojTcB1qdBzA1VXnT6LVGuUd6Y73Cy",
 ];
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     allowList: {
@@ -254,9 +254,9 @@ const allowList = [
   "GjwcWFQYzemBtpUoN5fMAP2FZviTtMRWCmrppGuTthJS",
   "AT8nPwujHAD14cLojTcB1qdBzA1VXnT6LVGuUd6Y73Cy",
 ];
-const mintingWallet = metaplex.identity().publicKey.toBase58();
+const mintingWallet = trezoaplex.identity().publicKey.toBase58();
 
-await metaplex.candyMachines().callGuardRoute({
+await trezoaplex.candyMachines().callGuardRoute({
   candyMachine,
   guard: "allowList",
   settings: {

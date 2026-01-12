@@ -53,7 +53,7 @@ Here’s how we can set up a Candy Machine using the Start Date guard via the JS
 ```tsx
 import { toDateTime } from "@trezoaplex-foundation/js";
 
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     startDate: {

@@ -38,17 +38,17 @@ Below is the snippet for finding bids by multiple criteria. You can use any comb
      
 ```tsx
 // Find all bids in an Auction House.
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse });
 
 // Find bids by buyer and mint.
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, buyer, mint });
 
 // Find bids by metadata.
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, metadata });
 ```
@@ -57,12 +57,12 @@ Here's a snippet for finding listings by multiple criteria. Again, you can use a
 
 ```tsx
 // Find all listings in an Auction House.
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse });
 
 // Find listings by seller and mint.
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse, seller, mint });
 ```
@@ -71,22 +71,22 @@ Below is a snippet for finding purchases by multiple criteria. It supports only 
 
 ```ts
 // Find all purchases in an Auction House.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse });
 
 // Find purchases by buyer and mint.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, buyer, mint });
 
 // Find purchases by metadata.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, metadata });
 
 // Find purchases by seller and buyer.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, seller, buyer });
 ```
@@ -105,17 +105,17 @@ Below is the snippet for finding bids, listings and sales by corresponding recei
      
 ```tsx
 // Find a bid by receipt
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByReceipt({ receiptAddress, auctionHouse };
 
 // Find a listing by receipt
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByReceipt({ receiptAddress, auctionHouse };
 
 // Find a sale / purchase by receipt
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByReceipt({ receiptAddress, auctionHouse };
 ```
@@ -134,17 +134,17 @@ Below is the snippet for finding bids, listings and sales by corresponding trade
      
 ```tsx
 // Find a bid by trade state
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByTradeState({ tradeStateAddress, auctionHouse };
 
 // Find a listing by trade state
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByTradeState({ tradeStateAddress, auctionHouse };
 
 // Find a sale / purchase by trade state
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByTradeState({ sellerTradeState, buyerTradeState, auctionHouse };
 ```

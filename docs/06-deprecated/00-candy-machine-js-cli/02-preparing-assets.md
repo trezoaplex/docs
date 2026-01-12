@@ -224,9 +224,9 @@ started at: 1646926416415
 Verifying token metadata for 10 (img+json) pairs
 Checking manifest file: ~/deprecated-clis/test/assets/0.json
 We expected the `image` property in ~/deprecated-clis/test/assets/0.json to be 0.jpg.
-This will still work properly (assuming the URL is valid!), however, this image will not get uploaded to Arweave through the `metaplex upload` command.
+This will still work properly (assuming the URL is valid!), however, this image will not get uploaded to Arweave through the `trezoaplex upload` command.
 If you want us to take care of getting this into Arweave, make sure to set `image`: "0.jpg"
-The `metaplex upload` command will automatically substitute this URL with the Arweave URL location.
+The `trezoaplex upload` command will automatically substitute this URL with the Arweave URL location.
 
 Checking manifest file: ~/deprecated-clis/test/assets/1.json
 Checking manifest file: ~/deprecated-clis/test/assets/2.json

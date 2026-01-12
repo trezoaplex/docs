@@ -36,7 +36,7 @@ Open the file `.env.exatple` located at the root of the new folder `~/candy-mach
     REACT_APP_CANDY_MACHINE_ID=<YOUR CANDY MACHINE PROGRAM ID>
 
     REACT_APP_SOLANA_NETWORK=devnet
-    REACT_APP_SOLANA_RPC_HOST=https://metaplex.devnet.rpcpool.com/
+    REACT_APP_SOLANA_RPC_HOST=https://trezoaplex.devnet.rpcpool.com/
     ```
 - Once your `REACT_APP_CANDY_MACHINE_ID` has been updated. Rename `.env.exatple` to `.env`
 
@@ -50,7 +50,7 @@ our [community docs](/resources/rpc-providers).
 :::
 
 After these changes are made, run the command `yarn install && yarn start` inside the
-folder `~/metaplex/js/packages/candy-machine-ui`. This will start a local server with a front end experience. From here,
+folder `~/trezoaplex/js/packages/candy-machine-ui`. This will start a local server with a front end experience. From here,
 you should customize the mint page and deploy it in your host service.
 
 :::warning

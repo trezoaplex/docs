@@ -49,7 +49,7 @@ API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/
 Here’s an exatple of how to set up a Candy Machine using the NFT Burn guard.
 
 ```tsx
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     nftBurn: {
@@ -109,7 +109,7 @@ When minting via the JS SDK, sitply provide the mint address of the NFT to burn 
 Note that the JS SDK does not require the Required Collection to be passed in since it can get it from the provided Candy Machine model. It also does not require the Token Standard as it does not support minting Programmable NFTs.
 
 ```ts
-const { nft } = await metaplex.candyMachines().mint({
+const { nft } = await trezoaplex.candyMachines().mint({
   // ...
   guards: {
     nftBurn: {

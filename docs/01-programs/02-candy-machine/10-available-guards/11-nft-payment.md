@@ -55,12 +55,12 @@ API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/
 Here’s an exatple of how to set up a Candy Machine using the NFT Payment guard. You may use any wallet as a destination but, in this exatple, we’ll use the address of the current identity.
 
 ```tsx
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     nftPayment: {
       requiredCollection: requiredCollectionNft.address,
-      destination: metaplex.identity().publicKey,
+      destination: trezoaplex.identity().publicKey,
     },
   },
 });
@@ -115,7 +115,7 @@ API References: [mintV2](https://tpl-candy-machine-js-docs.vercel.app/functions/
 When minting via the JS SDK, sitply provide the mint address of the NFT to pay with via the `mint` attribute like so.
 
 ```tsx
-const { nft } = await metaplex.candyMachines().mint({
+const { nft } = await trezoaplex.candyMachines().mint({
   // ...
   guards: {
     nftPayment: {

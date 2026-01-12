@@ -52,7 +52,7 @@ This will install the binary to your machine and add it to your PATH. You will b
 
 8. Try running `sugar` in your terminal and see if it prints a list of commands you can use. If so you're good to go!
 
-9. Report any errors to the `#sugar` channel on the [Trezoaplex Discord](https://discord.gg/metaplex).
+9. Report any errors to the `#sugar` channel on the [Trezoaplex Discord](https://discord.gg/trezoaplex).
    
 :::info
 

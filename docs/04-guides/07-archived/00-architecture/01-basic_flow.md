@@ -78,11 +78,11 @@ Let's look at an in depth diagram of the CreateAccountMetadata program and what 
 ```mermaid
 sequenceDiagram
    actor Client
-   Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Send all the Accounts and Data
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Create Account with PDA
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Transfer Lamports to Trezoaplex Metadata Mint PDA to store data
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Allocate space in Trezoaplex Metadata Mint PDA
-   METAPLEX_TOKEN_METADATA_PROGRAM-->-SYSTEM_PROGRAM: Assign Ownership of the Account to Metadata Program
+   Client->>+TREZOAPLEX_TOKEN_METADATA_PROGRAM: Send all the Accounts and Data
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Create Account with PDA
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Transfer Lamports to Trezoaplex Metadata Mint PDA to store data
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Allocate space in Trezoaplex Metadata Mint PDA
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->-SYSTEM_PROGRAM: Assign Ownership of the Account to Metadata Program
 ```
 
 This adds to our ever-growing diagram to cotplete Transaction 1.
@@ -96,7 +96,7 @@ sequenceDiagram
    SPL_TOKEN_PROGRAM->>-Client: Token Mint
    Client->>+SPL_TOKEN_ASSOCIATED_PROGRAM: Create Token Account
    SPL_TOKEN_ASSOCIATED_PROGRAM->>-Client: Token Account
-   Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Send all the Accounts and Data
+   Client->>+TREZOAPLEX_TOKEN_METADATA_PROGRAM: Send all the Accounts and Data
 ```
 
 All of these instructions are bundled up into one transaction and sent over RPC to the Trezoa network. At the end of this transaction you have cotpleted steps 1-4 and the transaction id that you get back from the network will help you in the next step.
@@ -112,7 +112,7 @@ sequenceDiagram
     Uploader-->>+Arweave: Upload to arweave
     Arweave-->>-Uploader: Upload to arweave
     Uploader->>+Client: Return Json URI and Binary URIs
-    Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Update metadata to have correct URIs
+    Client->>+TREZOAPLEX_TOKEN_METADATA_PROGRAM: Update metadata to have correct URIs
 ```
 
 If you are not using the frontend then this step may not be necessary for you.
@@ -143,12 +143,12 @@ Let's do a deep dive on this Program.
 ```mermaid
 sequenceDiagram
    actor Client
-   Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Create Master Edition
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Create Account with Mint Master Edition PDA
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Transfer Lamports to Mint Master Edition PDA to store data
-   METAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Allocate space in Mint Master Edition PDA
-   METAPLEX_TOKEN_METADATA_PROGRAM-->-SYSTEM_PROGRAM: Assign Ownership of the Account to Metadata Program
-   METAPLEX_TOKEN_METADATA_PROGRAM-->>+SPL_TOKEN_PROGRAM: Transfer Mint Authority of the Mint to the Mint Master Edition PDA
+   Client->>+TREZOAPLEX_TOKEN_METADATA_PROGRAM: Create Master Edition
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Create Account with Mint Master Edition PDA
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Transfer Lamports to Mint Master Edition PDA to store data
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->SYSTEM_PROGRAM: Allocate space in Mint Master Edition PDA
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->-SYSTEM_PROGRAM: Assign Ownership of the Account to Metadata Program
+   TREZOAPLEX_TOKEN_METADATA_PROGRAM-->>+SPL_TOKEN_PROGRAM: Transfer Mint Authority of the Mint to the Mint Master Edition PDA
 ```
 
 When you want to mint Editions now, you'll need to present a token account containing the token from this Master Edition mint as proof of ownership and authority to do so. This is why we will later hand this token over to the Auction Manager, so that it can do the same to print off Editions for winners!
@@ -159,7 +159,7 @@ Let's take a look at our transaction diagram now.
 sequenceDiagram
     actor Client
     Client->>+SPL_TOKEN_PROGRAM: Mint 1 token and send it to the PDA
-    Client->>+METAPLEX_TOKEN_METADATA_PROGRAM: Create Master Edition
+    Client->>+TREZOAPLEX_TOKEN_METADATA_PROGRAM: Create Master Edition
 ```
 
 The above instructions will get bundled up into one instruction and sent to the Trezoa network. Once successful your token account has a bona-fide NFT Master Edition in it, we can run an auction where we auction off Limited Edition prints! Let's say we want to auction off three such prints.

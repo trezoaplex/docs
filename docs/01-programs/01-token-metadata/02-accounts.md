@@ -90,7 +90,7 @@ Token Record accounts are used by Programmable NFTs only. Since Programmable NFT
 
 More specifically, they keep track of the current delegate authority on the token account, if any, and its type. When a delegate is set, it provides a locking mechanism via a `state` attribute analogous to the "Frozen" state of the Token program. This can be `Unlocked`, `Locked` or `Listed` based on the current delegate type.
 
-You can [read more about Token Record accounts and the delegates it supports here](https://github.com/trezoaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#token-delegate).
+You can [read more about Token Record accounts and the delegates it supports here](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#token-delegate).
 
 </ProgramAccount>
 
@@ -106,7 +106,7 @@ It is a PDA derived from the Mint Account, the public key of the delegate author
 
 Depending on the role of the delegate authority, it can be used to verify/unverify collection items, use the asset, update part of the Metadata account, etc.
 
-You can [read more about Metadata Delegate Record accounts and the delegates it supports here](https://github.com/trezoaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#metadata-delegates).
+You can [read more about Metadata Delegate Record accounts and the delegates it supports here](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#metadata-delegates).
 
 </ProgramAccount>
 

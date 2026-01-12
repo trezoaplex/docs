@@ -14,7 +14,7 @@ The **JS SDK** provides an easy-to-use API to web developers to create and confi
 
 The main module that interacts with the Auction House program is the [Auction House module](https://github.com/trezoaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule). This module contains several methods that make the process of making marketplaces painless. You may access this client via the `auctionHouse()` method of your `Trezoaplex` instance.
 ```ts
-const auctionHouseClient = metaplex.auctionHouse();
+const auctionHouseClient = trezoaplex.auctionHouse();
 ```
 
 <Accordion>
@@ -25,24 +25,24 @@ Here are some of the useful methods provided by the SDK:
 
 ```ts
 // Creating and updating the Auction House
-metaplex.auctionHouse().create();
-metaplex.auctionHouse().update();
+trezoaplex.auctionHouse().create();
+trezoaplex.auctionHouse().update();
 
 // Trading on Auction House
-metaplex.auctionHouse().bid();
-metaplex.auctionHouse().list();
-metaplex.auctionHouse().executeSale();
+trezoaplex.auctionHouse().bid();
+trezoaplex.auctionHouse().list();
+trezoaplex.auctionHouse().executeSale();
 
 // Cancelling a bid or listing
-metaplex.auctionHouse().cancelBid();
-metaplex.auctionHouse().cancelListing();
+trezoaplex.auctionHouse().cancelBid();
+trezoaplex.auctionHouse().cancelListing();
 
 // Finding bids, listings and purchases
-metaplex.auctionHouse().findBidBy();
-metaplex.auctionHouse().findBidByTradeState();
-metaplex.auctionHouse().findListingsBy();
-metaplex.auctionHouse().findListingByTradeState();
-metaplex.auctionHouse().findPurchasesBy();
+trezoaplex.auctionHouse().findBidBy();
+trezoaplex.auctionHouse().findBidByTradeState();
+trezoaplex.auctionHouse().findListingsBy();
+trezoaplex.auctionHouse().findListingByTradeState();
+trezoaplex.auctionHouse().findPurchasesBy();
 ```
 
 </div>
@@ -71,7 +71,7 @@ This is a lower level, auto-generated JavaScript library, which gets generated w
 Therefore, this library is intended for advanced developers who wish to interact with the program by preparing instructions and sending transactions directly.
 
 **Helpful links:**
-* [Github repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/js)
+* [Github repository](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auction-house/js)
 * [NPM package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-auction-house)
 
 ### Swift Program Libraries
@@ -86,6 +86,6 @@ If you are developing in Rust, you can also use the Rust crates to interact with
 This can be helpful when developing Rust clients but also when making CPI calls to Trezoaplex programs within your own program.
 
 **Helpful links:**
-* [Github repository](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/program)
+* [Github repository](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auction-house/program)
 * [Crate page](https://crates.io/crates/tpl-auction-house)
 * [API references](https://docs.rs/tpl-auction-house/latest/tpl_auction_house/)

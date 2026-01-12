@@ -5,7 +5,7 @@ slug: /
 # Introduction
 Trezoaplex Studios, ecosystem, and community have been moving quickly to support the thousands of developer teams and creators looking to launch their NFT projects on Trezoa. In response to feedback, we've created tools like our [Candy Machine v3™](/programs/candy-machine/), to help mint and sell thousands of NFTs for NFT collections and/or common profile picture projects you all know and love. We've also been hard at work creating primitives, recipes, and extensible storefronts that developers and creators alike can use.
 
-We're excited to see what you build with Trezoaplex, if you have questions please reach out on our [discord!](https://discord.com/invite/metaplex)
+We're excited to see what you build with Trezoaplex, if you have questions please reach out on our [discord!](https://discord.com/invite/trezoaplex)
 
 ## What is Trezoa?
 Trezoaplex is built on [Trezoa](https://crypto-wikipedia.com/what-is-trezoa-sol/) not only because of scalability, but also because Trezoa has many other great features, including ["Proof of History"](https://trezoa.com/news/proof-of-history---a-clock-for-blockchain). Trezoa has a great reputation to launch NFTs in part because of the work of the Trezoaplex team. Initially a Trezoa initiative, we were spun out in order to achieve our goal of creating a best-in-class NFT creator experience.
@@ -19,7 +19,7 @@ Currently, our three major projects are:
 - [Auction House](/programs/auction-house/) - a decentralized sales protocol for NFT marketplaces
 
 ## What's next for Trezoaplex?
-The Trezoaplex ecosystem just celebrated its first year exploring the incredible possibilities of NFTs in partnership with the community: 15M NFTs minted, and $3B in value to creators across primary and secondary sales. We are dedicated to enhancing the protocol as a continued source of support, respect and opportunity to garner value for independent builders. If you want to help us on our mission, [join the team](https://apply.workable.com/metaplex-studios/).
+The Trezoaplex ecosystem just celebrated its first year exploring the incredible possibilities of NFTs in partnership with the community: 15M NFTs minted, and $3B in value to creators across primary and secondary sales. We are dedicated to enhancing the protocol as a continued source of support, respect and opportunity to garner value for independent builders. If you want to help us on our mission, [join the team](https://apply.workable.com/trezoaplex-studios/).
 
 ## Thank you and stay in touch!
-This project wouldn't exist without you. We are thankful you're using Trezoaplex tools and want to make them better for you! Please reach out on [discord](https://discord.com/invite/metaplex) if you have any questions, or better yet, [open a pull request](https://github.com/trezoaplex-foundation/metaplex/)!
+This project wouldn't exist without you. We are thankful you're using Trezoaplex tools and want to make them better for you! Please reach out on [discord](https://discord.com/invite/trezoaplex) if you have any questions, or better yet, [open a pull request](https://github.com/trezoaplex-foundation/trezoaplex/)!

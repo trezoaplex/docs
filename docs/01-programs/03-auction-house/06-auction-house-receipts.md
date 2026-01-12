@@ -30,33 +30,33 @@ There are two fields that can be introduced to each function above to print the 
 
 1. `printReceipt`: This is a boolean field that defaults to `true`. When this field is set to `true`, a receipt is printed for the corresponding function.
 
-2. `bookkeeper`: The address of the bookkeeper wallet responsible for the receipt. In other words, the bookeeper is the wallet that paid for the receipt. It's only responsibility at this time is tracking the payer of the receipt so that in the future if the account is allowed to be closed the program knows who should be refunded for the rent. This field defaults to `metaplex.identity()`.
+2. `bookkeeper`: The address of the bookkeeper wallet responsible for the receipt. In other words, the bookeeper is the wallet that paid for the receipt. It's only responsibility at this time is tracking the payer of the receipt so that in the future if the account is allowed to be closed the program knows who should be refunded for the rent. This field defaults to `trezoaplex.identity()`.
 
 Here's an exatple of printing receipts for bid, list and execute sale instructions.
      
 ```tsx
 // printing the ListReceipt
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // printing the BidReceipt
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // printing the PurchaseReceipt
-await metaplex
+await trezoaplex
     .auctionHouse()
     .executeSale({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 ```
 

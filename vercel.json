@@ -1,7 +1,7 @@
 {
   "redirects": [
     {
-      "source": "/overviews/(candy_machine_overview|burn_NFTS|features_overview|metadata_overview|metaplex_overview|stores_overview)",
+      "source": "/overviews/(candy_machine_overview|burn_NFTS|features_overview|metadata_overview|trezoaplex_overview|stores_overview)",
       "destination": "/",
       "permanent": true
     },

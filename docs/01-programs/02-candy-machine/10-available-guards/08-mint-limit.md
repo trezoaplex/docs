@@ -52,7 +52,7 @@ API References: [create](https://tpl-candy-machine-js-docs.vercel.app/functions/
 Here’s how we can set up a Candy Machine using the Mint Limit guard via the JS SDK.
 
 ```tsx
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     mintLimit: {

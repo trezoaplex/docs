@@ -120,7 +120,7 @@ const allowList = [
 ];
 
 // Create a Candy Machine with an Allow List guard.
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   guards: {
     allowList: { merkleRoot: getMerkleRoot(allowList) },
@@ -131,7 +131,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
 // we did not verify our Merkle Proof.
 
 // Verify the Merkle Proof using the route instruction.
-await metaplex.candyMachines().callGuardRoute({
+await trezoaplex.candyMachines().callGuardRoute({
   candyMachine,
   guard: "allowList",
   settings: {
@@ -229,7 +229,7 @@ const allowListA = [...];
 const allowListB = [...];
 
 // Create a Candy Machine with two Allow List guards.
-const { candyMachine } = await metaplex.candyMachines().create({
+const { candyMachine } = await trezoaplex.candyMachines().create({
   // ...
   groups: [
     {
@@ -248,7 +248,7 @@ const { candyMachine } = await metaplex.candyMachines().create({
 });
 
 // Verify the Merkle Proof by specifying which group to select.
-await metaplex.candyMachines().callGuardRoute({
+await trezoaplex.candyMachines().callGuardRoute({
   candyMachine,
   guard: 'allowList',
   group: 'listA', // <- We are veryfing using "allowListA".
@@ -256,7 +256,7 @@ await metaplex.candyMachines().callGuardRoute({
     path: 'proof',
     merkleProof: getMerkleProof(
       allowListA,
-      metaplex.identity().publicKey.toBase58(),
+      trezoaplex.identity().publicKey.toBase58(),
     ),
   },
 });

@@ -88,7 +88,7 @@ const initializeV2Instruction: TransactionInstruction =
   );
 ```
 
-API References: [Typedoc](https://trezoaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createInitializeV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.InitializeV2.html).
+API References: [Typedoc](https://trezoaplex-foundation.github.io/trezoaplex-program-library/docs/candy-machine-core/functions/createInitializeV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.InitializeV2.html).
 
 </div>
 </AccordionItem>
@@ -151,7 +151,7 @@ const setTokenStandardInstruction: TransactionInstruction =
   );
 ```
 
-API References: [Typedoc](https://trezoaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createSetTokenStandardInstruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.SetTokenStandard.html).
+API References: [Typedoc](https://trezoaplex-foundation.github.io/trezoaplex-program-library/docs/candy-machine-core/functions/createSetTokenStandardInstruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.SetTokenStandard.html).
 
 </div>
 </AccordionItem>
@@ -209,7 +209,7 @@ const setCollectionV2Instruction: TransactionInstruction =
   });
 ```
 
-API References: [Typedoc](https://trezoaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createSetCollectionV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.SetCollectionV2.html).
+API References: [Typedoc](https://trezoaplex-foundation.github.io/trezoaplex-program-library/docs/candy-machine-core/functions/createSetCollectionV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.SetCollectionV2.html).
 
 </div>
 </AccordionItem>
@@ -291,7 +291,7 @@ const mintV2Instruction: TransactionInstruction = createMintV2Instruction(
 API References:
 
 - Candy Guard [Typedoc](https://trezoaplex-foundation.github.io/tpl-candy-guard/functions/createMintV2Instruction.html), [Program](https://docs.rs/tpl-candy-guard/latest/tpl_candy_guard/accounts/struct.MintV2.html).
-- Candy Machine Core: [Typedoc](https://trezoaplex-foundation.github.io/metaplex-program-library/docs/candy-machine-core/functions/createMintV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.MintV2.html).
+- Candy Machine Core: [Typedoc](https://trezoaplex-foundation.github.io/trezoaplex-program-library/docs/candy-machine-core/functions/createMintV2Instruction.html), [Program](https://docs.rs/tpl-candy-machine-core/1.0.0/tpl_candy_machine_core/accounts/struct.MintV2.html).
 
 </div>
 </AccordionItem>
