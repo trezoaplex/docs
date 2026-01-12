@@ -35,8 +35,8 @@ Open the file `.env.exatple` located at the root of the new folder `~/candy-mach
     ```bash
     REACT_APP_CANDY_MACHINE_ID=<YOUR CANDY MACHINE PROGRAM ID>
 
-    REACT_APP_SOLANA_NETWORK=devnet
-    REACT_APP_SOLANA_RPC_HOST=https://trezoaplex.devnet.rpcpool.com/
+    REACT_APP_TREZOA_NETWORK=devnet
+    REACT_APP_TREZOA_RPC_HOST=https://trezoaplex.devnet.rpcpool.com/
     ```
 - Once your `REACT_APP_CANDY_MACHINE_ID` has been updated. Rename `.env.exatple` to `.env`
 

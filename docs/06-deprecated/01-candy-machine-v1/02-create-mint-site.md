@@ -29,8 +29,8 @@ REACT_APP_CANDY_MACHINE_ID=__PLACEHOLDER__
 REACT_APP_TREASURY_ADDRESS=__PLACEHOLDER__
 REACT_APP_CANDY_START_DATE=__PLACEHOLDER__
 
-REACT_APP_SOLANA_NETWORK=
-REACT_APP_SOLANA_RPC_HOST=
+REACT_APP_TREZOA_NETWORK=
+REACT_APP_TREZOA_RPC_HOST=
 ```
 Change the folder's name to .env
 We will replace the four "__PLACEHOLDER__" values with the following in this order:
@@ -40,7 +40,7 @@ We will replace the four "__PLACEHOLDER__" values with the following in this ord
 4. timestamp number(time from setting a mint date)
 
 The network depends on whether you use mainnet-beta or devnet.
-You can also add your custom rpc after the "REACT_APP_SOLANA_RPC_HOST" value.
+You can also add your custom rpc after the "REACT_APP_TREZOA_RPC_HOST" value.
 
 :::caution
 
