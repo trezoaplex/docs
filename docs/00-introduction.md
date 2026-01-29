@@ -8,7 +8,7 @@ Trezoaplex Studios, ecosystem, and community have been moving quickly to support
 We're excited to see what you build with Trezoaplex, if you have questions please reach out on our [discord!](https://discord.com/invite/trezoaplex)
 
 ## What is Trezoa?
-Trezoaplex is built on [Trezoa](https://crypto-wikipedia.com/what-is-trezoa-sol/) not only because of scalability, but also because Trezoa has many other great features, including ["Proof of History"](https://trezoa.com/news/proof-of-history---a-clock-for-blockchain). Trezoa has a great reputation to launch NFTs in part because of the work of the Trezoaplex team. Initially a Trezoa initiative, we were spun out in order to achieve our goal of creating a best-in-class NFT creator experience.
+Trezoaplex is built on [Trezoa](https://crypto-wikipedia.com/what-is-trezoa-trz/) not only because of scalability, but also because Trezoa has many other great features, including ["Proof of History"](https://trezoa.com/news/proof-of-history---a-clock-for-blockchain). Trezoa has a great reputation to launch NFTs in part because of the work of the Trezoaplex team. Initially a Trezoa initiative, we were spun out in order to achieve our goal of creating a best-in-class NFT creator experience.
 
 ## What is Trezoaplex?
 Trezoaplex is a collection of tools, smart contracts, and more designed to make the process of creating and launching NFTs easier. While initially focused on supporting the needs of the arts and entertainment industry our plans extend far beyond that to all use cases where an NFT may add value.

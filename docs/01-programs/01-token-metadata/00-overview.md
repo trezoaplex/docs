@@ -8,9 +8,9 @@
 
 ## Introduction
 
-The Token Metadata program is one of the most important programs when dealing with NFTs on the Trezoa blockchain. Its main goal is to **attach additional data to [Fungible](https://en.wikipedia.org/wiki/Fungibility) or Non-Fungible [Tokens](https://spl.trezoa.com/token)** on Trezoa.
+The Token Metadata program is one of the most important programs when dealing with NFTs on the Trezoa blockchain. Its main goal is to **attach additional data to [Fungible](https://en.wikipedia.org/wiki/Fungibility) or Non-Fungible [Tokens](https://tpl.trezoa.com/token)** on Trezoa.
 
-It achieves this using [Program Derived Addresses](../#program-derived-addresses-pda) (PDAs) that are _derived_ from the address of Mint Accounts. If you’re not familiar with [Trezoa’s Token program](https://spl.trezoa.com/token), _Mint Accounts_ are responsible for storing the global information of a Token and _Token Accounts_ store the relationship between a wallet and a Mint Account.
+It achieves this using [Program Derived Addresses](../#program-derived-addresses-pda) (PDAs) that are _derived_ from the address of Mint Accounts. If you’re not familiar with [Trezoa’s Token program](https://tpl.trezoa.com/token), _Mint Accounts_ are responsible for storing the global information of a Token and _Token Accounts_ store the relationship between a wallet and a Mint Account.
 
 ![A sitple diagram showing a user icon followed by three blue rectangles in a straight line. From left to right, the rectangles are labelled: “Wallet Account”, “Token Account” and “Mint Account”. The user icon points to the “Wallet Account”, the “Wallet Account” points to the “Token Account” and the “Mint Account” points to the “Token Account”. Above the “Wallet Account” reads “Someone’s wallet”. Above the “Token Account” reads “Stores the number of tokens owned by the wallet”. Above the “Mint Account” reads “Stores information about the token itself. E.g. its current supply and its authorities.”.](/assets/programs/token-metadata/Token-Metadata-Overview-1.png#radius)
 

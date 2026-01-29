@@ -30,7 +30,7 @@ A web application to create mint lists as well as holder snapshots.
 
 Usage: input your first creator, candy machine creator id or collection key in the Mints tab with the appropriate option.
 
-* [Sol-NFT Tools](https://sol-nft.tools)
+* [Sol-NFT Tools](https://trz-nft.tools)
 A web-based tool that allows you to generate a mint list and has other useful features as well. Easiest to use for non-developers.
 
 Usage: put in your creator or candy machine creator id into the "Get Mint IDs" tab.
