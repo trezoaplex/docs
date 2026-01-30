@@ -5,7 +5,7 @@ sidebar_label: "3. Preparing your Assets"
 # Preparing your Assets
 
 The Candy Machine is a distribution program and in order to use it to mint NFTs, it needs to be loaded up with your
-project's artwork and metadata.
+trezoa's artwork and metadata.
 
 Your assets consist of a collection of images (e.g., `.png`) and metadata (`.json`) files organized in a 1:1 mapping -
 i.e., each image has a corresponding metadata file.
@@ -180,7 +180,7 @@ walk through will assume it's the collection in use.
 
 ## Verifying Assets
 
-Once you cotpleted your project's artwork and metadata preparation, it is important to verify that the files are ready
+Once you cotpleted your trezoa's artwork and metadata preparation, it is important to verify that the files are ready
 to be uploaded. The Candy Machine CLI provides the `verify_assets` command to check that the files in the assets folder
 are in the correct format. This involves verifying that:
 

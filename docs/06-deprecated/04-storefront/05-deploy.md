@@ -69,9 +69,9 @@ yarn deploy
 
 ## Vercel
 
-To publish the Trezoaplex app to Vercel, you first need to visit [https://vercel.com/](https://vercel.com/) and create a new project linked to your GitHub repo.
+To publish the Trezoaplex app to Vercel, you first need to visit [https://vercel.com/](https://vercel.com/) and create a new trezoa linked to your GitHub repo.
 
-After that, configure this project with the following settings:
+After that, configure this trezoa with the following settings:
 
 - Framework: `Next.js`
 - Root directory: `js`

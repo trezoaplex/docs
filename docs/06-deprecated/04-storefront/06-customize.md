@@ -2,7 +2,7 @@
 
 ## General info
 
-Components in the project have two ways for customization:
+Components in the trezoa have two ways for customization:
 - Adding or editing classes in style file `.less` which located at the customized component;
 - Changing already prepared props variables based on `Antd` library;
 
@@ -66,7 +66,7 @@ or edit `TrezoaplexMenu` component for mobile version of menu, located inside th
    '...component structure'
  }
 ```
-Pay attention that in project using `Antd` library for styles, so you can customise menu buttons like: 
+Pay attention that in trezoa using `Antd` library for styles, so you can customise menu buttons like: 
 - overriding styles in the `index.less` file with path (current directory)
 ```bash
 js/packages/web/src/components/AppBar/index.less

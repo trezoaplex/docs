@@ -37,7 +37,7 @@ Send a tweet to [@trezoaplex](https://twitter.com/trezoaplex) or edit this page 
 
 ## Candy Machine
 
-- [MintUI - cmv3-v2/sugar 2.1.1](https://porcupineplaygroundpals.com/how-to-create-a-minting-ui-for-collection-deployed-with-trezoaplex-sugar-2-1-1/) How to/starter project to mint using umi for collection deployed with sugar 2.1.1 (Candy Machine V3 Account V2)
+- [MintUI - cmv3-v2/sugar 2.1.1](https://porcupineplaygroundpals.com/how-to-create-a-minting-ui-for-collection-deployed-with-trezoaplex-sugar-2-1-1/) How to/starter trezoa to mint using umi for collection deployed with sugar 2.1.1 (Candy Machine V3 Account V2)
 - [MintUI - An extensible UI for creating Trezoaplex Candy Machines](https://github.com/InnerMindDAO/MintUI)
 - [TreatToolbox - Generative art manager for the non-technical](https://treattoolbox.com/)
 - [Trezoaplex Candy Machine Missing Guide](https://hackmd.io/@levicook/HJcDneEWF)

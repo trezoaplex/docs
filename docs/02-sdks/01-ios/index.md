@@ -16,7 +16,7 @@ It works both in iOS and other Apple platforms that support Swift.
 
 [Stability 1 - Experimental](/resources/stability-index)
 
-This project is in active development. **All** interfaces are _very likely_ to change very frequently. Please use caution when making use of this library. Bugs or behavior changes may surprise users when Experimental API modifications occur.
+This trezoa is in active development. **All** interfaces are _very likely_ to change very frequently. Please use caution when making use of this library. Bugs or behavior changes may surprise users when Experimental API modifications occur.
 
 ## References
 
@@ -31,14 +31,14 @@ This project is in active development. **All** interfaces are _very likely_ to c
 - iOS 11.0+ / macOS 10.13+ / tvOS 11.0+ / watchOS 3.0+
 - Swift 5.3+
 
-From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoa.swift to your project.
+From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Trezoa.swift to your trezoa.
 
 - File > Swift Packages > Add Package Dependency
 - Add `https://github.com/trezoaplex-foundation/trezoaplex-ios`
 - Select "branch" with "master"
 - Select Trezoaplex
 
-If you encounter any problems or have a question on adding the package to an Xcode project, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app) guide article from Apple.
+If you encounter any problems or have a question on adding the package to an Xcode trezoa, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app) guide article from Apple.
 
 ### Setup
 The entry point to the Swift SDK is a `Trezoaplex` instance that will give you access to its API.

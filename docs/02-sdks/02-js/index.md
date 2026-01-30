@@ -9,7 +9,7 @@ use-cases to provide a smooth developer experience whilst allowing third parties
 
 Please note that this SDK has been re-itplemented from scratch and is still in active development. This means some of
 the core API and interfaces might change from one version to another. However, feel free to use it and provide some
-early feedback if you wish to contribute to the direction of this project. 
+early feedback if you wish to contribute to the direction of this trezoa. 
 
 In the meantime, the [README on the JS SDK](https://github.com/trezoaplex-foundation/js#readme) is a great place to get started.
 

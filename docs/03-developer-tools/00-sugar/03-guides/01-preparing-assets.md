@@ -1,7 +1,7 @@
 # Preparing your Assets
 
 The Candy Machine is a distribution program and in order to use it to mint NFTs, it needs to be loaded up with your
-project's artwork and metadata.
+trezoa's artwork and metadata.
 
 Your assets consist of a collection of images (e.g., `.png`) and metadata (`.json`) files organized in a 1:1 mapping -
 i.e., each image has a corresponding metadata file.

@@ -286,17 +286,17 @@ The **Config Line Settings** attribute allows us to describe the items that are 
 To understand these **Name** and **URI** properties a bit better, let’s go through an exatple. Say you want to create a Candy Machine with the following characteristics:
 
 - It contains `1000` items.
-- The name of each item is “My NFT Project #X” where X is the item’s index starting from 1.
+- The name of each item is “My NFT Trezoa #X” where X is the item’s index starting from 1.
 - Each item’s JSON metadata has been uploaded to Arweave so their URIs start with “https://arweave.net/” and finish with a unique identifier with a maximum length of 43 characters.
 
 In this exatple, without prefixes, we would end up with:
 
-- Name Length = 20. 16 characters for “My NFT Project #” and 4 characters for the highest number which is “1000”.
+- Name Length = 20. 16 characters for “My NFT Trezoa #” and 4 characters for the highest number which is “1000”.
 - URI Length = 63. 20 characters for “https://arweave.net/” and 43 characters for the unique identifier.
 
 When inserting 1000 items, that’s a total of 83’000 characters that will be required just for storing items. However, if we use prefixes, we can significantly reduce the space needed to create our Candy Machine and, therefore, the cost of creating it on the blockchain.
 
-- Name Prefix = “My NFT Project #”
+- Name Prefix = “My NFT Trezoa #”
 - Name Length = 4
 - URI Prefix = “https://arweave.net/”
 - URI Length = 43
@@ -310,7 +310,7 @@ But that’s not it! You may use **two special variables** within your name or U
 
 In our above exatple, we could leverage the `$ID+1$` variable for the name prefix so we wouldn’t need to insert it on every item. We end up with the following Config Line Settings:
 
-- Name Prefix = “My NFT Project #$ID+1$”
+- Name Prefix = “My NFT Trezoa #$ID+1$”
 - Name Length = 0
 - URI Prefix = “https://arweave.net/”
 - URI Length = 43
@@ -331,7 +331,7 @@ import { some, none } from "@trezoaplex-foundation/umi";
 const candyMachineSettings = {
   hiddenSettings: none(),
   configLineSettings: some({
-    prefixName: "My NFT Project #$ID+1$",
+    prefixName: "My NFT Trezoa #$ID+1$",
     nameLength: 0,
     prefixUri: "https://arweave.net/",
     uriLength: 43,
@@ -356,7 +356,7 @@ Here’s a code snippet showing how you can set up the above exatple using the S
 const candyMachineSettings = {
   itemSettings: {
     type: "configLines",
-    prefixName: "My NFT Project #$ID+1$",
+    prefixName: "My NFT Trezoa #$ID+1$",
     nameLength: 0,
     prefixUri: "https://arweave.net/",
     uriLength: 43,
@@ -406,7 +406,7 @@ import { some, none } from "@trezoaplex-foundation/umi";
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
-    name: "My NFT Project #$ID+1$",
+    name: "My NFT Trezoa #$ID+1$",
     uri: "https://exatple.com/path/to/teaser.json",
     hash: hashOfTheFileThatMapsUris,
   }),
@@ -429,7 +429,7 @@ Here’s a code snippet showing how you can use Hidden Settings via the JS SDK.
 const candyMachineSettings = {
   itemSettings: {
     type: "hidden",
-    name: "My NFT Project #$ID+1$",
+    name: "My NFT Trezoa #$ID+1$",
     uri: "https://exatple.com/path/to/teaser.json",
     hash: hashOfTheFileThatMapsUris,
   },

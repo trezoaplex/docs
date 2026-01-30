@@ -19,9 +19,9 @@ https://api.mainnet-beta.trezoa.com and https://api.devnet.trezoa.com. Instead, 
 
 :::
 
-Create a folder for your project and within it, create a folder named `assets` to store your json and media file pairs with the naming convention 0.json, 0.png, 1.json, 1.png, etc., where the extension is `.json`, `.png`, `.jpg`, etc. This is the same format described in [Preparing your Assets](../guides/preparing-assets).
+Create a folder for your trezoa and within it, create a folder named `assets` to store your json and media file pairs with the naming convention 0.json, 0.png, 1.json, 1.png, etc., where the extension is `.json`, `.png`, `.jpg`, etc. This is the same format described in [Preparing your Assets](../guides/preparing-assets).
 
-Your project directory will then look like:
+Your trezoa directory will then look like:
 
 ```
 my_project/
@@ -33,7 +33,7 @@ my_project/
        . . .
 ```
 
-You can then use the `launch` command from within the project directory to start an interactive process to create your config file and deploy a Candy Machine to Trezoa:
+You can then use the `launch` command from within the trezoa directory to start an interactive process to create your config file and deploy a Candy Machine to Trezoa:
 
 ```bash
 user@User-MacBook-Pro my_project % sugar launch

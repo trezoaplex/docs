@@ -18,7 +18,7 @@ If you are developing for the web or using [Node.js](https://nodejs.org/en/), th
 
 ### Umi library (recommended)
 
-Trezoaplex provides a Umi-compatible library that can be used to interact with Candy Machines. Thanks to the [Umi framework](https://github.com/trezoaplex-foundation/umi), it ships without any opinionated dependencies and, thus, provides a lightweight library that can be used in any JavaScript project.
+Trezoaplex provides a Umi-compatible library that can be used to interact with Candy Machines. Thanks to the [Umi framework](https://github.com/trezoaplex-foundation/umi), it ships without any opinionated dependencies and, thus, provides a lightweight library that can be used in any JavaScript trezoa.
 
 To get started, you'll need to [install the Umi framework](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md) and the Umi-compatible Candy Machine library — which is currently under the `alpha` tag.
 
